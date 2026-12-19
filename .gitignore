@@ -1,0 +1,22 @@
+# Lokale Importe, Prüfungen und isolierte Builds
+/.local/
+/preview/
+/preview_live/
+/upload/
+/u
+*.zip
+/scripts/louis/
+/scripts/gen_P*.json
+*_wip.json
+
+# Lokale Einstellungen
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
+Thumbs.db

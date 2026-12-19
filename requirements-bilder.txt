@@ -1,0 +1,4 @@
+# Optional für scripts/cut4.py. Website-Build und Datenprüfung benötigen keine Pakete.
+numpy==2.5.4
+Pillow==13.0.0
+scipy==1.18.1

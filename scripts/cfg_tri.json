@@ -1,0 +1,24 @@
+{
+  "out": "motea_RTR.json",
+  "brand": "triumph",
+  "queries": [
+    "speed triple 1200",
+    "daytona 660",
+    "tiger sport 660",
+    "tiger 900",
+    "tiger 1200",
+    "tiger sport 800",
+    "speed 400",
+    "scrambler 400",
+    "speed twin 900",
+    "street twin",
+    "speed twin 1200",
+    "bonneville t120",
+    "bonneville t100",
+    "scrambler 1200",
+    "scrambler 900",
+    "bobber",
+    "rocket 3"
+  ],
+  "slugre": "speed|daytona|tiger|scrambler|twin|bonneville|t1[02]0|bobber|rocket"
+}

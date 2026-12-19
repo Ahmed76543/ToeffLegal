@@ -1,0 +1,10 @@
+# Vorhandene Quelldateien und Website beim Checkout bytegetreu behalten.
+* -text
+/scripts/*.py text eol=lf
+/scripts/*.json text eol=lf
+/scripts/brand_add/*.py text eol=lf
+/AGENTS.md text eol=lf
+/ENTWICKLUNG.md text eol=lf
+/.gitignore text eol=lf
+/.gitattributes text eol=lf
+/requirements-bilder.txt text eol=lf

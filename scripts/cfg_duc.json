@@ -1,0 +1,21 @@
+{
+  "out": "motea_RD.json",
+  "brand": "ducati",
+  "queries": [
+    "scrambler",
+    "streetfighter v2",
+    "streetfighter v4",
+    "panigale v2",
+    "panigale v4",
+    "supersport 950",
+    "multistrada v2",
+    "multistrada 950",
+    "multistrada v4",
+    "desertx",
+    "diavel v4",
+    "xdiavel",
+    "hypermotard 950",
+    "hypermotard 698"
+  ],
+  "slugre": "scrambler|streetfighter|panigale|supersport|multistrada|desert|diavel|hypermotard"
+}
