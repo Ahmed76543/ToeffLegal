@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Passform – Motorradteile mit Schweizer Zulassung</title>
-<meta name="claude:search" content="Teilekatalog für Motorräder in der Schweiz. Man wählt Marke und Modell und sieht zu jedem Zubehörteil, ob es eintragungsfrei, eintragungspflichtig oder nicht zugelassen ist, mit Preisvergleich mehrerer Shops. Das Motorrad steht gross auf einer Fläche in Markenfarbe, darunter ein weisser Katalog mit Statusmarken.">
+<meta name="claude:search" content="Teilekatalog für Motorräder in der Schweiz. Man wählt Marke und Modell und sieht zu jedem Zubehörteil, ob es eintragungsfrei, eintragungspflichtig oder nicht zugelassen ist, mit Preisvergleich mehrerer Shops. Für die Yamaha MT-09 von 2024 gibt es eine interaktive 3D-Vorschau.">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://toefflegal.ch/">
 <meta name="description" content="Welche Motorradteile sind in der Schweiz zugelassen und was muss eingetragen werden? Auspuff, Blinker, Spiegel, Lenker und mehr, mit Preisvergleich.">
@@ -337,27 +337,95 @@ th,td{padding:8px 4px;font-size:14px}
 footer{padding-block:36px 96px}
 }
 </style>
+<link rel="stylesheet" href="img/studio/studio.css">
+<script type="module" src="img/studio/main.js"></script>
 </head>
 <body>
-<section class="hero">
-  <header class="site"><div class="wrap top"><a class="logo" href="#" aria-label="Passform, zur Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 2.8 27.4 9.4v13.2L16 29.2 4.6 22.6V9.4z"/><path class="ck" d="m10.4 16.3 3.9 3.9 7.3-8.2" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passform</span></a><nav><a href="#teile">Teilekatalog</a><a href="#so">So funktioniert es</a><a href="ratgeber/eintragen-toeff-schweiz.html">Ratgeber</a><a href="#merkliste" id="navmerk">Merkliste</a></nav><button class="sbtn" id="sbtn" type="button" aria-label="Alle Teile durchsuchen" title="Alle Teile durchsuchen (Taste /)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Teile suchen</span></button></div></header>
-  <div class="wrap">
-    <div class="brands" id="brands" role="group" aria-label="Marke wählen"></div>
-    <div class="herogrid">
-      <div class="ttl"><h1 id="h1"></h1><p class="lead">Zubehör und Ersatzteile mit geprüftem Zulassungsstatus für die Schweiz. Wähle ein Bauteil am Motorrad und sieh sofort, was eintragungsfrei ist, was eingetragen werden muss und wo es am günstigsten ist.</p></div>
-      <div class="photo" id="bike" role="group" aria-label="Motorrad, Bauteile antippen"></div>
-      <p class="credit" id="credit"></p>
-      <div class="card">
-        <h2>Fahrzeug</h2>
-        <div class="field"><label for="model">Modell und Baujahr</label><select id="model"></select></div>
-        <dl class="spec"><dt>Typengenehmigung</dt><dd id="tg"></dd><dt>Abgasnorm</dt><dd id="euro"></dd><dt>Bauart</dt><dd id="kind"></dd></dl>
-        <div class="kstat" id="kstat"></div>
+<section class="runway is-mt" id="studio" aria-label="Konfigurator">
+  <div class="stage">
+    <header class="mast">
+      <a class="logo" href="#" aria-label="Passform, zur Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 2.8 27.4 9.4v13.2L16 29.2 4.6 22.6V9.4z"/><path class="ck" d="m10.4 16.3 3.9 3.9 7.3-8.2" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passform</span></a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#studio" class="active">Studio</a><a href="#teile">Teilekatalog</a>
+        <a href="ratgeber/eintragen-toeff-schweiz.html">Ratgeber</a>
+      </nav>
+      <div class="actions">
+        <button type="button" id="sound" aria-label="Sound einschalten" title="Sound einschalten" aria-pressed="false"><i class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i><span>Sound aus</span></button>
+        <button type="button" id="sbtn" aria-label="Alle Teile durchsuchen" title="Teile suchen (/)"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+        <a href="#merkliste" id="navmerk" title="Merkliste"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="sr">Merkliste</span></a>
+        <button type="button" data-cart aria-label="Warenkorb öffnen"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 1V6a4 4 0 0 1 8 0v2"/></svg><b class="cart-count">0</b></button>
       </div>
+    </header>
+    <div class="theatre">
+      <div id="view" aria-label="Yamaha MT-09 in 3D. Mit der Maus oder den Pfeiltasten drehen." role="group" tabindex="0">
+        <img src="img/studio/poster.webp" width="2040" height="1360" fetchpriority="high" id="poster" alt="Blaues 3D-Modell der Yamaha MT-09 von 2024">
+        <div id="markers"></div>
+      </div>
+      <div class="photo" id="bike" role="group" aria-label="Motorrad, Bauteile antippen"></div>
+      <div id="pitch">
+        <button class="model-choice" data-model><span id="make">Yamaha</span><span id="year">2024</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div id="story">
+          <h1 id="h1">MT-09</h1>
+          <h2 id="chapter" hidden></h2>
+          <p id="caption">Teste Zubehör direkt am Motorrad. Vergleiche Preise und prüfe die Zulassung in der Schweiz.</p>
+        </div>
+        <div class="ctas">
+          <a id="explore" href="#teile">Teile entdecken <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <button data-model id="change">Modell wechseln</button>
+          <button id="exitPreview" hidden>Zur Gesamtansicht</button>
+        </div>
+        <dl class="engine">
+          <div><dd>890 <small>cm³</small></dd><dt>Hubraum</dt></div>
+          <div><dd>119 <small>PS</small></dd><dt>Leistung</dt></div>
+          <div><dd>93 <small>Nm</small></dd><dt>Drehmoment</dt></div>
+        </dl>
+      </div>
+      <div class="tools" role="group" aria-label="3D-Ansicht">
+        <button id="pins" title="Bauteile anzeigen" aria-label="Bauteile anzeigen" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v5m0 10v5m-10-10h5m10 0h5"/><circle cx="12" cy="12" r="1"/></svg></button>
+        <button id="zoomIn" aria-label="Vergrössern" title="Vergrössern"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+        <button id="zoomOut" aria-label="Verkleinern" title="Verkleinern"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+        <button id="resetView" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.8 6.5"/></svg></button>
+      </div>
+      <button id="compareStock" aria-pressed="false" hidden>Serie ansehen</button>
+      <p class="credit" id="credit"></p>
     </div>
+    <div class="deck">
+      <button id="scrollCue"><span class="mouse"></span>Scrollen zum Entdecken</button>
+      <span id="dragInfo"><svg viewBox="0 0 32 24"><path d="M5 16c-8-6 2-10 11-10 18 0 21 12 0 12m4-4-4 4 4 4"/></svg>3D-Ansicht wird geladen …</span>
+      <div id="chapters"><span id="chapterBar"><i></i></span><b id="current">01</b><span>/ 03</span><button id="prev" aria-label="Vorherige Ansicht"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="next" aria-label="Nächste Ansicht"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+      <a class="alt" href="#teile">Zum Teilekatalog ↓</a>
+    </div>
+    <div class="announcement" role="status" id="notice"></div>
   </div>
 </section>
-
+<dialog class="modal" id="garage" aria-labelledby="vehicleTitle">
+  <div class="cap"><h2 id="vehicleTitle">Modell wechseln</h2><button data-close aria-label="Schliessen">×</button></div>
+  <div class="brands" id="brands" role="group" aria-label="Marke wählen"></div>
+  <div class="card">
+    <div class="field"><label for="model">Modell und Baujahr</label><select id="model"></select></div>
+    <dl class="spec"><dt>Typengenehmigung</dt><dd id="tg"></dd><dt>Abgasnorm</dt><dd id="euro"></dd><dt>Bauart</dt><dd id="kind"></dd></dl>
+    <div class="kstat" id="kstat"></div>
+  </div>
+  <button type="button" class="returnMT">Yamaha MT-09 · 3D</button><button class="strong" data-close>Modell ansehen</button>
+</dialog>
+<dialog class="modal" id="basket" aria-labelledby="basketTitle">
+  <div class="cap"><h2 id="basketTitle">Warenkorb</h2><button data-close aria-label="Schliessen">×</button></div>
+  <div id="cartBody"></div>
+</dialog>
+<dialog class="modal" id="assistant" aria-labelledby="aiTitle">
+  <div class="cap"><h2 id="aiTitle">KI-Teilefinder</h2><button data-close aria-label="Schliessen">×</button></div>
+  <p>Was möchtest du an deiner <b id="aiBike"></b> verändern?</p>
+  <form id="aiForm"><input type="search" required id="wish" aria-label="Wunsch beschreiben" placeholder="Z. B. weniger Wind auf der Autobahn" maxlength="240"><button type="submit" class="strong">Suchen</button></form>
+  <div class="examples"><button>Mehr Platz für Gepäck</button><button>Kürzeres Heck</button><button>Auspuff aus Titan</button></div>
+  <div id="suggestions" aria-live="polite"></div>
+  <small>Die KI erkennt Teilekategorien direkt auf deinem Gerät. Deine Eingabe bleibt im Browser. Passform und Zulassung bitte separat prüfen.</small>
+</dialog>
 <main class="wrap" id="teile">
+  <div id="catalogTop"><div><button data-model id="catalogModel"></button><h2>Teilekatalog</h2></div><div class="catalog-actions">
+  <button id="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c.6 7 2 8.4 9 9-7 .6-8.4 2-9 9-.6-7-2-8.4-9-9 7-.6 8.4-2 9-9Zm9-2v6m-3-3h6"/></svg> KI-Teilefinder</button>
+  <button data-cart>Warenkorb <b class="cart-count">0</b></button><a href="#studio">Zum Studio ↑</a>
+  </div></div>
+  <p id="catalogNote">Die 3D-Vorschau zeigt angenäherte Formen. Prüfe die Passform und den Lieferumfang beim Anbieter.</p>
   <div class="stick" id="stick"><div class="cats grp" id="grp" role="group" aria-label="Hauptkategorie wählen"></div><div class="cats sub" id="cats" role="group" aria-label="Unterkategorie wählen"></div></div>
   <div class="bar">
     <input type="search" id="q" placeholder="In dieser Kategorie suchen, z. B. Akrapovič" aria-label="Teile suchen">
@@ -588,9 +656,9 @@ const BM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chf=n=>'CHF '+n.toLocaleString('de-CH');
-const st={model:'mt07',cat:'auspuff',legal:true,e:'all',q:'',sort:'p'};
-try{const s=JSON.parse(localStorage.getItem('toeffcheck')||'{}');if(s.model&&MODELS.some(m=>m.id===s.model))st.model=s.model}catch(e){}
-const save=()=>{try{localStorage.setItem('toeffcheck',JSON.stringify({model:st.model}))}catch(e){}};
+const st={model:'mt09',cat:'auspuff',legal:true,e:'all',q:'',sort:'p'};
+try{const s=JSON.parse(localStorage.getItem('toeffcheck')||'{}');if(s.studio&&s.model&&MODELS.some(m=>m.id===s.model))st.model=s.model}catch(e){}
+const save=()=>{try{localStorage.setItem('toeffcheck',JSON.stringify({model:st.model,studio:true}))}catch(e){}};
 const M=()=>MODELS.find(x=>x.id===st.model);
 function status(p){if(p.s)return{ok:{k:'ok',t:'Eintragungsfrei'},warn:{k:'warn',t:'Eintragungspflichtig'},no:{k:'no',t:'Keine Strassenzulassung'},chk:{k:'chk',t:'Vorabklärung beim StVA'}}[p.s];if(!p.ok.includes(st.model))return{k:'no',t:p.a==='none'?'Nur Rennstrecke':'Nicht für dieses Modell zugelassen'};return p.ein?{k:'warn',t:'Eintragungspflichtig'}:{k:'ok',t:'Eintragungsfrei'}}
 // Shop-Verzeichnis: Land, Versand in die CH (Stand 06.12.2026, laut Shop-Seite)
@@ -618,7 +686,7 @@ const hsh=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),1
 const pkey=(m,p)=>m+'~'+hsh((p.url||'')+'|'+p.n);
 const isM=p=>MERK.some(x=>x.k===pkey(st.model,p));
 function snap(m,p){const old=st.model;st.model=m;const s=status(p),b=prices(p)[0],mm=MODELS.find(x=>x.id===m),h=howto(p);st.model=old;return{k:pkey(m,p),m,ms:mm.b+' '+mm.s,n:p.n,br:p.br,c:p.c,s:s.k,stt:s.t,img:p.img||'',t:b.t,ap:!!(b.l&&b.l!=='CH'&&!b.z),shop:b.n,url:b.url||p.url||'',how:h}}
-function mBadge(){const n=MERK.length;$('#fab').hidden=!n;$('#fabn').textContent=n;$('#navmerk').textContent=n?`Merkliste (${n})`:'Merkliste'}
+function mBadge(){const n=MERK.length;$('#fab').hidden=!n;$('#fabn').textContent=n;$('#navmerk').classList.toggle('saved',!!n);$('#navmerk span').textContent=n?`Merkliste (${n})`:'Merkliste'}
 const mSave=()=>{try{localStorage.setItem(MK,JSON.stringify(MERK))}catch(e){}mBadge()};
 function toggleM(p){const k=pkey(st.model,p);if(MERK.some(x=>x.k===k))MERK=MERK.filter(x=>x.k!==k);else MERK.push(snap(st.model,p));mSave()}
 const mLink=()=>location.origin+location.pathname+'#merk='+MERK.map(x=>x.k).join(',');
@@ -715,9 +783,9 @@ function drawBike(){
  const counts=Object.fromEntries(CATS.map(c=>[c.id,legal.filter(p=>p.c===c.id).length]));
  const box=$('#bike');
  box.style.aspectRatio='4/3';
- if(!m.img){box.innerHTML=`<div class="nophoto"><span class="np-b">${esc(m.b)}</span><strong>${esc(m.s)}</strong><span class="np-n">Foto folgt. Teile wählst du unten über die Kategorien.</span></div>`;$('#credit').textContent='';}else
+ if(m.id==='mt09'){box.innerHTML='';$('#credit').textContent=''}else if(!m.img){box.innerHTML=`<div class="nophoto"><span class="np-b">${esc(m.b)}</span><strong>${esc(m.s)}</strong><span class="np-n">Foto folgt. Teile wählst du unten über die Kategorien.</span></div>`;$('#credit').textContent='';}else
  box.innerHTML=`<img src="${esc(m.img)}" srcset="${esc(m.img.replace('.webp','-480.webp'))} 480w, ${esc(m.img.replace('.webp','-720.webp'))} 720w, ${esc(m.img)} 1000w" sizes="(min-width: 1000px) 720px, calc(100vw - 40px)" alt="${esc(m.b+' '+m.s)}, Seitenansicht, KI-Illustration" width="1000" height="750" fetchpriority="high">`+CATS.filter(c=>m.hs[c.id]).map(c=>{let [x,y,sd]=m.hs[c.id];if(sd==='r'&&x>70)sd='l';if(sd==='l'&&x<30)sd='r';if((sd==='t'||sd==='b')&&x<25)sd+=' al';if((sd==='t'||sd==='b')&&x>75)sd+=' ar';return `<button class="hs${c.id===st.cat?' on':''}" data-c="${c.id}" style="left:${x}%;top:${y}%" aria-pressed="${c.id===st.cat}" aria-label="${esc(c.n)}, ${counts[c.id]} ${counts[c.id]===1?'Teil':'Teile'}"><span class="ring"></span><span class="dot"></span><span class="lbl ${sd}">${esc(c.n)} · ${counts[c.id]}</span></button>`}).join('');
- if(m.img)$('#credit').textContent='KI-Illustration, Details können vom Originalmodell abweichen.';{const all=fits().filter(p=>!NOCAT[st.model]?.includes(p.c)),S=all.map(status);$('#kstat').innerHTML=`<div><b>${all.length}</b><span>Teile im Katalog</span></div><div class="k-ok"><b>${S.filter(x=>x.k==='ok').length}</b><span>eintragungs&shy;frei</span></div><div class="k-warn"><b>${S.filter(x=>x.k==='warn').length}</b><span>eintragungs&shy;pflichtig</span></div>`}
+ if(m.img&&m.id!=='mt09')$('#credit').textContent='KI-Illustration, Details können vom Originalmodell abweichen.';{const all=fits().filter(p=>!NOCAT[st.model]?.includes(p.c)),S=all.map(status);$('#kstat').innerHTML=`<div><b>${all.length}</b><span>Teile im Katalog</span></div><div class="k-ok"><b>${S.filter(x=>x.k==='ok').length}</b><span>eintragungs&shy;frei</span></div><div class="k-warn"><b>${S.filter(x=>x.k==='warn').length}</b><span>eintragungs&shy;pflichtig</span></div>`}
  if(NOCAT[st.model]?.includes(st.cat))st.cat=CATS[0].id;const avail=c=>!NOCAT[st.model]?.includes(c),G=grpOf(st.cat),gsum=g=>g.c.filter(avail).reduce((a,c)=>a+(counts[c]||0),0);
  $('#grp').innerHTML=GROUPS.map(g=>`<button class="chip tab" data-g="${g.id}" aria-pressed="${g===G}">${esc(g.n)}<small>${gsum(g)}</small></button>`).join('');
  $('#cats').innerHTML=G.c.length>1?G.c.filter(avail).map(id=>CATS.find(c=>c.id===id)).map(c=>`<button class="chip subc${counts[c.id]?'':' zero'}" data-c="${c.id}" aria-pressed="${c.id===st.cat}">${esc(c.n)}<small>${counts[c.id]}</small></button>`).join(''):'';$('#cats').hidden=G.c.length<2;
@@ -725,6 +793,7 @@ function drawBike(){
 }
 
 function render(){
+ document.getElementById("studio").classList.toggle("is-mt",st.model==="mt09");
  const m=M(),[acc,on]=BRANDS[m.b];
  document.documentElement.style.setProperty('--acc',acc);document.documentElement.style.setProperty('--on',on);
  $('#brands').innerHTML=Object.keys(BRANDS).map(b=>`<button class="brandbtn" data-b="${esc(b)}" aria-pressed="${b===m.b}"><span>${esc(b)}</span></button>`).join('');
@@ -750,6 +819,7 @@ function render(){
    <span class="badge b-${r.s.k}">${esc(r.s.t)}</span>
    <span class="foot"><span class="price"><small>${r.pr.length>1?'günstigst bei ':''}${esc(r.pr[0].n)}</small>${r.pr.length>1?'ab ':''}${r.pr[0].l&&r.pr[0].l!=='CH'&&!r.pr[0].z?'≈ ':''}${chf(r.pr[0].t)}</span><span class="meta">${r.pr.length>1?r.pr.length+' Angebote':r.pr[0].l&&r.pr[0].l!=='CH'&&!r.pr[0].z?'inkl. MWST/Zoll geschätzt':r.pr[0].z?'inkl. MWST und Zoll':'Shoppreis'}${fastest(r.pr)?'<br>Lieferung: '+esc(fastest(r.pr).lz):''}</span></span></button><button class="fav" data-f="${PARTS.indexOf(r.p)}" aria-pressed="${isM(r.p)}" aria-label="${isM(r.p)?'Von der Merkliste entfernen':'Merken'}: ${esc(r.p.n)}">${BM}</button><button class="vgb" data-v="${PARTS.indexOf(r.p)}" aria-pressed="${VG.includes(PARTS.indexOf(r.p))}" aria-label="Vergleichen: ${esc(r.p.n)}">${VG.includes(PARTS.indexOf(r.p))?'✓ Im Vergleich':'Vergleichen'}</button></div>`).join('')
   :!PARTS.length&&$('#list').getAttribute('aria-busy')?`<div class="empty">Teile werden geladen …</div>`:!fits().some(p=>p.c===st.cat)?`<div class="empty"><strong>Hier haben wir noch keine Teile für dein Motorrad.</strong><br>Wir ergänzen die Liste laufend. Die CH-Regel oben gilt trotzdem, auch für Teile, die du anderswo findest.</div>`:`<div class="empty"><strong>Keine passenden Teile.</strong><br>Lockere die Filter oder schalte "Nur legal in der CH" aus.<br><button class="btn ghost" id="reset" style="margin-top:10px">Filter zurücksetzen</button></div>`;
+ window.dispatchEvent(new Event('parts:render'));
 }
 
 function openPart(i){
@@ -773,13 +843,14 @@ function openPart(i){
   ${pr.map((x,j)=>`<tr><td><span class="land">${esc(x.l||'')}${x.z?' · verzollt':''}</span>${esc(x.n)}${j===0&&pr.length>1?'<span class="best">günstigster</span>':''}${fs&&fs===x&&pr.filter(y=>y.d).length>1?'<span class="fast">schnellste Lieferung</span>':''}${x.vs?`<small>Versand: ${esc(x.vs)}</small>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="n"><strong>${x.l==='CH'||x.z?'':'≈ '}${chf(x.t)}</strong>${x.cur&&x.cur!=='CHF'?`<small>${esc(x.o)} im Shop</small>`:''}<small>Lieferung: ${x.lz?esc(x.lz):'im Shop prüfen'}</small></td><td class="n">${x.url?`<a class="btn${j?' ghost':''}" href="${esc(x.url)}" target="_blank" rel="noopener nofollow">Zum Shop</a>`:''}</td></tr>`).join('')}</tbody></table></div>
   <h3 style="font-size:20px;margin-top:16px">Weitere Shops vergleichen</h3><p class="cmp">${CMP.map(([n,u])=>`<a class="btn ghost" href="${esc(u+encodeURIComponent(qstr(p,m)))}" target="_blank" rel="noopener nofollow">${esc(n)}</a>`).join('')}</p><p class="note">Diese Links öffnen die Suche im jeweiligen Shop. Prüfe dort, ob Artikel und Passform genau stimmen.</p>
   <p class="note" id="shopnote">${p.pd?`Preis zuletzt geprüft am ${esc(p.pd)}, kann sich ändern.`:'Preise abgelesen am 06.12.2026, können sich ändern.'} "≈ in der CH": Bei Shops im Ausland rechnen wir 8,1 % Schweizer MWST und rund CHF 20 Verzollungsgebühr dazu (Schätzung, Versand nicht eingerechnet). Viele EU-Shops ziehen beim Export ihre eigene MWST ab, dann wird es günstiger. ${p.c==='auspuff'?'Auspuff aus dem Ausland: Die Schweizer Lieferantenbestätigung gibt es nur über den CH-Importeur, vorher anfragen. ':''}Links können Partnerlinks sein.</p>${pr[0]&&pr[0].url?`<div class="cta"><span class="price"><small>${pr.length>1?'günstigst bei ':''}${esc(pr[0].n)}</small>${pr[0].l==='CH'||pr[0].z?'':'≈ '}${chf(pr[0].t)}</span><a class="btn" href="${esc(pr[0].url)}" target="_blank" rel="noopener nofollow">Zum Shop</a></div>`:''}`;
+ window.dispatchEvent(new CustomEvent('parts:detail',{detail:i}));
  $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#close').focus();
 }
 const closePart=()=>{$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true')};
 const toList=()=>{const y=$('#teile').getBoundingClientRect().top+scrollY;if(scrollY>y+4||matchMedia('(max-width:600px)').matches)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const setCat=c=>{st.cat=c;render()};
 let busy=0;
-async function setModel(id){if(!MODELS.some(m=>m.id===id))return;if(id!==st.model&&VG.length){VG=[];vgBar()}st.model=id;save();const t=++busy;const L=$('#list');L.setAttribute('aria-busy','true');PARTS=[];render();let d;try{d=await load(id)}catch(e){if(t!==busy)return;L.removeAttribute('aria-busy');render();L.innerHTML='<div class="empty">Die Teile konnten nicht geladen werden. Bitte Seite neu laden.</div>';return}if(t!==busy)return;PARTS=d;L.removeAttribute('aria-busy');if(!fits().some(p=>p.c===st.cat))st.cat='auspuff';render()}
+async function setModel(id){if(!MODELS.some(m=>m.id===id))return;if(id!==st.model&&VG.length){VG=[];vgBar()}st.model=id;save();const t=++busy;const L=$('#list');L.setAttribute('aria-busy','true');PARTS=[];render();let d;try{d=await load(id)}catch(e){if(t!==busy)return;L.removeAttribute('aria-busy');render();L.innerHTML='<div class="empty">Die Teile konnten nicht geladen werden. Bitte Seite neu laden.</div>';return}if(t!==busy)return;PARTS=d;L.removeAttribute('aria-busy');if(!fits().some(p=>p.c===st.cat))st.cat=fits().find(p=>!NOCAT[id]?.includes(p.c)&&(!st.legal||status(p).k!=='no'))?.c||'auspuff';render()}
 
 $('#brands').addEventListener('click',e=>{const b=e.target.closest('.brandbtn');if(b)setModel((MODELS.find(m=>m.b===b.dataset.b&&m.img)||MODELS.find(m=>m.b===b.dataset.b)).id)});
 $('#model').addEventListener('change',e=>setModel(e.target.value));
@@ -803,6 +874,7 @@ window.addEventListener('hashchange',()=>{mImport();vImport()});
 $('#fab').addEventListener('click',()=>openMerk());
 $('#cgo').addEventListener('click',()=>{if(VG.length)openVG()});$('#cclr').addEventListener('click',()=>{VG=[];vgBar();render()});
 $('#navmerk').addEventListener('click',e=>{e.preventDefault();openMerk()});$('#howmerk').addEventListener('click',e=>{e.preventDefault();openMerk()});$('#howsearch').addEventListener('click',e=>{e.preventDefault();openSearch()});
+window.catalogue={get parts(){return PARTS},get model(){return M()},categories:CATS,openPart,closePart,setModel,setCat,pkey,esc,chf,prices,status,st,render};
 mBadge();setModel(st.model).then(mImport).then(vImport);
 }
 </script>
