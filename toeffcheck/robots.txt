@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://toefflegal.ch/sitemap.xml
