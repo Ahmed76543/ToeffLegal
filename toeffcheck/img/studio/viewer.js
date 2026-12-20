@@ -24,7 +24,7 @@ import {equip} from './accessories.js'
 
 // Target, orbit angle, elevation and magnification for the three chapters.
 const frames = [
-  [0,.633,0,.53,.166,1],
+  [0,.633,0,2.51,.178,1],
   [.32,.972,.09,1.05,.26,2.08],
   [-.24,.373,.10,-.51,.148,1.61]
 ]
@@ -65,9 +65,9 @@ function contact(scene) {
     g.addColorStop(0,'rgba(0,0,0,'+opacity+')');g.addColorStop(.39,'rgba(0,0,0,'+opacity*.66+')');g.addColorStop(1,'rgba(0,0,0,0)')
     c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
   }
-  shade(251,120,251,122,.53);shade(250,128,202,60,.86)
+  shade(251,120,244,102,.26);shade(250,128,202,58,.39)
   for(const x of [142,370]){
-    shade(x,128,64,33,.96);shade(x,128,29,17,1);shade(x,128,18,9,1)
+    shade(x,128,64,33,.57);shade(x,128,29,17,1);shade(x,128,18,9,1)
   }
   const m=new T.MeshBasicMaterial({transparent:true,map:new T.CanvasTexture(canvas),depthWrite:false})
   const plane=new T.Mesh(new T.PlaneGeometry(3.2,1.6),m)
@@ -101,11 +101,6 @@ export async function createViewer(view,choose,turn){
   bike.traverse(node=>{
     if(!node.isMesh)return
     const mat=node.material
-    if(['cobalt','rim'].includes(mat.name)){
-      mat.color.set('#0e30ed')
-      mat.metalness=.66
-      mat.roughness=.215
-    }
     if(node.geometry.hasAttribute('color')){
       mat.onBeforeCompile=shader=>{
         shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
@@ -124,11 +119,13 @@ export async function createViewer(view,choose,turn){
     return [btn,new T.Vector3(x,y,z)]
   })
   let on=true,raf=0,progress=0,angle=0,tilt=0,zoom=1,selected=null,showPins=false
-  let prevTime=0,fullRatio=1,slow=false,continuing=false,drag=null,state=[0,.65,0,.91,.20,.916],first=true
+  let exhaustSide=false
+  let prevTime=0,fullRatio=1,slow=false,continuing=false,drag=null,state=[0,.65,0,2.18,.20,.916],first=true
   function destination(){
     const i=progress<1?0:1
     const u=clamp((progress-i-.06)/.86,0,1)
-    const a=focus(selected)||mix(frames[i],frames[i+1],u*u*(3-2*u))
+    const base=exhaustSide&&i===0?[0,.61,0,.28,.16,1]:frames[i]
+    const a=focus(selected)||mix(base,frames[i+1],u*u*(3-2*u))
     const sweep=selected||reduced.matches?0:Math.sin(u*Math.PI)**2
     return [...a.slice(0,3),a[3]+angle+sweep*(i ? .27 : -.34),clamp(a[4]+tilt+sweep*.225,.055,1.25),a[5]*zoom]
   }
@@ -139,19 +136,19 @@ export async function createViewer(view,choose,turn){
     const elapsed=continuing?clamp(t-prevTime,4,850):16
     if(continuing&&elapsed>43)slow=true
     prevTime=t
-    const speed=reduced.matches?1:1-Math.exp(-elapsed/(drag?39:108))
+    const speed=reduced.matches||elapsed>115?1:1-Math.exp(-elapsed/(drag?39:108))
     state=mix(state,goal,speed)
     const settled=state.every((v,i)=>Math.abs(v-goal[i])<.00035)
     continuing=!settled
-    const ratio=slow&&!settled?Math.min(fullRatio,.86):fullRatio
+    const ratio=slow&&!settled?Math.min(fullRatio,.73):fullRatio
     if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)
     if(settled)state=goal
     const [x,y,z,yaw,pitch,magnification]=state
-    const fade=clamp((magnification-1.03)*3,.28,1)
+    const fade=clamp((magnification-1.03)*3,.18,1)
     canvas.style.maskImage=fade>0?'linear-gradient(90deg,transparent 0%,black '+(fade*16)+'%,black '+(100-fade*14)+'%,transparent),linear-gradient(0deg,transparent 0%,black '+(fade*18)+'%,black '+(100-fade*16)+'%,transparent)':'none'
     canvas.style.maskComposite='intersect'
     const target=new T.Vector3(x,y,z)
-    const d=Math.max(1.467,2.12/camera.aspect)/(2*Math.tan(camera.fov*Math.PI/360))
+    const d=Math.max(1.574,2.19/camera.aspect)/(2*Math.tan(camera.fov*Math.PI/360))
     camera.position.setFromSphericalCoords(d,Math.PI/2-pitch,yaw).add(target)
     camera.lookAt(target)
     camera.zoom=magnification
@@ -162,7 +159,7 @@ export async function createViewer(view,choose,turn){
       btn.hidden=Math.abs(p.x)>.93||Math.abs(p.y)>.93
       btn.style.left=(p.x+1)*50+'%';btn.style.top=(1-p.y)*50+'%'
     }
-    if(first){first=false;view.closest('.runway').classList.add('ready')}
+    if(first){first=false;view.closest('.garage').classList.add('ready')}
     if(!settled)invalidate()
   }
   function invalidate(){if(!raf&&on&&!document.hidden)raf=requestAnimationFrame(draw)}
@@ -170,13 +167,13 @@ export async function createViewer(view,choose,turn){
     const w=view.clientWidth,h=view.clientHeight
     if(w<1||h<1)return
     camera.aspect=w/h
-    fullRatio=Math.min(Math.max(devicePixelRatio,1.28),2,Math.sqrt(1730000/(w*h)))
+    fullRatio=Math.min(Math.max(devicePixelRatio,1.14),2,Math.sqrt(1510000/(w*h)))
     renderer.setSize(w,h,false);invalidate()
   })
   resize.observe(view)
   new IntersectionObserver(([entry])=>{on=entry.isIntersecting;invalidate()},{rootMargin:'50px'}).observe(view)
   document.addEventListener('visibilitychange',invalidate)
-  canvas.addEventListener('webglcontextlost',()=>{view.closest('.runway').classList.remove('ready');first=true})
+  canvas.addEventListener('webglcontextlost',()=>{view.closest('.garage').classList.remove('ready');first=true})
   canvas.addEventListener('webglcontextrestored',invalidate)
   view.addEventListener('pointerdown',e=>{
     if(e.target.closest('button')||e.button!==0)return
@@ -196,7 +193,11 @@ export async function createViewer(view,choose,turn){
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){angle+=(e.key==='ArrowRight'?-1:1)*.42;turn();invalidate();e.preventDefault()}
   })
   return {
-    update(items){equip(bike,items);invalidate()},
+    update(items){
+      exhaustSide=items.some(item=>item.slot==='exhaust')
+      equip(bike,items)
+      invalidate()
+    },
     show(p,item,reset=false){
       if(!reset&&item===selected&&progress===p)return
       if(reset||item!==selected){angle=tilt=0;zoom=1}

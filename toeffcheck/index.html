@@ -16,438 +16,94 @@
 <meta property="og:url" content="https://toefflegal.ch/">
 <meta property="og:image" content="https://toefflegal.ch/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<style>/* VOICE precise and confident: a Swiss parts catalogue with the authority of an inspection report
-   IDEA the manufacturer brochure: each bike stands on a full field of its brand colour, every part below is a catalogue entry with a clear approval stamp
-   PICTURE the chosen motorcycle large on its brand-colour field, with tappable part markers
-   COLOUR brand colour as the hero field, white catalogue ground, near-black ink, Swiss red only in the logo; green, amber, red, blue only for approval status
-   TYPE Archivo (variable, expanded 118 % for display, 100 % for text)
-   LAYOUT laptop: header and brand tabs on the colour field, model name and vehicle panel on top, bike below left; catalogue grid on white; phone: name, bike, panel, filters, list */
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 118%;font-display:swap}
-:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f4f2;--panel:#ffffff;--tile:#f3f3f1;--line:#e4e4e0;--line2:#c9c9c4;--ink:#101114;--txt:#2b2d32;--mut:#61646b;--pri:#101114;--onpri:#ffffff;--paper:#f3f3f1;--acc:#1a4fc4;--on:#ffffff;--red:#e1251b;
---ok:#0d7a3e;--okbg:#e2f3e8;--warn:#8a5600;--warnbg:#fcefd2;--no:#b42318;--nobg:#fde6e3;--chk:#2b4aa0;--chkbg:#e5ebfa;
---fd:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--ft:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1013;--bg2:#17181c;--panel:#17181c;--tile:#ecece9;--line:#2a2c31;--line2:#3d4047;--ink:#f2f1ed;--txt:#d6d5d0;--mut:#a3a5ab;--pri:#f2f1ed;--onpri:#0f1013;--paper:#ecece9;
---ok:#5fcf8f;--okbg:rgba(95,207,143,.12);--warn:#e6b85c;--warnbg:rgba(230,184,92,.13);--no:#f07c72;--nobg:rgba(240,124,114,.13);--chk:#9db5f2;--chkbg:rgba(157,181,242,.13)}}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--ft);font-stretch:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
-h1,h2,h3{font-family:var(--fd);font-stretch:118%;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
-img{max-width:100%}
-a{color:inherit;text-underline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-button{font-family:var(--ft)}
-select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible,.item:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* Logo */
-.logo{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 23px/1 var(--fd);font-stretch:118%;letter-spacing:-.035em}
-.logo svg{width:30px;height:30px;flex:none}
-.logo .mk{fill:var(--logo,var(--red));stroke:var(--logo,var(--red));stroke-width:2.6;stroke-linejoin:round}.logo .ck{stroke:var(--logo-ink,#fff)}
-
-/* Hero on the brand colour */
-.hero{position:relative;background:var(--acc);color:var(--on);--logo:var(--on);--logo-ink:var(--acc);transition:background-color .45s ease,color .45s ease;overflow:hidden}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.16));pointer-events:none}
-header.site{position:relative;z-index:3}
-.top{display:flex;align-items:center;gap:20px;padding-block:18px;flex-wrap:wrap}
-.top nav{margin-left:auto;display:flex;gap:26px;flex-wrap:wrap;font-size:15px;font-weight:500}
-.top nav a{color:inherit;text-decoration:none;opacity:.82}.top nav a:hover{opacity:1;text-decoration:underline}
-.sbtn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--ft);min-height:42px;padding:0 16px;border-radius:999px;border:0;background:var(--on);color:var(--acc);cursor:pointer;transition:background-color .45s ease,color .45s ease}
-.sbtn:hover{filter:brightness(.94)}
-.brands{display:flex;gap:4px;flex-wrap:wrap;position:relative;z-index:2;border-bottom:1px solid color-mix(in srgb,var(--on) 28%,transparent)}
-.brandbtn{font:600 15px var(--ft);min-height:46px;padding:0 14px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--on);opacity:.72;cursor:pointer}
-.brandbtn span{display:inline}
-.brandbtn:hover{opacity:1}
-.brandbtn[aria-pressed=true]{opacity:1;border-bottom-color:var(--on)}
-.herogrid{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);grid-template-areas:"title photo" "card photo";grid-template-rows:auto 1fr;column-gap:clamp(20px,3vw,48px);padding-top:clamp(24px,3vw,40px);padding-bottom:36px;position:relative;z-index:2}
-.ttl{grid-area:title}
-.hero h1{font-weight:800;font-size:clamp(44px,5.2vw,74px);line-height:.95;letter-spacing:-.035em;text-wrap:balance}
-.lead{font-size:clamp(16px,1.4vw,18px);line-height:1.5;max-width:46ch;margin:16px 0 0;opacity:.92}
-.photo{grid-area:photo;align-self:center;position:relative;margin:0 0 0 auto;max-width:860px;width:100%}
-.nophoto{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;border:1.5px dashed color-mix(in srgb,var(--on) 35%,transparent);border-radius:18px;color:var(--on)}
-.nophoto strong{font-size:clamp(44px,8vw,110px);font-stretch:118%;font-weight:800;line-height:.95;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--on) 70%,transparent)}
-.nophoto .np-b{font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-.nophoto .np-n{font-size:14px;opacity:.75;max-width:30ch}
-.photo:has(.nophoto)::before{display:none}
-.photo::before{content:"";position:absolute;left:8%;right:8%;bottom:4%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);filter:blur(5px)}
-.photo img{position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(0,0,0,.28))}
-.credit{grid-area:photo;align-self:end;justify-self:end;font-size:13px;margin:0;opacity:.75;position:relative;z-index:3}
-.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none;cursor:pointer;z-index:2}
-.hs .dot{position:absolute;inset:13px;border-radius:50%;background:var(--on);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 55%,transparent),0 2px 6px rgba(0,0,0,.35);transition:background-color .2s}
-.hs .ring{position:absolute;inset:9px;border-radius:50%;border:2px solid var(--on);animation:pulse 2.6s ease-out infinite}
-.hs.on .dot{background:var(--ink);box-shadow:0 0 0 4px var(--on)}
-.hs .lbl{position:absolute;white-space:nowrap;font:600 13px var(--ft);color:var(--ink);background:var(--bg);padding:5px 10px;border-radius:999px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.hs.on .lbl{background:var(--ink);color:var(--bg)}
-.hs .lbl.r{left:40px;top:50%;transform:translateY(-50%)}.hs .lbl.l{right:40px;top:50%;transform:translateY(-50%)}
-.hs .lbl.t{bottom:40px;left:50%;transform:translateX(-50%)}.hs .lbl.b{top:40px;left:50%;transform:translateX(-50%)}
-.hs .lbl.al{left:6px;transform:none}.hs .lbl.ar{left:auto;right:6px;transform:none}
-.hs:focus{outline:none}.hs:focus-visible .dot{box-shadow:0 0 0 4px var(--ink)}
-@keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.9);opacity:0}}
-
-/* Vehicle panel */
-.card{grid-area:card;align-self:start;background:var(--bg);color:var(--ink);border-radius:10px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.18);margin-top:26px}
-.card h2{font-size:15px;font-stretch:100%;font-weight:600;letter-spacing:0;color:var(--mut)}
-.field{display:grid;gap:6px;margin-top:10px}
-.field label{font-size:13px;font-weight:600;color:var(--mut)}
-select,input[type=search]{font:400 16px var(--ft);height:46px;border:1px solid var(--line2);border-radius:6px;padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
-.card select{font-weight:600}
-.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
-.spec dt{color:var(--mut)}.spec dd{margin:0;font-weight:600;text-align:right}
-.kstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-.kstat div{background:var(--bg2);border-radius:6px;padding:10px 10px 9px}
-.kstat b{display:block;font:700 24px/1 var(--fd);font-stretch:118%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.kstat span{display:block;font-size:12.5px;line-height:1.3;color:var(--mut);margin-top:5px}
-.kstat .k-ok b{color:var(--ok)}.kstat .k-warn b{color:var(--warn)}
-.card .hint{font-size:13px;color:var(--mut);margin:14px 0 0}
-
-/* Catalogue */
-main{padding-block:8px 64px}
-.stick{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 calc(-1*max(4vw,16px)) 0;padding:0 max(4vw,16px);border-bottom:1px solid var(--line)}
-.cats{display:flex;gap:8px;flex-wrap:wrap}
-.stick .cats{position:relative;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
-.stick .cats::-webkit-scrollbar{display:none}
-.chip{font:500 14px var(--ft);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;flex:0 0 auto;scroll-snap-align:start}
-.chip small{font-weight:500;opacity:.7;margin-left:6px;font-variant-numeric:tabular-nums}
-.stick .grp{gap:2px}
-.stick .chip.tab{font:600 15px var(--ft);min-height:52px;padding:0 14px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut)}
-.stick .chip.tab:hover{color:var(--ink)}
-.stick .chip.tab[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--acc)}
-.stick .chip.tab small{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:9px;background:var(--bg2);color:var(--mut);font-size:12px;opacity:1}
-.stick .chip.tab[aria-pressed=true] small{background:var(--ink);color:var(--bg)}
-.stick .sub{padding:10px 0;gap:6px;border-top:1px solid var(--line)}
-.stick .sub[hidden]{display:none}
-.stick .chip.subc{min-height:36px;font-size:14px;padding:0 13px;border-radius:999px}
-.stick .chip.subc:hover{border-color:var(--ink)}
-.stick .chip.subc[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.stick .chip.subc.zero{color:var(--mut);border-style:dashed}
-.bar{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;padding:18px 0}
-.bar input[type=search]{flex:1 1 240px;width:auto}
-.bar select{width:auto;flex:0 1 210px}
-.tog{display:flex;align-items:center;gap:10px;font-weight:500;cursor:pointer;min-height:44px;white-space:nowrap}
-.tog input{width:20px;height:20px;accent-color:var(--ink)}
-.seg{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
-.seg button{font:500 14px var(--ft);min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--mut);cursor:pointer}
-.seg button+button{border-left:1px solid var(--line2)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.sum{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin:14px 0 14px}
-.sum h2{font-size:clamp(26px,3vw,36px)}
-.sum p{margin:0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
-.rule{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;background:var(--bg2);border-radius:8px;padding:16px 20px;margin:0 0 22px}
-.rule::before{content:"CH";grid-row:1/span 3;align-self:start;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:800 13px var(--fd);font-stretch:118%}
-.rule p{margin:0 0 6px;color:var(--txt)}.rule p strong{color:var(--ink)}
-.rule small{color:var(--mut)}
-.rule a{color:var(--ink)}
-.rule .more{display:none;width:fit-content;margin-bottom:4px;background:none;border:0;padding:4px 0 0;color:var(--ink);font:600 14px var(--ft);text-decoration:underline;cursor:pointer}
-.real{color:var(--mut);font-weight:500;font-size:13px;margin-left:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.iw{position:relative;display:flex}.iw>.item{flex:1;width:100%}
-.item{border:1px solid var(--line);border-radius:10px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:8px;background:var(--panel);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s}
-.item:hover{border-color:var(--line2);box-shadow:0 8px 24px rgba(16,17,20,.08)}
-.pimg{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:var(--tile);border-radius:6px;overflow:hidden;margin:0 0 6px;padding:10px}
-.pimg img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.pimg .ph{color:#8a8d93;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.pimg .ph svg{width:40px;height:40px;opacity:.55}
-.item .brand{font-size:13px;font-weight:600;color:var(--mut);padding-inline:4px}
-.item h3{font:600 18px/1.25 var(--fd);font-stretch:100%;letter-spacing:-.01em;padding-inline:4px}
-.item .meta{font-size:14px;color:var(--mut);padding-inline:4px}
-.item .badge{margin-inline:4px}
-.item .foot{margin-top:auto;padding:12px 4px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:end;gap:8px}
-.item .foot .price{flex:none}.item .foot>.meta{text-align:right;font-size:13px;padding:0}
-.price{font:700 26px/1.05 var(--fd);font-stretch:118%;letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.price small{font:500 13px var(--ft);font-stretch:100%;letter-spacing:0;color:var(--mut);display:block;margin-bottom:3px}
-.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:4px 10px 4px 9px;border-radius:999px;width:fit-content;line-height:1.3}
-.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
-.b-ok{background:var(--okbg);color:var(--ok)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-no{background:var(--nobg);color:var(--no)}.b-chk{background:var(--chkbg);color:var(--chk)}
-.empty{grid-column:1/-1;padding:44px 20px;text-align:center;border:1px dashed var(--line2);border-radius:10px;color:var(--mut)}
-.empty strong{color:var(--ink)}
-.btn{font:600 15px var(--ft);min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--pri);background:var(--pri);color:var(--onpri);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{background:color-mix(in srgb,var(--pri) 86%,var(--bg))}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
-.btn.ghost:hover{border-color:var(--ink)}
-.fav{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.fav svg,.mk svg,.fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.fav:hover{border-color:var(--ink)}
-.fav[aria-pressed=true],.mk[aria-pressed=true]{color:var(--red);border-color:var(--red)}
-.fav[aria-pressed=true] svg,.mk[aria-pressed=true] svg{fill:currentColor}
-.vgb{position:absolute;top:20px;left:20px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px var(--ft);cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.vgb:hover{border-color:var(--ink)}
-.vgb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-/* Process and guides */
-.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:72px;border-top:2px solid var(--ink)}
-.how>div{padding:22px 24px 6px 0}
-.how>div+div{padding-left:24px;border-left:1px solid var(--line)}
-.how h3{font-size:21px;margin-bottom:10px;display:flex;align-items:baseline;gap:10px}
-.how h3 b{font:800 15px var(--fd);font-stretch:118%;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--on);flex:none;transform:translateY(-3px);transition:background-color .45s ease}
-.how p{margin:0;color:var(--mut)}
-.how a{color:var(--ink)}
-.guides{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
-.guides h2{font-size:26px;margin-bottom:14px}
-.guides p{color:var(--mut);font-size:15px;margin:6px 0}
-.guides a{color:var(--ink);text-decoration-color:var(--line2)}
-.guides a:hover{text-decoration-color:var(--ink)}
-.neu{border-top:0;padding-top:0;margin-top:48px}
-.neu small{color:var(--ok);font-weight:700}
-.neu+.guides{margin-top:40px}
-.note{font-size:13px;color:var(--mut);margin-top:24px}
-
-/* Footer */
-footer{background:#101114;color:#c9c8c3;padding-block:44px 52px;font-size:14px;margin-top:24px;--logo:var(--red);--logo-ink:#fff}
-footer .logo{color:#fff;margin-bottom:18px}
-footer p{margin:0 0 10px;max-width:760px}
-footer a{color:#fff;text-decoration-color:rgba(255,255,255,.35)}
-footer strong{color:#fff}
-
-/* Sheet */
-.sheet{position:fixed;inset:0;background:rgba(10,11,13,.58);display:none;align-items:flex-end;justify-content:center;z-index:20}
-.sheet.open{display:flex}
-.panel{background:var(--bg);color:var(--ink);width:min(780px,100%);max-height:92vh;overflow:auto;border-radius:14px 14px 0 0;padding:0 max(4vw,16px) 28px}
-.phead{display:flex;justify-content:space-between;gap:12px;align-items:start;padding-top:22px}
-.phead>div>span{color:var(--mut)!important}
-.panel h2{font-size:clamp(24px,3vw,32px)}
-.panel h3{font-style:normal!important;font-size:21px!important}
-.x{font:600 15px var(--ft);min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
-.x:hover{border-color:var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-.facts div{background:var(--bg2);border-radius:6px;padding:10px 12px}
-.facts dt{font-size:13px;color:var(--mut)}.facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-.steps{margin:0;padding-left:22px}.steps li{margin:6px 0}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;margin-top:8px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:13px;color:var(--mut);font-weight:600}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.best{color:var(--ok);font-weight:600;font-size:13px;margin-left:6px}
-.fast{color:var(--chk);font-weight:600;font-size:13px;margin-left:6px}
-.land{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--line2);color:var(--mut);border-radius:3px;padding:0 4px;margin-right:6px;vertical-align:1px}
-.offers td small{display:block;color:var(--mut)}
-.simg{background:var(--tile);border-radius:8px;margin:14px 0 4px;display:flex;justify-content:center;padding:12px}
-.simg img{max-width:100%;max-height:260px;object-fit:contain;mix-blend-mode:multiply}
-.cmp{display:flex;flex-wrap:wrap;gap:8px}.cmp .btn{min-height:38px;padding:0 12px;font-size:14px}
-.cta{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px calc(-1*max(4vw,16px)) -28px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
-.cta .price{font-size:26px}
-.pact{display:flex;gap:8px;align-items:center;flex-shrink:0}.mk{min-height:44px;white-space:nowrap}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;display:inline-flex;align-items:center;gap:8px;font:600 15px var(--ft);min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);box-shadow:0 10px 28px rgba(0,0,0,.28);cursor:pointer}
-.fab b{display:inline-block;min-width:24px;padding:2px 7px;border-radius:12px;background:var(--red);color:#fff;text-align:center}
-.mrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.mrow .th{width:64px;height:64px;border-radius:6px;background:var(--tile);overflow:hidden;display:flex;align-items:center;justify-content:center}.mrow .th img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
-.mrow h4{margin:2px 0;font-size:16px}.mrow small{color:var(--mut);display:block}.mrow .ra{display:flex;flex-direction:column;gap:6px;align-items:flex-end;text-align:right}
-.mrow .ra .btn{min-height:36px;padding:0 12px;font-size:14px}.rm{background:none;border:0;color:var(--mut);cursor:pointer;font:500 13px var(--ft);text-decoration:underline;min-height:32px}
-.mtot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 4px;font-size:17px}.mtot strong{font:700 28px var(--fd);font-stretch:118%;letter-spacing:-.02em}
-.mact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.mhint{background:var(--warnbg);border-radius:8px;padding:12px 16px;margin-top:14px}
-.mmod{margin:20px 0 0;font-size:15px;font-weight:700}
-.th.no{background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='1.6'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='11' r='2'/%3E%3Cpath d='m21 17-5-5-9 7'/%3E%3C/svg%3E") center/50% no-repeat;border:1px solid var(--line)}
-.gsbox{display:flex;gap:8px;align-items:center;margin-top:14px}.gsbox input{flex:1;font:400 17px var(--ft);min-height:50px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--ink)}
-.gsopt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 4px;font-size:14px;color:var(--mut)}
-.sres{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
-.sres:hover h4{text-decoration:underline}.sres h4{margin:2px 0 4px;font:600 16px/1.3 var(--ft)}.sres small{color:var(--mut);font-size:13px}.sres .th{width:52px;height:52px;border-radius:6px;background:var(--tile);display:flex;align-items:center;justify-content:center;overflow:hidden}.sres .th img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}.sres strong{white-space:nowrap;font-variant-numeric:tabular-nums}
-.smod{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--bg2);margin-right:6px}
-.smod.me{background:var(--ink);color:var(--bg)}
-.cbar{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;min-height:48px;border-radius:999px;background:var(--bg);border:1px solid var(--line2);box-shadow:0 10px 28px rgba(0,0,0,.2);overflow:hidden}
-.cbar[hidden]{display:none}
-.cbar button{font:600 15px var(--ft);color:var(--ink);background:transparent;border:0;min-height:48px;cursor:pointer}
-#cgo{padding:0 14px 0 18px}#cgo b{display:inline-block;min-width:24px;margin-left:6px;padding:2px 7px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600}
-#cclr{width:44px;border-left:1px solid var(--line2);color:var(--mut)}#cclr:hover,#cgo:hover{color:var(--ink);background:var(--bg2)}
-.vsum{margin:14px 0 4px;padding:12px 16px;background:var(--okbg);border-radius:8px}
-.vgt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px}
-.vgt th,.vgt td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:14px;line-height:1.4;overflow-wrap:break-word;hyphens:auto}
-.vgt tbody th,.vgt thead td{width:112px;position:sticky;left:0;z-index:1;background:var(--bg);color:var(--mut);font-weight:500}
-.vgt .th{width:100%;aspect-ratio:4/3;background:var(--tile);border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:8px}
-.vgt .th img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
-.vgt small{display:block;color:var(--mut);font-size:13px;font-weight:400}
-.vgt .vn{display:block;font-weight:600;font-size:15px;line-height:1.3;color:var(--ink);margin:2px 0 6px}
-.vgt strong{font:700 20px var(--fd);font-stretch:118%}
-.vgt .best{display:block;margin:2px 0}
-.vgt .good{color:var(--ok);font-weight:600}
-.vgt .btn{min-height:40px;margin:0 6px 6px 0;padding-inline:12px;font-size:14px}
-.vgt .rm{margin-top:2px}
-
-/* Print checklist */
-#print{display:none}
-@media print{@page{size:A4;margin:14mm}body>*:not(#print){display:none!important}body{background:#fff!important;color:#000!important}#print{display:block;font:11pt/1.4 var(--ft);color:#000}
-#print h1{font:700 22pt/1.1 var(--fd);margin:0 0 2mm}#print h2{font:700 14pt var(--fd);margin:6mm 0 2mm;border-bottom:1.5pt solid #000;padding-bottom:1mm;break-after:avoid}
-#print .pmeta{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm;margin:3mm 0}#print .pmeta span{border-bottom:.6pt solid #000;padding-top:4mm;font-size:9pt}
-#print table{width:100%;border-collapse:collapse;font-size:10pt}#print th,#print td{border:.6pt solid #888;padding:1.5mm 2mm;text-align:left;vertical-align:top;color:#000}#print th{background:#eee}#print tr{break-inside:avoid}
-#print .bx{width:6mm;text-align:center;font-size:13pt}#print ul{list-style:none;padding:0;margin:0;columns:2;column-gap:8mm}#print li{break-inside:avoid;padding:1mm 0 1mm 7mm;text-indent:-7mm}
-#print .pfoot{margin-top:6mm;font-size:8.5pt;color:#444;border-top:.6pt solid #888;padding-top:2mm}#print .pg{break-before:page}#print .tag{font-weight:700}}
-
-/* Narrow layouts */
-@media(max-width:1100px) and (min-width:861px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}.how>div:nth-child(3){padding-left:0;border-left:0}.how>div:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:860px){
-.herogrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "photo" "credit" "card";grid-template-rows:auto;padding-bottom:28px}
-.photo{margin:10px auto 0}.credit{grid-area:credit;justify-self:start;margin-top:4px}
-.card{margin-top:14px}
-.how{grid-template-columns:minmax(0,1fr)}
-.how>div,.how>div+div{padding:20px 0 6px;border-left:0}
-.how>div+div{border-top:1px solid var(--line)}
-}
-@media(max-width:600px){
-.top{padding-block:12px;gap:12px}
-.top nav{display:none}
-.logo{font-size:21px}.logo svg{width:28px;height:28px}
-.sbtn{margin-left:auto;padding:0;width:44px;min-height:44px;justify-content:center}.sbtn span{display:none}
-.brands{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;gap:0}
-.brands::-webkit-scrollbar{display:none}
-.brandbtn{flex:0 0 auto;padding:0 12px}
-.herogrid{padding-top:22px}
-.hero h1{font-size:clamp(40px,12vw,56px)}
-.lead{font-size:15px;margin-top:10px}
-.credit{margin-bottom:4px}
-.card{padding:16px;border-radius:10px}
-.card h2{display:none}
-.card .field{margin-top:0}
-.spec{font-size:13px}
-.kstat b{font-size:21px}
-main{padding-top:0}
-.bar{padding:14px 0;gap:10px}
-.bar input[type=search]{flex:1 1 100%}
-.bar .tog{flex:0 0 auto;font-size:15px}
-.bar select{flex:1 1 140px;font-size:15px;padding:0 8px}
-.bar .seg{order:3;width:100%}.seg button{flex:1;padding:0 6px;font-size:13px}.seg button:first-child{flex:0 0 auto;padding:0 14px}
-.sum{margin:6px 0 12px;gap:4px}
-.sum h2{font-size:26px}
-.sum p{font-size:14px}
-.rule{padding:14px 16px;column-gap:12px}
-.rule::before{width:32px;height:32px;font-size:11px}
-.rule p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.rule.open p{display:block}
-.rule .more{display:block}
-.rule.open .more{display:none}
-.grid{gap:10px}
-.item{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:12px;row-gap:4px;padding:10px;align-items:start;min-height:156px}
-.item>*{grid-column:2}
-.item .pimg{grid-column:1;grid-row:1/span 6;aspect-ratio:1;margin:0;padding:6px}
-.item .pimg .ph{font-size:0;gap:0}
-.item .pimg .ph svg{width:30px;height:30px}
-.item .brand,.item h3{padding-right:44px}
-.item h3{font-size:16px}
-.item .meta{font-size:13px}
-.item .badge{font-size:12px;padding:3px 8px}
-.item .foot{margin-top:6px;padding-top:8px;flex-wrap:wrap}
-.item .foot>.meta{display:none}
-.price{font-size:22px}
-.fav{top:10px;right:10px}
-.vgb{top:auto;left:10px;bottom:10px;width:104px;justify-content:center;padding:0 4px;font-size:12px;min-height:30px}
-.panel h2{font-size:26px}
-.simg img{max-height:180px}
-.stick .chip.tab{font-size:14px;padding:0 11px;min-height:48px}
-th,td{padding:8px 4px;font-size:14px}
-.mrow{grid-template-columns:52px minmax(0,1fr)}.mrow .th{width:52px;height:52px}.mrow .ra{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}.pact .mk{padding:0 10px}
-.sres{grid-template-columns:44px minmax(0,1fr)}.sres .th{width:44px;height:44px}.sres>strong{grid-column:2}
-.vgt tbody th,.vgt thead td{width:88px;padding-left:0;font-size:13px}.vgt th,.vgt td{padding:8px 6px}.cbar button{font-size:14px}#cgo{padding:0 10px 0 14px}
-footer{padding-block:36px 96px}
-}
-</style>
-<link rel="stylesheet" href="img/studio/studio.css">
-<script type="module" src="img/studio/main.js"></script>
+<link rel="stylesheet" href="img/atelier/app.css">
+<script type="module" src="img/atelier/app.js"></script>
 </head>
 <body>
-<section class="runway is-mt" id="studio" aria-label="Konfigurator">
-  <div class="stage">
-    <header class="mast">
-      <a class="logo" href="#" aria-label="Passform, zur Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 2.8 27.4 9.4v13.2L16 29.2 4.6 22.6V9.4z"/><path class="ck" d="m10.4 16.3 3.9 3.9 7.3-8.2" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passform</span></a>
-      <nav aria-label="Hauptnavigation">
-        <a href="#studio" class="active">Studio</a><a href="#teile">Teilekatalog</a>
-        <a href="ratgeber/eintragen-toeff-schweiz.html">Ratgeber</a>
-      </nav>
-      <div class="actions">
-        <button type="button" id="sound" aria-label="Sound einschalten" title="Sound einschalten" aria-pressed="false"><i class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i><span>Sound aus</span></button>
-        <button type="button" id="sbtn" aria-label="Alle Teile durchsuchen" title="Teile suchen (/)"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
-        <a href="#merkliste" id="navmerk" title="Merkliste"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="sr">Merkliste</span></a>
-        <button type="button" data-cart aria-label="Warenkorb öffnen"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 1V6a4 4 0 0 1 8 0v2"/></svg><b class="cart-count">0</b></button>
+<header class="head" id="top">
+  <div class="bound head-in">
+    <a class="logo" href="#top" aria-label="Passform, zur Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 2.8 27.4 9.4v13.2L16 29.2 4.6 22.6V9.4z"/><path class="ck" d="m10.4 16.3 3.9 3.9 7.3-8.2" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passform</span></a>
+    <nav aria-label="Navigation">
+      <a href="#garage" class="active">Garage</a><a href="#teile">Teilekatalog</a><a href="#ratgeber">Ratgeber</a>
+    </nav>
+    <div class="tools">
+      <button id="search" data-act="search" aria-label="Alle Modelle und Teile durchsuchen" title="Suche (/)"><i data-icon="search"></i></button>
+      <button id="saved" data-act="saved" aria-label="Merkliste" title="Merkliste"><i data-icon="heart"></i><b hidden></b></button>
+      <button id="bag" data-act="bag" aria-label="Warenkorb" title="Warenkorb"><i data-icon="bag"></i><b hidden></b></button>
+      <button id="menu" data-act="menu" aria-label="Menü"><i data-icon="menu"></i></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="garage" class="garage" aria-label="Dein Motorrad">
+    <div class="bound showroom">
+      <div class="backtype" aria-hidden="true">MT-09</div>
+      <div class="profile">
+        <button data-act="garage" class="swap"><i data-icon="cycle"></i> Modell wechseln <i data-icon="down"></i></button>
+        <div id="identity"><div class="make">Yamaha</div><h1>MT-09</h1></div>
+        <p id="modelLine">2024 <span>·</span> Naked Bike</p>
+        <button data-act="specs" id="specs"><i data-icon="info"></i> Fahrzeugdaten</button>
       </div>
-    </header>
-    <div class="theatre">
-      <div id="view" aria-label="Yamaha MT-09 in 3D. Mit der Maus oder den Pfeiltasten drehen." role="group" tabindex="0">
-        <img src="img/studio/poster.webp" width="2040" height="1360" fetchpriority="high" id="poster" alt="Blaues 3D-Modell der Yamaha MT-09 von 2024">
-        <div id="markers"></div>
-      </div>
-      <div class="photo" id="bike" role="group" aria-label="Motorrad, Bauteile antippen"></div>
-      <div id="pitch">
-        <button class="model-choice" data-model><span id="make">Yamaha</span><span id="year">2024</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div id="story">
-          <h1 id="h1">MT-09</h1>
-          <h2 id="chapter" hidden></h2>
-          <p id="caption">Teste Zubehör direkt am Motorrad. Vergleiche Preise und prüfe die Zulassung in der Schweiz.</p>
+      <div class="stage">
+        <div id="photo">
+          <div class="shadow"></div>
+          <div class="subject"><img id="real" src="img/atelier/mt09.jpg" width="4032" height="3024" alt="Yamaha MT-09 in Cyan Storm" fetchpriority="high"><div id="spots"></div></div>
         </div>
-        <div class="ctas">
-          <a id="explore" href="#teile">Teile entdecken <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-          <button data-model id="change">Modell wechseln</button>
-          <button id="exitPreview" hidden>Zur Gesamtansicht</button>
-        </div>
-        <dl class="engine">
-          <div><dd>890 <small>cm³</small></dd><dt>Hubraum</dt></div>
-          <div><dd>119 <small>PS</small></dd><dt>Leistung</dt></div>
-          <div><dd>93 <small>Nm</small></dd><dt>Drehmoment</dt></div>
-        </dl>
+        <div id="view" hidden role="group" tabindex="0" aria-label="3D-Modell mit Maus oder Pfeiltasten drehen"><div id="markers"></div></div>
+        <div id="alternative" hidden></div>
       </div>
-      <div class="tools" role="group" aria-label="3D-Ansicht">
-        <button id="pins" title="Bauteile anzeigen" aria-label="Bauteile anzeigen" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v5m0 10v5m-10-10h5m10 0h5"/><circle cx="12" cy="12" r="1"/></svg></button>
-        <button id="zoomIn" aria-label="Vergrössern" title="Vergrössern"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
-        <button id="zoomOut" aria-label="Verkleinern" title="Verkleinern"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
-        <button id="resetView" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.8 6.5"/></svg></button>
+      <div id="rail" aria-label="Detailansichten">
+        <button data-frame="0" aria-label="Ganzes Motorrad" aria-pressed="true"></button>
+        <button data-frame="1" aria-label="Detailansicht Tank" aria-pressed="false"></button>
+        <button data-frame="2" aria-label="Detailansicht Vorderrad" aria-pressed="false"></button>
       </div>
-      <button id="compareStock" aria-pressed="false" hidden>Serie ansehen</button>
-      <p class="credit" id="credit"></p>
+      <button class="sound" data-act="sound" aria-pressed="false" title="Sound einschalten"><i class="waves"><i></i><i></i><i></i><i></i><i></i></i><span>Sound aus</span></button>
+      <button id="discover" data-act="parts" class="blk"><span>Teile entdecken</span><i data-icon="south"></i></button>
+      <div id="mode">
+        <button data-mode="photo" aria-pressed="true"><i data-icon="camera"></i>Foto</button>
+        <button data-mode="model" aria-pressed="false"><i data-icon="cube"></i>3D-Ansicht</button>
+      </div>
+      <div id="orbitTools" hidden>
+        <button data-act="plus" aria-label="Vergrössern"><i data-icon="plus"></i></button>
+        <button data-act="minus" aria-label="Verkleinern"><i data-icon="minus"></i></button>
+        <button data-act="reset" aria-label="Ganze Maschine zeigen"><i data-icon="reset"></i></button>
+        <button data-act="hot" aria-label="Teile einblenden"><i data-icon="focus"></i></button>
+      </div>
+      <button id="full" data-act="full" aria-label="Grossansicht umschalten" aria-pressed="false"><i data-icon="full"></i></button>
+      <button id="source" data-act="credit" aria-label="Bildnachweis">Foto · Chanokchon</button>
+      <div id="fitNote" hidden></div>
     </div>
-    <div class="deck">
-      <button id="scrollCue"><span class="mouse"></span>Scrollen zum Entdecken</button>
-      <span id="dragInfo"><svg viewBox="0 0 32 24"><path d="M5 16c-8-6 2-10 11-10 18 0 21 12 0 12m4-4-4 4 4 4"/></svg>3D-Ansicht wird geladen …</span>
-      <div id="chapters"><span id="chapterBar"><i></i></span><b id="current">01</b><span>/ 03</span><button id="prev" aria-label="Vorherige Ansicht"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="next" aria-label="Nächste Ansicht"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
-      <a class="alt" href="#teile">Zum Teilekatalog ↓</a>
-    </div>
-    <div class="announcement" role="status" id="notice"></div>
-  </div>
-</section>
-<dialog class="modal" id="garage" aria-labelledby="vehicleTitle">
-  <div class="cap"><h2 id="vehicleTitle">Modell wechseln</h2><button data-close aria-label="Schliessen">×</button></div>
-  <div class="brands" id="brands" role="group" aria-label="Marke wählen"></div>
-  <div class="card">
-    <div class="field"><label for="model">Modell und Baujahr</label><select id="model"></select></div>
-    <dl class="spec"><dt>Typengenehmigung</dt><dd id="tg"></dd><dt>Abgasnorm</dt><dd id="euro"></dd><dt>Bauart</dt><dd id="kind"></dd></dl>
-    <div class="kstat" id="kstat"></div>
-  </div>
-  <button type="button" class="returnMT">Yamaha MT-09 · 3D</button><button class="strong" data-close>Modell ansehen</button>
-</dialog>
-<dialog class="modal" id="basket" aria-labelledby="basketTitle">
-  <div class="cap"><h2 id="basketTitle">Warenkorb</h2><button data-close aria-label="Schliessen">×</button></div>
-  <div id="cartBody"></div>
-</dialog>
-<dialog class="modal" id="assistant" aria-labelledby="aiTitle">
-  <div class="cap"><h2 id="aiTitle">KI-Teilefinder</h2><button data-close aria-label="Schliessen">×</button></div>
-  <p>Was möchtest du an deiner <b id="aiBike"></b> verändern?</p>
-  <form id="aiForm"><input type="search" required id="wish" aria-label="Wunsch beschreiben" placeholder="Z. B. weniger Wind auf der Autobahn" maxlength="240"><button type="submit" class="strong">Suchen</button></form>
-  <div class="examples"><button>Mehr Platz für Gepäck</button><button>Kürzeres Heck</button><button>Auspuff aus Titan</button></div>
-  <div id="suggestions" aria-live="polite"></div>
-  <small>Die KI erkennt Teilekategorien direkt auf deinem Gerät. Deine Eingabe bleibt im Browser. Passform und Zulassung bitte separat prüfen.</small>
-</dialog>
-<main class="wrap" id="teile">
-  <div id="catalogTop"><div><button data-model id="catalogModel"></button><h2>Teilekatalog</h2></div><div class="catalog-actions">
-  <button id="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c.6 7 2 8.4 9 9-7 .6-8.4 2-9 9-.6-7-2-8.4-9-9 7-.6 8.4-2 9-9Zm9-2v6m-3-3h6"/></svg> KI-Teilefinder</button>
-  <button data-cart>Warenkorb <b class="cart-count">0</b></button><a href="#studio">Zum Studio ↑</a>
-  </div></div>
-  <p id="catalogNote">Die 3D-Vorschau zeigt angenäherte Formen. Prüfe die Passform und den Lieferumfang beim Anbieter.</p>
-  <div class="stick" id="stick"><div class="cats grp" id="grp" role="group" aria-label="Hauptkategorie wählen"></div><div class="cats sub" id="cats" role="group" aria-label="Unterkategorie wählen"></div></div>
-  <div class="bar">
-    <input type="search" id="q" placeholder="In dieser Kategorie suchen, z. B. Akrapovič" aria-label="Teile suchen">
-    <label class="tog"><input type="checkbox" id="legal" checked> Nur strassenzugelassene Teile</label>
-    <div class="seg" role="group" aria-label="Eintragung">
-      <button data-e="all" aria-pressed="true">Alle</button><button data-e="no" aria-pressed="false">Eintragungsfrei</button><button data-e="yes" aria-pressed="false">Eintragungspflichtig</button>
-    </div>
-    <select id="sort" aria-label="Sortieren"><option value="p">Preis aufsteigend</option><option value="pd">Preis absteigend</option><option value="d">Lieferzeit</option><option value="n">Name A–Z</option></select>
-  </div>
-  <div class="sum"><h2 id="title"></h2><p id="count"></p></div>
-  <div class="rule" id="rule"></div>
-  <div class="grid" id="list"></div>
-
-  <section class="how" id="so">
-    <div><h3><b>1</b> Modell wählen</h3><p>Marke, Modell und Baujahr auswählen. Eine Zulassung gilt immer nur für bestimmte Typen und Baujahre. Mit der <a href="#" id="howsearch">Teilesuche</a> findest du ein Teil auch modellübergreifend.</p></div>
-    <div><h3><b>2</b> Status prüfen</h3><p>Grün: eintragungsfrei. Gelb: zugelassen, muss aber im Fahrzeugausweis eingetragen werden. Rot: keine Strassenzulassung. Blau: vorab beim Strassenverkehrsamt klären.</p></div>
-    <div><h3><b>3</b> Preise vergleichen</h3><p>Angebote mehrerer Shops, bei Bestellungen aus dem Ausland mit geschätzter MWST und Verzollung. Bis zu drei Teile lassen sich direkt nebeneinander vergleichen.</p></div>
-    <div><h3><b>4</b> Zur MFK</h3><p>Gemerkte Teile ergeben eine Liste mit Gesamtpreis. Du kannst sie teilen und als <a href="#merkliste" id="howmerk">MFK-Checkliste</a> ausdrucken.</p></div>
   </section>
-  <!--NEU--><section class="guides neu" id="neu"><h2>Neu im Katalog</h2><p>Stand 09.12.2026: 2459 neue oder geprüfte Teile.</p><p><a href="yamaha-mt-03/bremse.html">Yamaha MT-03 · Bremsen</a> <small>+6</small> · <a href="yamaha-mt-10/bremse.html">Yamaha MT-10 · Bremsen</a> <small>+6</small> · <a href="yamaha-mt-125/bremse.html">Yamaha MT-125 · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r125/bremse.html">Yamaha YZF-R125 · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r3/bremse.html">Yamaha YZF-R3 · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r7/bremse.html">Yamaha YZF-R7 · Bremsen</a> <small>+6</small> · <a href="yamaha-tracer-9/bremse.html">Yamaha Tracer 9 · Bremsen</a> <small>+6</small> · <a href="yamaha-xsr900/bremse.html">Yamaha XSR900 · Bremsen</a> <small>+6</small> · <a href="yamaha-xsr900-gp/bremse.html">Yamaha XSR900 GP · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r1/bremse.html">Yamaha YZF-R1 · Bremsen</a> <small>+5</small> · <a href="yamaha-tracer-7/bremse.html">Yamaha Tracer 7 · Bremsen</a> <small>+5</small> · <a href="yamaha-xsr125/bremse.html">Yamaha XSR125 · Bremsen</a> <small>+5</small></p><p>Neue Ratgeber: <a href="ratgeber/sitzposition-lenker-fussrasten.html">Sitzposition anpassen: Lenker, Riser, Hebel und Fussrasten</a> · <a href="ratgeber/toeff-kennzeichen-vorschriften.html">Töff-Kennzeichen: Halter, Winkel und Beleuchtung</a></p></section><!--/NEU-->
+  <section class="bound catalog" id="teile">
+    <div class="catalogTitle">
+      <h2>Teilekatalog <small id="total"></small></h2>
+      <div class="toolbar">
+        <label class="field"><i data-icon="search"></i><input id="filterText" type="search" aria-label="In den Teilen suchen" placeholder="Was suchst du?"></label>
+        <button data-act="ai" class="ai"><i data-icon="spark"></i>KI-Teilefinder</button>
+        <button data-act="filter" id="filters"><i data-icon="tune"></i>Filter <b></b></button>
+      </div>
+    </div>
+    <div class="groups" id="groups" aria-label="Teilegruppen"></div>
+    <div class="browse">
+      <div class="category" id="category" aria-label="Kategorie"></div>
+      <div class="bar">
+        <div id="showing" aria-live="polite"></div>
+        <div class="controls">
+          <label class="ordering"><i data-icon="sort"></i><select id="order" aria-label="Sortieren"><option value="default">Sortierung</option><option value="up">Preis aufsteigend</option><option value="down">Preis absteigend</option><option value="fast">Lieferzeit</option><option value="az">Name A–Z</option></select><i data-icon="down"></i></label>
+          <button data-layout="grid" aria-pressed="true" aria-label="Galerie"><i data-icon="grid"></i></button>
+          <button data-layout="list" aria-pressed="false" aria-label="Liste"><i data-icon="list"></i></button>
+        </div>
+      </div>
+      <div id="rule"></div>
+      <div id="products"></div>
+      <button id="more" class="line-btn" data-act="more" hidden>Weitere Teile laden <i data-icon="down"></i></button>
+    </div>
+  </section>
+  <div id="ratgeber" class="bound">
+      <!--NEU--><section class="guides neu" id="neu"><h2>Neu im Katalog</h2><p>Stand 09.12.2026: 2459 neue oder geprüfte Teile.</p><p><a href="yamaha-mt-03/bremse.html">Yamaha MT-03 · Bremsen</a> <small>+6</small> · <a href="yamaha-mt-10/bremse.html">Yamaha MT-10 · Bremsen</a> <small>+6</small> · <a href="yamaha-mt-125/bremse.html">Yamaha MT-125 · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r125/bremse.html">Yamaha YZF-R125 · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r3/bremse.html">Yamaha YZF-R3 · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r7/bremse.html">Yamaha YZF-R7 · Bremsen</a> <small>+6</small> · <a href="yamaha-tracer-9/bremse.html">Yamaha Tracer 9 · Bremsen</a> <small>+6</small> · <a href="yamaha-xsr900/bremse.html">Yamaha XSR900 · Bremsen</a> <small>+6</small> · <a href="yamaha-xsr900-gp/bremse.html">Yamaha XSR900 GP · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r1/bremse.html">Yamaha YZF-R1 · Bremsen</a> <small>+5</small> · <a href="yamaha-tracer-7/bremse.html">Yamaha Tracer 7 · Bremsen</a> <small>+5</small> · <a href="yamaha-xsr125/bremse.html">Yamaha XSR125 · Bremsen</a> <small>+5</small></p><p>Neue Ratgeber: <a href="ratgeber/sitzposition-lenker-fussrasten.html">Sitzposition anpassen: Lenker, Riser, Hebel und Fussrasten</a> · <a href="ratgeber/toeff-kennzeichen-vorschriften.html">Töff-Kennzeichen: Halter, Winkel und Beleuchtung</a></p></section><!--/NEU-->
   <!--RG--><section class="guides"><h2>Ratgeber</h2><p><a href="ratgeber/eintragen-toeff-schweiz.html">Töff umbauen: Was muss in der Schweiz eingetragen werden?</a></p><p>Einbau-Anleitungen: <a href="ratgeber/einbau-heckblinker-atto-df.html">Heck-Blinker</a> · <a href="ratgeber/einbau-spiegel-lenkerende.html">Spiegel</a> · <a href="ratgeber/einbau-sturzpads.html">Sturzpads</a> · <a href="ratgeber/einbau-kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="ratgeber/einbau-hebel.html">Hebel</a> · <a href="ratgeber/einbau-auspuff-endtopf.html">Auspuff-Endtopf</a> · <a href="ratgeber/einbau-windschild.html">Windschild</a> · <a href="ratgeber/einbau-luftfilter.html">Luftfilter</a> · <a href="ratgeber/einbau-kettensatz.html">Kettensatz</a></p><p><a href="ratgeber/mfk-toeff.html">Töff-MFK: Fristen, Ablauf, Kosten und Checkliste</a></p><p><a href="ratgeber/toeff-laerm-auspuff.html">Töff-Lärm: Welcher Auspuff ist erlaubt und was droht, wenn er zu laut ist?</a></p><p><a href="ratgeber/umbau-eintragen-ablauf.html">Töff-Umbau eintragen lassen: So läuft es beim Strassenverkehrsamt</a></p><p><a href="ratgeber/toeffteile-ausland-bestellen.html">Töffteile im Ausland bestellen: Zoll, MWST und Gebühren</a></p><p><a href="ratgeber/toeff-drosseln-a35kw.html">Töff drosseln für Kategorie A 35 kW: Regeln und Ablauf</a></p><p><a href="ratgeber/led-licht-toeff.html">LED-Licht am Töff: Was ist in der Schweiz erlaubt?</a></p><p><a href="ratgeber/toeff-tieferlegen.html">Töff tieferlegen: Was ist in der Schweiz erlaubt?</a></p><p><a href="ratgeber/illegaler-umbau-toeff-folgen.html">Illegaler Umbau am Töff: Busse, Versicherung und Folgen</a></p><p><a href="ratgeber/toeff-kennzeichen-vorschriften.html">Töff-Kennzeichen: Halter, Winkel und Beleuchtung</a></p><p><a href="ratgeber/sitzposition-lenker-fussrasten.html">Sitzposition anpassen: Lenker, Riser, Hebel und Fussrasten</a></p><!--/RG-->
-  <p>Yamaha MT-07: <a href="yamaha-mt-07/auspuff.html">Auspuff</a> · <a href="yamaha-mt-07/blinker.html">Blinker</a> · <a href="yamaha-mt-07/spiegel.html">Spiegel</a> · <a href="yamaha-mt-07/lenker.html">Lenker</a> · <a href="yamaha-mt-07/kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="yamaha-mt-07/licht.html">Licht</a></p>
+    </section>
+    <details class="directory"><summary>Alle Modellübersichten</summary><div>  <p>Yamaha MT-07: <a href="yamaha-mt-07/auspuff.html">Auspuff</a> · <a href="yamaha-mt-07/blinker.html">Blinker</a> · <a href="yamaha-mt-07/spiegel.html">Spiegel</a> · <a href="yamaha-mt-07/lenker.html">Lenker</a> · <a href="yamaha-mt-07/kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="yamaha-mt-07/licht.html">Licht</a></p>
   <p>Kawasaki Z900: <a href="kawasaki-z900/auspuff.html">Auspuff</a> · <a href="kawasaki-z900/blinker.html">Blinker</a> · <a href="kawasaki-z900/spiegel.html">Spiegel</a> · <a href="kawasaki-z900/lenker.html">Lenker</a> · <a href="kawasaki-z900/kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="kawasaki-z900/licht.html">Licht</a></p>
   <p>Honda CB650R: <a href="honda-cb650r/auspuff.html">Auspuff</a> · <a href="honda-cb650r/blinker.html">Blinker</a> · <a href="honda-cb650r/spiegel.html">Spiegel</a> · <a href="honda-cb650r/lenker.html">Lenker</a> · <a href="honda-cb650r/kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="honda-cb650r/licht.html">Licht</a></p>
   <p>Triumph Street Triple 765: <a href="triumph-street-triple-765/auspuff.html">Auspuff</a> · <a href="triumph-street-triple-765/blinker.html">Blinker</a> · <a href="triumph-street-triple-765/spiegel.html">Spiegel</a> · <a href="triumph-street-triple-765/lenker.html">Lenker</a> · <a href="triumph-street-triple-765/kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="triumph-street-triple-765/licht.html">Licht</a></p>
@@ -457,18 +113,22 @@ footer{padding-block:36px 96px}
   <p>KTM 890 Adventure: <a href="ktm-890-adventure/auspuff.html">Auspuff</a> · <a href="ktm-890-adventure/blinker.html">Blinker</a> · <a href="ktm-890-adventure/spiegel.html">Spiegel</a> · <a href="ktm-890-adventure/lenker.html">Lenker</a> · <a href="ktm-890-adventure/kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="ktm-890-adventure/licht.html">Licht</a></p>
   <p>KTM 390 Duke: <a href="ktm-390-duke/auspuff.html">Auspuff</a> · <a href="ktm-390-duke/blinker.html">Blinker</a> · <a href="ktm-390-duke/spiegel.html">Spiegel</a> · <a href="ktm-390-duke/lenker.html">Lenker</a> · <a href="ktm-390-duke/kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="ktm-390-duke/licht.html">Licht</a></p>
   <p>Yamaha MT-09: <a href="yamaha-mt-09/auspuff.html">Auspuff</a> · <a href="yamaha-mt-09/blinker.html">Blinker</a> · <a href="yamaha-mt-09/spiegel.html">Spiegel</a> · <a href="yamaha-mt-09/lenker.html">Lenker</a> · <a href="yamaha-mt-09/kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="yamaha-mt-09/licht.html">Licht</a></p>
-  <p>Triumph Trident 660: <a href="triumph-trident-660/auspuff.html">Auspuff</a> · <a href="triumph-trident-660/blinker.html">Blinker</a> · <a href="triumph-trident-660/spiegel.html">Spiegel</a> · <a href="triumph-trident-660/lenker.html">Lenker</a> · <a href="triumph-trident-660/kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="triumph-trident-660/licht.html">Licht</a></p></section>
-  <p class="note">Alle Modelle: reale Produkte und Preise (Stand 06.12.2026), CH-Regeln nach asa-Richtlinie 2b (2026), ohne Gewähr. Die Markenfarben sind frei nachempfunden, es besteht keine Verbindung zu den Herstellern. Die Motorrad-Abbildungen sind KI-generierte Illustrationen.</p>
+  <p>Triumph Trident 660: <a href="triumph-trident-660/auspuff.html">Auspuff</a> · <a href="triumph-trident-660/blinker.html">Blinker</a> · <a href="triumph-trident-660/spiegel.html">Spiegel</a> · <a href="triumph-trident-660/lenker.html">Lenker</a> · <a href="triumph-trident-660/kennzeichenhalter.html">Kennzeichenhalter</a> · <a href="triumph-trident-660/licht.html">Licht</a></p></div></details>
+  </div>
 </main>
-
-<footer><div class="wrap"><a class="logo" href="#" aria-label="Passform, zum Seitenanfang"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 2.8 27.4 9.4v13.2L16 29.2 4.6 22.6V9.4z"/><path class="ck" d="m10.4 16.3 3.9 3.9 7.3-8.2" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passform</span></a>
-<p>Passform zeigt, welche Motorradteile in der Schweiz zugelassen sind und was eingetragen werden muss. Grundlage ist die asa-Richtlinie 2b. Alle Angaben ohne Gewähr, verbindlich ist das Strassenverkehrsamt deines Kantons.</p>
-<p><strong>Partnerlinks:</strong> Einige Links zu Shops sind Partnerlinks. Bei einem Kauf erhält Passform eine kleine Provision. Am Preis ändert sich für dich nichts, und die Einstufung eines Teils hängt nie davon ab.</p>
-<p><a href="ratgeber/eintragen-toeff-schweiz.html">Ratgeber</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div></footer>
-
-<button class="fab" id="fab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.6l-5.5 3.9z"/></svg>Merkliste <b id="fabn">0</b></button>
-<div class="cbar" id="cbar" hidden><button id="cgo" type="button">Vergleichen <b id="cbn">0</b></button><button id="cclr" type="button" aria-label="Vergleich leeren">✕</button></div>
-<div class="sheet" id="sheet" aria-hidden="true"><div class="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle" id="panel"></div></div>
+<footer>
+  <div class="bound bottom"><div><a class="logo" href="#top" aria-label="Passform, zur Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 2.8 27.4 9.4v13.2L16 29.2 4.6 22.6V9.4z"/><path class="ck" d="m10.4 16.3 3.9 3.9 7.3-8.2" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passform</span></a><p>Motorradteile und Zubehör für die Schweiz.</p></div><div><a href="#garage">Garage</a><a href="#teile">Teilekatalog</a><a href="#ratgeber">Ratgeber</a></div>
+  <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button data-act="credit">Bildnachweise</button></div>
+  <div class="fine"><p>Passform zeigt, welche Motorradteile in der Schweiz zugelassen sind und was eingetragen werden muss. Grundlage ist die asa-Richtlinie 2b. Alle Angaben ohne Gewähr, verbindlich ist das Strassenverkehrsamt deines Kantons.</p>
+<p><strong>Partnerlinks:</strong> Einige Links zu Shops sind Partnerlinks. Bei einem Kauf erhält Passform eine kleine Provision. Am Preis ändert sich für dich nichts, und die Einstufung eines Teils hängt nie davon ab.</p></div></div>
+</footer>
+<aside id="compare" hidden></aside>
+<div id="notice" role="status"></div>
+<dialog id="drawer" aria-labelledby="panelTitle">
+  <div class="panelTop"><button data-act="back" aria-label="Zurück" hidden><i data-icon="west"></i></button><h2 id="panelTitle"></h2><button data-act="close" aria-label="Schliessen"><i data-icon="close"></i></button></div>
+  <div id="body"></div>
+  <div id="dock"></div>
+</dialog>
 
 <script>
 {
@@ -652,12 +312,11 @@ const SEO={speedtriple:'triumph-speed-triple-1200',daytona660:'triumph-daytona-6
 const RATE={CHF:1,EUR:.94,GBP:1.08};
 const SHOPS=[{n:'Polo CH',f:1},{n:'MOTEA CH',f:.95},{n:'FC-Moto',f:1.04}];
 const AZ={EE:'Eignungserklärung Hersteller',EG:'EG-Typgenehmigung',E:'E-Prüfzeichen',TG:'Teilegutachten',OEM:'Originalteil',none:'Keine Strassenzulassung',ABE:'ABE (Deutschland)',frei:'Keine Prüfung nötig',unk:'Zulassung im Shop prüfen'};
-const BM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.6l-5.5 3.9z"/></svg>';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chf=n=>'CHF '+n.toLocaleString('de-CH');
 const st={model:'mt09',cat:'auspuff',legal:true,e:'all',q:'',sort:'p'};
-try{const s=JSON.parse(localStorage.getItem('toeffcheck')||'{}');if(s.studio&&s.model&&MODELS.some(m=>m.id===s.model))st.model=s.model}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('toeffcheck')||'{}');if(s.model&&MODELS.some(m=>m.id===s.model))st.model=s.model}catch(e){}
 const save=()=>{try{localStorage.setItem('toeffcheck',JSON.stringify({model:st.model,studio:true}))}catch(e){}};
 const M=()=>MODELS.find(x=>x.id===st.model);
 function status(p){if(p.s)return{ok:{k:'ok',t:'Eintragungsfrei'},warn:{k:'warn',t:'Eintragungspflichtig'},no:{k:'no',t:'Keine Strassenzulassung'},chk:{k:'chk',t:'Vorabklärung beim StVA'}}[p.s];if(!p.ok.includes(st.model))return{k:'no',t:p.a==='none'?'Nur Rennstrecke':'Nicht für dieses Modell zugelassen'};return p.ein?{k:'warn',t:'Eintragungspflichtig'}:{k:'ok',t:'Eintragungsfrei'}}
@@ -686,57 +345,6 @@ const hsh=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),1
 const pkey=(m,p)=>m+'~'+hsh((p.url||'')+'|'+p.n);
 const isM=p=>MERK.some(x=>x.k===pkey(st.model,p));
 function snap(m,p){const old=st.model;st.model=m;const s=status(p),b=prices(p)[0],mm=MODELS.find(x=>x.id===m),h=howto(p);st.model=old;return{k:pkey(m,p),m,ms:mm.b+' '+mm.s,n:p.n,br:p.br,c:p.c,s:s.k,stt:s.t,img:p.img||'',t:b.t,ap:!!(b.l&&b.l!=='CH'&&!b.z),shop:b.n,url:b.url||p.url||'',how:h}}
-function mBadge(){const n=MERK.length;$('#fab').hidden=!n;$('#fabn').textContent=n;$('#navmerk').classList.toggle('saved',!!n);$('#navmerk span').textContent=n?`Merkliste (${n})`:'Merkliste'}
-const mSave=()=>{try{localStorage.setItem(MK,JSON.stringify(MERK))}catch(e){}mBadge()};
-function toggleM(p){const k=pkey(st.model,p);if(MERK.some(x=>x.k===k))MERK=MERK.filter(x=>x.k!==k);else MERK.push(snap(st.model,p));mSave()}
-const mLink=()=>location.origin+location.pathname+'#merk='+MERK.map(x=>x.k).join(',');
-function mText(){const tot=MERK.reduce((a,x)=>a+x.t,0);return 'Meine Teileliste (Passform)\n'+MERK.map(x=>`- ${x.br} ${x.n} (${x.ms}): ${x.stt}, ${x.ap?'≈ ':''}CHF ${x.t} bei ${x.shop}${x.url?'\n  '+x.url:''}`).join('\n')+`\nTotal: ${MERK.some(x=>x.ap)?'≈ ':''}CHF ${tot}\n`+mLink()}
-function openMerk(msg){
- const groups=[...new Set(MERK.map(x=>x.ms))],tot=MERK.reduce((a,x)=>a+x.t,0),ap=MERK.some(x=>x.ap),w=MERK.filter(x=>x.s==='warn'),c=MERK.filter(x=>x.s==='chk'),hows=[...new Map(MERK.filter(x=>x.how).map(x=>[x.how,x])).values()];
- $('#panel').innerHTML=`<div class="phead"><div><span style="color:var(--mut);font-weight:600;font-size:14px">${MERK.length} ${MERK.length===1?'Teil':'Teile'}</span><h2 id="dTitle">Meine Merkliste</h2></div><button class="x" id="close" aria-label="Schliessen">✕</button></div>
- ${MERK.length?groups.map(g=>`${groups.length>1?`<h3 class="mmod">${esc(g)}</h3>`:''}${MERK.filter(x=>x.ms===g).map(x=>`<div class="mrow">${x.img?`<span class="th"><img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('no');this.remove()"></span>`:'<span class="th no"></span>'}<div><small>${esc(x.br)}${groups.length>1?'':' · '+esc(x.ms)}</small><h4>${esc(x.n)}</h4><span class="badge b-${x.s}">${esc(x.stt)}</span></div><div class="ra"><strong>${x.ap?'≈ ':''}${chf(x.t)}</strong><small>bei ${esc(x.shop)}</small>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener nofollow">Zum Shop</a>`:''}<button class="rm" data-rm="${esc(x.k)}">Entfernen</button></div></div>`).join('')}`).join('')+`
- <div class="mtot"><span>Total günstigste Angebote</span><strong>${ap?'≈ ':''}${chf(tot)}</strong></div><p class="note">${ap?'≈: Bei Shops im Ausland mit 8,1 % MWST und rund CHF 20 Verzollung geschätzt, pro Bestellung. ':''}Versand nicht eingerechnet. Preise vom 06.12.2026.</p>
- ${w.length?`<div class="mhint"><strong>${w.length} ${w.length===1?'Teil muss':'Teile müssen'} eingetragen werden:</strong> ${w.map(x=>esc(x.n)).join(', ')}. ${w.length>1?'Lass sie zusammen prüfen, das spart Gebühren. ':''}<a href="ratgeber/umbau-eintragen-ablauf.html">So läuft das Eintragen</a></div>`:''}
- ${c.length?`<div class="mhint"><strong>Vor dem Kauf beim Strassenverkehrsamt klären:</strong> ${c.map(x=>esc(x.n)).join(', ')}.</div>`:''}
- ${hows.length?`<h3 style="font-size:20px;margin-top:18px">Einbau-Anleitungen</h3><p class="cmp">${hows.map(x=>`<a class="btn ghost" href="${esc(x.how)}">${esc(CATS.find(k=>k.id===x.c)?.n||'Anleitung')}</a>`).join('')}</p>`:''}
- <div class="mact"><button class="btn" id="mshare">Liste teilen</button><button class="btn ghost" id="mcopy">Als Text kopieren</button><button class="btn ghost" id="mprint">MFK-Checkliste drucken</button><button class="btn ghost" id="mclear">Liste leeren</button></div><p class="note" id="mmsg" role="status">${esc(msg||'Die Liste ist nur in diesem Browser gespeichert. Mit «Liste teilen» bekommst du einen Link, der sie auf jedem Gerät öffnet.')}</p>`
- :`<p style="margin-top:16px">Noch nichts gemerkt. Tippe bei einem Teil auf «Merken», dann erscheint es hier, mit Gesamtpreis und den Hinweisen fürs Eintragen.</p><div class="mact"><button class="btn ghost" id="mprint">Leere MFK-Checkliste drucken</button></div>`}`;
- $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#close').focus();
-}
-
-const vLink=()=>location.origin+location.pathname+'#vg='+VG.map(i=>pkey(st.model,PARTS[i])).join(',');
-function vText(){const m=M();return `Teile-Vergleich für ${m.b} ${m.s} (Passform)\n`+VG.map(i=>{const p=PARTS[i],s=status(p),b=prices(p)[0],ap=b.l&&b.l!=='CH'&&!b.z;return `- ${pname({br:p.br,n:p.n})}: ${ap?'≈ ':''}CHF ${b.t} bei ${b.n}, ${s.t}`}).join('\n')+'\n'+vLink()}
-async function vShare(){const u=vLink();try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Teile-Vergleich (Passform)',url:u});return}await navigator.clipboard.writeText(u);$('#vmsg').textContent='Link kopiert. Wer ihn öffnet, sieht diesen Vergleich.'}catch(e){if(e&&e.name==='AbortError')return;prompt('Link zum Kopieren:',u)}}
-async function vImport(){const h=location.hash.match(/^#vg=([\w~,]+)/);if(!h)return;history.replaceState(null,'',location.pathname+location.search);const ks=h[1].split(',').filter(k=>/^\w+~\w+$/.test(k)).slice(0,VGMAX),id=ks.length&&ks[0].split('~')[0];if(!id||!MODELS.some(x=>x.id===id))return;if(id!==st.model||!PARTS.length)await setModel(id);if(st.model!==id)return;VG=ks.map(k=>PARTS.findIndex(p=>pkey(id,p)===k)).filter(i=>i>=0);vgBar();render();if(!VG.length)return;openVG(VG.length<ks.length?'Ein Teil aus dem Link gibt es nicht mehr, es fehlt im Vergleich.':'Vergleich aus dem geteilten Link.')}
-// Teile-Vergleich: bis 3 Teile des aktuellen Modells nebeneinander
-let VG=[];const VGMAX=3;let vgT=0;
-function vgBar(msg){const b=$('#cbar');b.hidden=!VG.length;$('#cgo').innerHTML=msg?esc(msg):`Vergleichen <b id="cbn">${VG.length}</b>`;clearTimeout(vgT);if(msg)vgT=setTimeout(()=>vgBar(),2200)}
-function toggleVG(i){if(VG.includes(i))VG=VG.filter(x=>x!==i);else if(VG.length>=VGMAX){vgBar('Max. 3 Teile');return}else VG.push(i);vgBar();render()}
-function openVG(msg){
- const m=M(),xs=VG.map(i=>{const p=PARTS[i],s=status(p),pr=prices(p),b=pr[0];return{i,p,s,pr,b,fs:fastest(pr),h:howto(p),ap:!!(b.l&&b.l!=='CH'&&!b.z)}}),n=xs.length;
- const minT=Math.min(...xs.map(x=>x.b.t)),cheap=xs.filter(x=>x.b.t===minT),ok=xs.filter(x=>x.s.k==='ok'),cats=new Set(xs.map(x=>x.p.c)).size>1;
- const nm=x=>esc(pname({br:x.p.br,n:x.p.n}));
- const ein=x=>x.s.k==='no'?'Nicht zulässig':x.s.k==='chk'?'Beim Strassenverkehrsamt klären':x.s.k==='warn'?'Ja, beim Strassenverkehrsamt':'<span class="good">Nein</span>';
- const row=(l,f)=>`<tr><th scope="row">${l}</th>${xs.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`;
- const sum=n<2?'<p class="note" style="margin-top:14px">Wähle bei einem weiteren Teil «Vergleichen», dann siehst du die Unterschiede nebeneinander.</p>'
-  :`<p class="vsum">Am günstigsten: <strong>${cheap.map(nm).join(', ')}</strong> (${cheap[0].ap?'≈ ':''}${chf(minT)}). ${ok.length===n?'Keines der Teile muss eingetragen werden.':ok.length?`Ohne Eintrag: ${ok.map(nm).join(', ')}.`:'Keines kommt ohne Eintrag durch die MFK.'}</p>`;
- $('#panel').innerHTML=`<div class="phead"><div><span style="color:var(--mut);font-weight:600;font-size:14px">${esc(m.b+' '+m.s)} · ${n} ${n===1?'Teil':'Teile'}</span><h2 id="dTitle">Teile vergleichen</h2></div><button class="x" id="close" aria-label="Schliessen">✕</button></div>${sum}
- <div class="scroll"><table class="vgt" style="min-width:${matchMedia('(max-width:600px)').matches?88+n*124:112+n*170}px"><thead><tr><td></td>${xs.map(x=>`<th scope="col">${x.p.img?`<span class="th"><img src="${esc(x.p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('no');this.remove()"></span>`:'<span class="th no"></span>'}<small>${esc(x.p.br)}</small><span class="vn">${esc(x.p.n)}</span><button class="rm" data-vrm="${x.i}">Entfernen</button></th>`).join('')}</tr></thead><tbody>
- ${row('Preis in der CH',x=>`<strong>${x.ap?'≈ ':''}${chf(x.b.t)}</strong>${n>1&&x.b.t===minT?'<span class="best">günstigster</span>':''}<small>bei ${esc(x.b.n)}${x.pr.length>1?` · ${x.pr.length} Angebote`:''}</small>`)}
- ${row('Status',x=>`<span class="badge b-${x.s.k}">${esc(x.s.t)}</span>`)}
- ${row('Eintrag nötig',ein)}
- ${row('Zulassung',x=>esc(AZ[x.p.a]||'–'))}
- ${cats?row('Kategorie',x=>esc(CATS.find(c=>c.id===x.p.c)?.n||'')):''}
- ${row('Ausführung',x=>esc(x.p.t||'–'))}
- ${row('Lieferung',x=>esc((x.fs&&x.fs.lz)||x.b.lz||'Im Shop prüfen'))}
- ${row('Einbau',x=>x.h?`<a href="${esc(x.h)}">Anleitung lesen</a>`:'<span style="color:var(--mut)">Keine Anleitung</span>')}
- ${row('',x=>`${x.b.url?`<a class="btn" href="${esc(x.b.url)}" target="_blank" rel="noopener nofollow">Zum Shop</a>`:''}<button class="btn ghost" data-vd="${x.i}">Details</button>`)}
- </tbody></table></div>
- <p class="note">${xs.some(x=>x.ap)?'≈: Bei Shops im Ausland mit 8,1 % MWST und rund CHF 20 Verzollung geschätzt. ':''}Versand nicht eingerechnet. Preise vom 06.12.2026. Links können Partnerlinks sein.</p>
- <div class="mact">${n>1?'<button class="btn" id="vshare">Vergleich teilen</button><button class="btn ghost" id="vcopy">Als Text kopieren</button>':''}<button class="btn ghost" id="vclr">Vergleich leeren</button></div>${n>1||msg?`<p class="note" id="vmsg" role="status">${esc(msg||'Mit «Vergleich teilen» bekommst du einen Link, der genau diesen Vergleich öffnet, z. B. für Kollegen oder deine Garage.')}</p>`:''}`;
- $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#close').focus();
-}
-
 const CHK_DOC=['Fahrzeugausweis (Original)','Aufgebot / Termin der MFK','Rechnungen der umgebauten Teile','Gutachten oder Eignungserklärungen für eintragungspflichtige Teile','Bei Auspuff: Genehmigung bzw. Lieferantenbestätigung, dB-Killer montiert','Ausgebaute Originalteile, falls ein Teil nicht zugelassen ist'];
 const CHK_SELF=['Abblend- und Fernlicht funktionieren','Rücklicht und Bremslicht (vorne und hinten auslösen)','Alle Blinker und die Kontrollleuchte','Kennzeichenbeleuchtung und Rückstrahler hinten','Hupe','Beide Spiegel fest und ohne Risse','Reifen: mindestens 1,6 mm Profil, keine Risse oder Beulen','Bremsbeläge und Bremsflüssigkeit (Stand, Alter)','Kette gespannt und geschmiert','Keine Öl- oder Kühlmittelverluste','Lenkkopflager ohne Spiel, Gasgriff geht selbst zurück','Auspuff dicht, nicht lauter als im Original','Kontrollschild fest und gut lesbar','Motorrad gewaschen, auch unten am Motor'];
 const pname=x=>{const b=(x.br||'').trim(),n=x.n.trim(),k=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');return !b||k(n).startsWith(k(b))||k(n).includes(k(b))?n:b+' '+n};
@@ -755,74 +363,7 @@ function printCheck(){
  <p class="pfoot">Erstellt am ${d} mit toefflegal.ch · Mehr dazu: toefflegal.ch/ratgeber/mfk-toeff.html · Angaben ohne Gewähr, massgebend ist dein Strassenverkehrsamt.</p></section>`}).join('');
  window.print();
 }
-
-const norm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
-let GS=null,gsQ='',gsLegal=true;
-async function gsIndex(){if(GS)return GS;const all=await Promise.all(MODELS.map(m=>load(m.id).then(d=>[m,d]).catch(()=>[m,[]])));const old=st.model;GS=[];
- for(const [m,d] of all){st.model=m.id;for(const p of d){if(!p.fit.includes(m.id)||NOCAT[m.id]?.includes(p.c))continue;const s=status(p),b=prices(p)[0],cn=CATS.find(c=>c.id===p.c)?.n||'';
- GS.push({m,p,s,b,cn,h:norm([p.br,p.n,p.t,cn,m.b,m.s,m.n,b&&b.n].join(' ')),hn:norm(p.br+' '+p.n)})}}st.model=old;return GS}
-function gsRender(){const box=$('#gsres');if(!box)return;const q=norm(gsQ).trim();
- if(q.length<2){box.innerHTML='<p class="note">Mindestens 2 Zeichen. Beispiele: <button class="btn ghost" data-gq="Akrapovic">Akrapovič</button> <button class="btn ghost" data-gq="Lenkerendenspiegel">Lenkerendenspiegel</button> <button class="btn ghost" data-gq="Kellermann">Kellermann</button> <button class="btn ghost" data-gq="Sturzpads">Sturzpads</button></p>';return}
- if(!GS){box.innerHTML='<p class="note" role="status">Lade alle Teile …</p>';gsIndex().then(gsRender,()=>box.innerHTML='<p class="note">Die Teile konnten nicht geladen werden. Bitte Seite neu laden.</p>');return}
- const tk=q.split(/\s+/);let r=GS.filter(x=>tk.every(t=>x.h.includes(t))&&(!gsLegal||x.s.k!=='no'));
- const sc=x=>(x.m.id===st.model?0:10)+tk.filter(t=>!x.hn.includes(t)).length*3+({ok:0,warn:1,chk:2,no:3}[x.s.k]||0);
- r.sort((a,b)=>sc(a)-sc(b)||a.b.t-b.b.t);const nm=new Set(r.map(x=>x.m.id)).size,more=r.length-80;
- box.innerHTML=`<p class="note" role="status">${r.length?`${r.length} ${r.length===1?'Teil':'Teile'} für ${nm} ${nm===1?'Modell':'Modelle'}`:'Keine Treffer. Versuch es mit weniger Wörtern oder schalte «Nur legal» aus.'}</p>`+r.slice(0,80).map(x=>`<button class="sres" data-gm="${x.m.id}" data-gi="${GS.indexOf(x)}">${x.p.img?`<span class="th"><img src="${esc(x.p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('no');this.remove()"></span>`:'<span class="th no"></span>'}<span><small><span class="smod${x.m.id===st.model?' me':''}">${esc(x.m.b+' '+x.m.s)}</span>${esc(x.cn)}</small><h4>${esc(x.p.br?x.p.br+' ':'')}${esc(x.p.n)}</h4><span class="badge b-${x.s.k}">${esc(x.s.t)}</span></span><strong>${x.b.l&&x.b.l!=='CH'&&!x.b.z?'≈ ':''}${chf(x.b.t)}</strong></button>`).join('')+(more>0?`<p class="note">Und ${more} weitere. Gib einen genaueren Begriff ein, z. B. mit Modell.</p>`:'');}
-function openSearch(q){if(typeof q==='string')gsQ=q;
- $('#panel').innerHTML=`<div class="phead"><div><span style="color:var(--mut);font-weight:600;font-size:14px">Alle ${MODELS.length} Modelle</span><h2 id="dTitle">Teile suchen</h2></div><button class="x" id="close" aria-label="Schliessen">✕</button></div>
- <div class="gsbox"><input type="search" id="gsq" placeholder="Marke, Teil oder Modell, z. B. Akrapovič MT-07" aria-label="Alle Teile durchsuchen" autocomplete="off" value="${esc(gsQ)}"></div>
- <div class="gsopt"><label class="tog"><input type="checkbox" id="gslegal"${gsLegal?' checked':''}> Nur strassenzugelassene Teile</label><span>Treffer für dein Modell stehen zuoberst.</span></div><div id="gsres"></div>`;
- $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');const i=$('#gsq');i.focus();i.setSelectionRange(i.value.length,i.value.length);gsRender();gsIndex().then(()=>{if($('#gsres'))gsRender()},()=>{});
-}
-async function gsPick(mid,gi){const x=GS[gi];closePart();await setModel(mid);st.cat=x.p.c;render();const i=PARTS.indexOf(x.p);$('#teile').scrollIntoView();if(i>=0)openPart(i)}
-async function mShare(){const u=mLink();try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Meine Teileliste (Passform)',url:u});return}await navigator.clipboard.writeText(u);$('#mmsg').textContent='Link kopiert. Wer ihn öffnet, sieht deine Merkliste.'}catch(e){if(e&&e.name==='AbortError')return;prompt('Link zum Kopieren:',u)}}
-async function mImport(){const m=location.hash.match(/^#merk=([\w~,]+)/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);const ks=m[1].split(',').filter(k=>/^\w+~\w+$/.test(k)).slice(0,60);let add=0;for(const id of [...new Set(ks.map(k=>k.split('~')[0]))]){if(!MODELS.some(x=>x.id===id))continue;let d;try{d=await load(id)}catch(e){continue}for(const p of d){const k=pkey(id,p);if(ks.includes(k)&&!MERK.some(x=>x.k===k)){MERK.push(snap(id,p));add++}}}mSave();openMerk(add?`${add} ${add===1?'Teil':'Teile'} aus dem geteilten Link übernommen.`:'')}
-
-function drawBike(){
- const m=M(),legal=fits().filter(p=>!st.legal||status(p).k!=='no');
- const counts=Object.fromEntries(CATS.map(c=>[c.id,legal.filter(p=>p.c===c.id).length]));
- const box=$('#bike');
- box.style.aspectRatio='4/3';
- if(m.id==='mt09'){box.innerHTML='';$('#credit').textContent=''}else if(!m.img){box.innerHTML=`<div class="nophoto"><span class="np-b">${esc(m.b)}</span><strong>${esc(m.s)}</strong><span class="np-n">Foto folgt. Teile wählst du unten über die Kategorien.</span></div>`;$('#credit').textContent='';}else
- box.innerHTML=`<img src="${esc(m.img)}" srcset="${esc(m.img.replace('.webp','-480.webp'))} 480w, ${esc(m.img.replace('.webp','-720.webp'))} 720w, ${esc(m.img)} 1000w" sizes="(min-width: 1000px) 720px, calc(100vw - 40px)" alt="${esc(m.b+' '+m.s)}, Seitenansicht, KI-Illustration" width="1000" height="750" fetchpriority="high">`+CATS.filter(c=>m.hs[c.id]).map(c=>{let [x,y,sd]=m.hs[c.id];if(sd==='r'&&x>70)sd='l';if(sd==='l'&&x<30)sd='r';if((sd==='t'||sd==='b')&&x<25)sd+=' al';if((sd==='t'||sd==='b')&&x>75)sd+=' ar';return `<button class="hs${c.id===st.cat?' on':''}" data-c="${c.id}" style="left:${x}%;top:${y}%" aria-pressed="${c.id===st.cat}" aria-label="${esc(c.n)}, ${counts[c.id]} ${counts[c.id]===1?'Teil':'Teile'}"><span class="ring"></span><span class="dot"></span><span class="lbl ${sd}">${esc(c.n)} · ${counts[c.id]}</span></button>`}).join('');
- if(m.img&&m.id!=='mt09')$('#credit').textContent='KI-Illustration, Details können vom Originalmodell abweichen.';{const all=fits().filter(p=>!NOCAT[st.model]?.includes(p.c)),S=all.map(status);$('#kstat').innerHTML=`<div><b>${all.length}</b><span>Teile im Katalog</span></div><div class="k-ok"><b>${S.filter(x=>x.k==='ok').length}</b><span>eintragungs&shy;frei</span></div><div class="k-warn"><b>${S.filter(x=>x.k==='warn').length}</b><span>eintragungs&shy;pflichtig</span></div>`}
- if(NOCAT[st.model]?.includes(st.cat))st.cat=CATS[0].id;const avail=c=>!NOCAT[st.model]?.includes(c),G=grpOf(st.cat),gsum=g=>g.c.filter(avail).reduce((a,c)=>a+(counts[c]||0),0);
- $('#grp').innerHTML=GROUPS.map(g=>`<button class="chip tab" data-g="${g.id}" aria-pressed="${g===G}">${esc(g.n)}<small>${gsum(g)}</small></button>`).join('');
- $('#cats').innerHTML=G.c.length>1?G.c.filter(avail).map(id=>CATS.find(c=>c.id===id)).map(c=>`<button class="chip subc${counts[c.id]?'':' zero'}" data-c="${c.id}" aria-pressed="${c.id===st.cat}">${esc(c.n)}<small>${counts[c.id]}</small></button>`).join(''):'';$('#cats').hidden=G.c.length<2;
- for(const row of [$('#grp'),$('#cats')]){const on=row.querySelector('[aria-pressed=true]');if(on)row.scrollLeft=on.offsetLeft-row.clientWidth/2+on.offsetWidth/2;}
-}
-
-function render(){
- document.getElementById("studio").classList.toggle("is-mt",st.model==="mt09");
- const m=M(),[acc,on]=BRANDS[m.b];
- document.documentElement.style.setProperty('--acc',acc);document.documentElement.style.setProperty('--on',on);
- $('#brands').innerHTML=Object.keys(BRANDS).map(b=>`<button class="brandbtn" data-b="${esc(b)}" aria-pressed="${b===m.b}"><span>${esc(b)}</span></button>`).join('');
- {const r=$('#brands'),o=r.querySelector('[aria-pressed=true]');if(o&&r.scrollWidth>r.clientWidth)r.scrollLeft=o.offsetLeft-r.clientWidth/2+o.offsetWidth/2}
- {const L=MODELS.filter(x=>x.b===m.b),opt=x=>`<option value="${x.id}"${x.id===m.id?' selected':''}>${esc(x.n)}</option>`;$('#model').innerHTML=L.length>6?Object.keys(KIND).filter(k=>L.some(x=>x.k===k)).map(k=>`<optgroup label="${esc(KIND[k])}">${L.filter(x=>x.k===k).map(opt).join('')}</optgroup>`).join(''):L.map(opt).join('')}
- $('#tg').textContent=m.tg||'siehe Fahrzeugausweis';$('#euro').textContent=m.e;$('#kind').textContent=KIND[m.k];
- $('#h1').textContent=m.s;document.title=`${m.b} ${m.s}: Teile mit Schweizer Zulassung | Passform`;
- drawBike();
- const q=st.q.trim().toLowerCase();
- let rows=fits().filter(p=>p.c===st.cat).map(p=>({p,s:status(p),pr:prices(p)}));
- if(st.legal)rows=rows.filter(r=>r.s.k!=='no');
- if(st.e==='no')rows=rows.filter(r=>r.s.k==='ok');
- if(st.e==='yes')rows=rows.filter(r=>r.s.k==='warn');
- if(q)rows=rows.filter(r=>(r.p.br+' '+r.p.n+' '+r.p.t).toLowerCase().includes(q));
- rows.sort(st.sort==='d'?(a,b)=>((fastest(a.pr)||{d:99}).d-(fastest(b.pr)||{d:99}).d)||a.pr[0].t-b.pr[0].t:st.sort==='n'?(a,b)=>a.p.n.localeCompare(b.p.n):st.sort==='pd'?(a,b)=>b.pr[0].t-a.pr[0].t:(a,b)=>a.pr[0].t-b.pr[0].t);
- $('#title').textContent=`${CATS.find(c=>c.id===st.cat).n} für ${m.b} ${m.s}`;
- {const r=RULES[st.cat];$('#rule').classList.remove('open');$('#rule').innerHTML=`<p><strong>Regel in der Schweiz:</strong> ${esc(r[0])}</p><button class="more" type="button">Ganze Regel lesen</button><small>${esc(r[1])} · Angaben ohne Gewähr${SEO[st.model]&&PARTS.some(p=>p.c===st.cat)?` · <a href="${SEO[st.model]}/${st.cat==='kennzeichen'?'kennzeichenhalter':st.cat}.html">Mehr zu diesem Modell</a>`:''}</small>`}
- $('#count').textContent=`${rows.length} ${rows.length===1?'Teil':'Teile'} · ${rows.filter(r=>r.s.k==='ok').length} eintragungsfrei · ${rows.filter(r=>r.s.k==='warn').length} eintragungspflichtig`;
- $('#list').innerHTML=rows.length?rows.map(r=>`<div class="iw"><button class="item" data-i="${PARTS.indexOf(r.p)}">
-   <span class="pimg">${r.p.img?`<img src="${esc(r.p.img)}" alt="${esc(r.p.br+' '+r.p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'Bild im Shop'}))">`:`<span class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 7"/></svg>Bild im Shop</span>`}</span>
-   <span class="brand">${esc(r.p.br)}</span><h3>${esc(r.p.n)}</h3>
-   <span class="meta">${esc(r.p.t)} · ${esc(AZ[r.p.a])}</span>
-   <span class="badge b-${r.s.k}">${esc(r.s.t)}</span>
-   <span class="foot"><span class="price"><small>${r.pr.length>1?'günstigst bei ':''}${esc(r.pr[0].n)}</small>${r.pr.length>1?'ab ':''}${r.pr[0].l&&r.pr[0].l!=='CH'&&!r.pr[0].z?'≈ ':''}${chf(r.pr[0].t)}</span><span class="meta">${r.pr.length>1?r.pr.length+' Angebote':r.pr[0].l&&r.pr[0].l!=='CH'&&!r.pr[0].z?'inkl. MWST/Zoll geschätzt':r.pr[0].z?'inkl. MWST und Zoll':'Shoppreis'}${fastest(r.pr)?'<br>Lieferung: '+esc(fastest(r.pr).lz):''}</span></span></button><button class="fav" data-f="${PARTS.indexOf(r.p)}" aria-pressed="${isM(r.p)}" aria-label="${isM(r.p)?'Von der Merkliste entfernen':'Merken'}: ${esc(r.p.n)}">${BM}</button><button class="vgb" data-v="${PARTS.indexOf(r.p)}" aria-pressed="${VG.includes(PARTS.indexOf(r.p))}" aria-label="Vergleichen: ${esc(r.p.n)}">${VG.includes(PARTS.indexOf(r.p))?'✓ Im Vergleich':'Vergleichen'}</button></div>`).join('')
-  :!PARTS.length&&$('#list').getAttribute('aria-busy')?`<div class="empty">Teile werden geladen …</div>`:!fits().some(p=>p.c===st.cat)?`<div class="empty"><strong>Hier haben wir noch keine Teile für dein Motorrad.</strong><br>Wir ergänzen die Liste laufend. Die CH-Regel oben gilt trotzdem, auch für Teile, die du anderswo findest.</div>`:`<div class="empty"><strong>Keine passenden Teile.</strong><br>Lockere die Filter oder schalte "Nur legal in der CH" aus.<br><button class="btn ghost" id="reset" style="margin-top:10px">Filter zurücksetzen</button></div>`;
- window.dispatchEvent(new Event('parts:render'));
-}
-
-function openPart(i){
+function checks(i){
  const p=PARTS[i],s=status(p),pr=prices(p),fs=fastest(pr),m=M();
  const steps=p.c==='hebel'&&s.k==='warn'?['Beim Hersteller die Eignungserklärung für deinen Fahrzeugtyp verlangen (eine deutsche ABE reicht nicht automatisch).','Hebel montieren, Bremslicht- und Kupplungsschalter testen.','Änderung beim Strassenverkehrsamt deines Kantons melden und das Motorrad vorführen.','Die Änderung wird im Fahrzeugausweis eingetragen.']
   :p.c==='lenker'&&s.k==='warn'?['Beim Hersteller die Eignungserklärung für dein Motorrad verlangen (oft als PDF beim Produkt).','Montieren und bei vollem Lenkeinschlag prüfen: nichts darf anschlagen, kein Kabel darf spannen.','Die Änderung beim Strassenverkehrsamt deines Kantons melden und das Motorrad vorführen.','Die Änderung wird im Fahrzeugausweis eingetragen.']
@@ -832,50 +373,14 @@ function openPart(i){
   :s.k==='no'?['Dieses Teil darf an deinem Modell nicht auf der Strasse gefahren werden.','Erlaubt ist es nur auf abgesperrten Strecken, z. B. an einem Trackday im Ausland.','Suche eine Alternative mit Zulassung für dein Modell.']
   :s.k==='warn'?['Zulassungsdokument ('+AZ[p.a]+') ausdrucken und im Fahrzeug mitführen.','Teil korrekt montieren, bei Auspuffen den dB-Killer drin lassen.','Beim Strassenverkehrsamt eine Abänderung anmelden und das Teil vorführen.','Das Teil wird im Fahrzeugausweis eingetragen.']
   :['Auf das '+AZ[p.a]+' am Teil achten.','Montieren, eine Eintragung ist nicht nötig.','Bei einer Kontrolle zeigst du das Prüfzeichen am Teil.'];
- $('#panel').innerHTML=`<div class="phead"><div><span style="color:var(--mut);font-weight:600;font-size:14px">${esc(p.br)}</span><h2 id="dTitle">${esc(p.n)}</h2></div><span class="pact"><button class="btn ghost mk" id="mk" data-mk="${i}" aria-pressed="${isM(p)}">${BM}${isM(p)?'Gemerkt':'Merken'}</button><button class="x" id="close" aria-label="Schliessen">✕</button></span></div>
-  <span class="badge b-${s.k}">${esc(s.t)}</span>
-  ${p.img?`<div class="simg"><img src="${esc(p.img)}" alt="${esc(p.br+' '+p.n)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>`:''}
-  ${p.info?`<p style="margin:12px 0 0">${esc(p.info)}</p>`:''}
-  <dl class="facts"><div><dt>Für</dt><dd>${esc(m.b+' '+m.n)}</dd></div><div><dt>Zulassung</dt><dd>${esc(AZ[p.a])}</dd></div><div><dt>Ausführung</dt><dd>${esc(p.t)}</dd></div><div><dt>Eintrag nötig</dt><dd>${s.k==='no'?'nicht zulässig':s.k==='chk'?'beim StVA klären':s.k==='warn'||(!p.s&&p.ein)?'Ja':'Nein'}</dd></div></dl>
-  <h3 style="font-size:26px;font-style:italic">${s.k==='no'?'Wichtig':'Ablauf bis zur MFK'}</h3><ol class="steps">${steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${howto(p)?`<p><a class="btn ghost" href="${howto(p)}">Einbau-Anleitung Schritt für Schritt</a></p>`:''}
-  <h3 style="font-size:26px;font-style:italic;margin-top:18px">Wo kaufen? ${pr.length>1?pr.length+' Angebote':''}</h3>
-  <div class="scroll"><table class="offers"><thead><tr><th>Shop</th><th class="n">Preis in der CH</th><th></th></tr></thead><tbody>
-  ${pr.map((x,j)=>`<tr><td><span class="land">${esc(x.l||'')}${x.z?' · verzollt':''}</span>${esc(x.n)}${j===0&&pr.length>1?'<span class="best">günstigster</span>':''}${fs&&fs===x&&pr.filter(y=>y.d).length>1?'<span class="fast">schnellste Lieferung</span>':''}${x.vs?`<small>Versand: ${esc(x.vs)}</small>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="n"><strong>${x.l==='CH'||x.z?'':'≈ '}${chf(x.t)}</strong>${x.cur&&x.cur!=='CHF'?`<small>${esc(x.o)} im Shop</small>`:''}<small>Lieferung: ${x.lz?esc(x.lz):'im Shop prüfen'}</small></td><td class="n">${x.url?`<a class="btn${j?' ghost':''}" href="${esc(x.url)}" target="_blank" rel="noopener nofollow">Zum Shop</a>`:''}</td></tr>`).join('')}</tbody></table></div>
-  <h3 style="font-size:20px;margin-top:16px">Weitere Shops vergleichen</h3><p class="cmp">${CMP.map(([n,u])=>`<a class="btn ghost" href="${esc(u+encodeURIComponent(qstr(p,m)))}" target="_blank" rel="noopener nofollow">${esc(n)}</a>`).join('')}</p><p class="note">Diese Links öffnen die Suche im jeweiligen Shop. Prüfe dort, ob Artikel und Passform genau stimmen.</p>
-  <p class="note" id="shopnote">${p.pd?`Preis zuletzt geprüft am ${esc(p.pd)}, kann sich ändern.`:'Preise abgelesen am 06.12.2026, können sich ändern.'} "≈ in der CH": Bei Shops im Ausland rechnen wir 8,1 % Schweizer MWST und rund CHF 20 Verzollungsgebühr dazu (Schätzung, Versand nicht eingerechnet). Viele EU-Shops ziehen beim Export ihre eigene MWST ab, dann wird es günstiger. ${p.c==='auspuff'?'Auspuff aus dem Ausland: Die Schweizer Lieferantenbestätigung gibt es nur über den CH-Importeur, vorher anfragen. ':''}Links können Partnerlinks sein.</p>${pr[0]&&pr[0].url?`<div class="cta"><span class="price"><small>${pr.length>1?'günstigst bei ':''}${esc(pr[0].n)}</small>${pr[0].l==='CH'||pr[0].z?'':'≈ '}${chf(pr[0].t)}</span><a class="btn" href="${esc(pr[0].url)}" target="_blank" rel="noopener nofollow">Zum Shop</a></div>`:''}`;
- window.dispatchEvent(new CustomEvent('parts:detail',{detail:i}));
- $('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#close').focus();
+ return steps
 }
-const closePart=()=>{$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true')};
-const toList=()=>{const y=$('#teile').getBoundingClientRect().top+scrollY;if(scrollY>y+4||matchMedia('(max-width:600px)').matches)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-const setCat=c=>{st.cat=c;render()};
-let busy=0;
-async function setModel(id){if(!MODELS.some(m=>m.id===id))return;if(id!==st.model&&VG.length){VG=[];vgBar()}st.model=id;save();const t=++busy;const L=$('#list');L.setAttribute('aria-busy','true');PARTS=[];render();let d;try{d=await load(id)}catch(e){if(t!==busy)return;L.removeAttribute('aria-busy');render();L.innerHTML='<div class="empty">Die Teile konnten nicht geladen werden. Bitte Seite neu laden.</div>';return}if(t!==busy)return;PARTS=d;L.removeAttribute('aria-busy');if(!fits().some(p=>p.c===st.cat))st.cat=fits().find(p=>!NOCAT[id]?.includes(p.c)&&(!st.legal||status(p).k!=='no'))?.c||'auspuff';render()}
+window.passform={
+ BRANDS,MODELS,KIND,CATS,GROUPS,NOCAT,SEO,RULES,AZ,CMP,load,st,M,save,esc,chf,status,ht,howto,qstr,prices,fastest,pkey,snap,isM,pname,printCheck,checks,
+ get parts(){return PARTS},set parts(value){PARTS=value},
+ get saved(){return MERK},set saved(value){MERK=value;try{localStorage.setItem(MK,JSON.stringify(value))}catch{}}
+}
 
-$('#brands').addEventListener('click',e=>{const b=e.target.closest('.brandbtn');if(b)setModel((MODELS.find(m=>m.b===b.dataset.b&&m.img)||MODELS.find(m=>m.b===b.dataset.b)).id)});
-$('#model').addEventListener('change',e=>setModel(e.target.value));
-$('#bike').addEventListener('click',e=>{const g=e.target.closest('.hs');if(g){const c=g.dataset.c;setCat(c);if(matchMedia('(max-width:600px)').matches)toList();else{const n=document.querySelector(`.hs[data-c="${c}"]`);if(n)n.focus()}}});
-$('#grp').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const g=GROUPS.find(x=>x.id===b.dataset.g),ok=g.c.filter(c=>!NOCAT[st.model]?.includes(c)),cnt=Object.fromEntries(ok.map(c=>[c,fits().filter(p=>p.c===c&&(!st.legal||status(p).k!=='no')).length])),pick=ok.find(c=>cnt[c])||ok[0];const y=$('#teile').getBoundingClientRect().top+scrollY;setCat(pick);if(scrollY>y+4)scrollTo({top:y})});
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){const y=$('#teile').getBoundingClientRect().top+scrollY;setCat(b.dataset.c);if(scrollY>y+4)scrollTo({top:y})}});
-$('#rule').addEventListener('click',e=>{if(e.target.closest('.more'))$('#rule').classList.add('open')});
-$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
-$('#legal').addEventListener('change',e=>{st.legal=e.target.checked;render()});
-$('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
-document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.e=b.dataset.e;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-$('#list').addEventListener('click',e=>{if(e.target.id==='reset'){st.q='';st.e='all';st.legal=false;$('#q').value='';$('#legal').checked=false;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.e==='all'));render();return}const v=e.target.closest('.vgb');if(v){toggleVG(+v.dataset.v);return}const f=e.target.closest('.fav');if(f){toggleM(PARTS[+f.dataset.f]);render();return}const it=e.target.closest('.item');if(it)openPart(+it.dataset.i)});
-$('#sheet').addEventListener('click',e=>{const mk=e.target.closest('#mk');if(mk){toggleM(PARTS[+mk.dataset.mk]);const on=MERK.some(x=>x.k===pkey(st.model,PARTS[+mk.dataset.mk]));mk.setAttribute('aria-pressed',on);mk.innerHTML=BM+(on?'Gemerkt':'Merken');render();return}const vr=e.target.closest('[data-vrm]');if(vr){VG=VG.filter(x=>x!==+vr.dataset.vrm);vgBar();render();if(VG.length)openVG();else closePart();return}const vd=e.target.closest('[data-vd]');if(vd){openPart(+vd.dataset.vd);return}if(e.target.id==='vshare'){vShare();return}if(e.target.id==='vcopy'){navigator.clipboard.writeText(vText()).then(()=>$('#vmsg').textContent='Vergleich als Text kopiert.',()=>prompt('Vergleich zum Kopieren:',vText()));return}if(e.target.id==='vclr'){VG=[];vgBar();render();closePart();return}const rm=e.target.closest('[data-rm]');if(rm){MERK=MERK.filter(x=>x.k!==rm.dataset.rm);mSave();render();openMerk();return}if(e.target.id==='mprint'){printCheck();return}if(e.target.id==='mshare'){mShare();return}if(e.target.id==='mcopy'){navigator.clipboard.writeText(mText()).then(()=>$('#mmsg').textContent='Liste als Text kopiert.',()=>prompt('Liste zum Kopieren:',mText()));return}if(e.target.id==='mclear'){if(confirm('Merkliste wirklich leeren?')){MERK=[];mSave();render();openMerk()}return}if(e.target.id==='sheet'||e.target.id==='close')closePart();if(e.target.matches('[data-shop]')){e.preventDefault();$('#shopnote').style.color='var(--warn)'}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePart()});
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();openSearch()}});
-$('#sbtn').addEventListener('click',()=>openSearch());
-$('#sheet').addEventListener('input',e=>{if(e.target.id==='gsq'){gsQ=e.target.value;gsRender()}});
-$('#sheet').addEventListener('change',e=>{if(e.target.id==='gslegal'){gsLegal=e.target.checked;gsRender()}});
-$('#sheet').addEventListener('click',e=>{const g=e.target.closest('[data-gq]');if(g){gsQ=g.dataset.gq;$('#gsq').value=gsQ;gsRender();return}const r=e.target.closest('.sres');if(r)gsPick(r.dataset.gm,+r.dataset.gi)});
-window.addEventListener('hashchange',()=>{mImport();vImport()});
-$('#fab').addEventListener('click',()=>openMerk());
-$('#cgo').addEventListener('click',()=>{if(VG.length)openVG()});$('#cclr').addEventListener('click',()=>{VG=[];vgBar();render()});
-$('#navmerk').addEventListener('click',e=>{e.preventDefault();openMerk()});$('#howmerk').addEventListener('click',e=>{e.preventDefault();openMerk()});$('#howsearch').addEventListener('click',e=>{e.preventDefault();openSearch()});
-window.catalogue={get parts(){return PARTS},get model(){return M()},categories:CATS,openPart,closePart,setModel,setCat,pkey,esc,chf,prices,status,st,render};
-mBadge();setModel(st.model).then(mImport).then(vImport);
 }
 </script>
 </body>

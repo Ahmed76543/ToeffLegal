@@ -1,0 +1,575 @@
+import {equipment} from '../studio/fit.js'
+import {cue,setSound} from '../studio/audio.js'
+import {partArt} from './part-art.js'
+
+const P=window.passform
+const {M,MODELS,BRANDS,KIND,GROUPS,CATS,SEO,RULES,st,esc,chf,pkey,prices,status}=P
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s)
+const paths={
+ search:'M20.5 20.5 16 16 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
+ heart:'M20.4 5.5c-2.5-2.6-6.8-1.6-8.4 1.1-1.6-2.7-5.9-3.7-8.4-1.1-3.8 4 0 9 8.4 15 8.4-6 12.2-11 8.4-15Z',
+ bag:'M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 1 1 8 0v3',
+ cycle:'M8 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0m14 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0M5 16l4-6h6l-4 6H5zm14 0L15 6h-3M3 9l6 1',
+ east:'M3 12h17m-6-6 6 6-6 6',south:'M12 3v17m-6-6 6 6 6-6',west:'M21 12H4m6 6-6-6 6-6',down:'m6 9 6 6 6-6',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.2',
+ camera:'M3 7h4l1.7-3h6.6L17 7h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ cube:'m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',
+ full:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',reset:'M4 5v6h6M4 11a8 8 0 1 1 1.8 6.5',
+ grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+ focus:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v6m0 10v6M1 12h6m10 0h6',
+ list:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',menu:'M3 6h18M3 12h18M3 18h18',plus:'M4 12h16M12 4v16',minus:'M4 12h16',
+ close:'m5 5 14 14M19 5 5 19',sort:'M7 20V4L3 8m14-4v16l4-4',tune:'M3 7h5m5 0h8M3 17h9m5 0h4M13 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m4 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+ spark:'M10 3Q11 11 19 12 11 13 10 21 9 13 1 12 9 11 10 3ZM19 1v6m-3-3h6M20 17v4m-2-2h4',
+ check:'M4 12l5 5L20 6',external:'M5 19 19 5M6 5h13v13',compare:'M3 6h18m-5-4 5 4-5 4m5 8H3m5-4-5 4 5 4',
+ bin:'M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7',
+ arrow:'M9 6l6 6-6 6'
+}
+const icon=n=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[n]}"/></svg>`
+for(const i of $$('[data-icon]'))i.outerHTML=icon(i.dataset.icon)
+const button=(action,label,cl='line-btn')=>`<button data-act="${action}" class="${cl}">${label}</button>`
+const mini=(act,name,title,state)=>`<button data-act="${act}" class="mini" title="${esc(title)}" aria-label="${esc(title)}" ${state==null?'':'aria-pressed="'+state+'"'}>${icon(name)}</button>`
+const choice=(attr,id,text,selected)=>`<button data-${attr}="${id}" aria-pressed="${selected}">${text}</button>`
+const money=p=>chf(prices(p)[0].t), part=i=>P.parts[i], key=i=>pkey(M().id,part(i)), mapping=i=>equipment.get(key(i))
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const studio=$('#garage'),panel=$('#drawer'),body=$('#body')
+const mt=()=>M().id==='mt09'
+const getGroup=k=>GROUPS.find(g=>g.c.includes(k))
+const sourceKey='passform.cart.v1'
+const names=Object.fromEntries(CATS.map(c=>[c.id,c.n]))
+const heroNames={auspuff:'Auspuff',spiegel:'Spiegel',gepaeck:'Gepäck',licht:'Licht',bremse:'Bremsen',sitzbank:'Sitzbank',lenker:'Lenker',blinker:'Blinker',kennzeichen:'Kennzeichenhalter'}
+let cart=[],indices=[],vg=[],group='',category='',limit=12,sort='default',q='',filters={},layout='grid'
+let frame=0,is3D=false,vm,request3D,selected=null,stock=false,pins=false,announcement,req=0,previous,openState='',searchCache
+try{cart=JSON.parse(localStorage.getItem(sourceKey)||'[]').filter(k=>typeof k==='string')}catch{}
+function say(text){
+  clearTimeout(announcement);$('#notice').textContent=text
+  announcement=setTimeout(()=>$('#notice').textContent='',3100)
+}
+function close(){panel.close();previous=null;openState=''}
+function draw(title,html='',dock='',type='normal',back=null){
+  previous=back
+  openState=type
+  $('#panelTitle').textContent=title
+  $('.panelTop [data-act=back]').hidden=!back
+  panel.className=type
+  body.innerHTML=html
+  $('#dock').innerHTML=dock
+  $('#dock').hidden=!dock
+  if(!panel.open){panel.showModal();cue('open')}
+  body.scrollTop=0
+  $('.panelTop [data-act=close]').focus({preventScroll:true})
+}
+panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)close()})
+panel.addEventListener('close',()=>{if(!panel.open)openState=''})
+function garage(){
+  draw('Motorrad wählen',`<label class="field"><i>${icon('search')}</i><input id="modelSearch" type="search" placeholder="Marke oder Modell suchen" aria-label="Motorrad suchen"></label>
+    <div id="brands"></div><div id="models"></div>`)
+  let b=M().b
+  function refresh(){
+    const needle=normalize($('#modelSearch').value)
+    $('#brands').innerHTML=Object.keys(BRANDS).map(x=>choice('brand',x,x,b===x&&!needle)).join('')
+    const list=MODELS.filter(m=>needle?normalize(m.b+m.n).includes(needle):m.b===b)
+    $('#models').innerHTML=list.map(m=>`<button data-bike="${m.id}" class="entry" aria-pressed="${m.id===M().id}"><span><small>${esc(m.b)} · ${esc(KIND[m.k])}</small><b>${esc(m.n)}</b></span>${m.id==='mt09'?icon('cube'):''}${icon(m.id===M().id?'check':'arrow')}</button>`).join('')||'<p>Kein Modell gefunden.</p>'
+  }
+  $('#modelSearch').oninput=refresh
+  $('#brands').onclick=e=>{if(e.target.dataset.brand){b=e.target.dataset.brand;$('#modelSearch').value='';refresh()}}
+  refresh()
+}
+function specs(){
+  const m=M()
+  const data=[['Modell',m.b+' '+m.n],['Bauart',KIND[m.k]],['Typengenehmigung',m.tg||'Siehe Fahrzeugausweis'],['Abgasnorm',m.e]]
+  if(mt())data.push(['Hubraum','890 cm³'],['Leistung','87,5 kW / 119 PS'],['Drehmoment','93 Nm'],['Radstand','1’430 mm'])
+  draw('Fahrzeugdaten',facts(data)+`<p>Massgebend sind die Angaben in deinem Fahrzeugausweis.</p>${mt()?'<a href="https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf" target="_blank" rel="noopener">Datenblatt von Yamaha ↗</a>':''}`,button('garage','Modell wechseln '+icon('cycle'),'blk'))
+}
+const facts=rows=>'<dl>'+rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v||'–')}</dd></div>`).join('')+'</dl>'
+function resetFilters(){
+  filters={};q='';$('#filterText').value='';limit=12;sort='default';$('#order').value='default'
+}
+async function select(id,jump=false){
+  if(!MODELS.some(m=>m.id===id))return
+  const current=++req
+  st.model=id;P.save();P.parts=[];vg=[];group=category='';selected=null;stock=false;resetFilters()
+  is3D=false;studio.classList.remove('live','expanded','other')
+  document.body.classList.remove('expanded')
+  const m=M()
+  document.title=m.b+' '+m.s+' – Teile und Zubehör | Passform'
+  $('.backtype').textContent=m.s
+  $('.make').textContent=m.b
+  $('h1').textContent=m.s
+  $('h1').classList.toggle('wide',m.s.length>7)
+  $('#modelLine').textContent=[m.n.match(/\(([^)]+)\)/)?.[1],KIND[m.k]].filter(Boolean).join('  ·  ')
+  $('#alternative').hidden=mt()
+  for(const el of $$('#mode,#rail'))el.hidden=!mt()
+  $('#source').textContent=mt()?'Foto · Chanokchon':m.img?'KI-Illustration':''
+  $('#source').hidden=!mt()&&!m.img
+  if(!mt()){
+    studio.classList.add('other')
+    $('#alternative').innerHTML=m.img?`<img src="${esc(m.img)}" alt="Illustration ${esc(m.s)}">${spots(m.hs)}`:'<div class="missing">'+icon('cycle')+'Keine Modellaufnahme verfügbar</div>'
+    studio.style.setProperty('--tint',BRANDS[m.b][0])
+  }
+  $('#view').hidden=true;$('#photo').hidden=!mt();$('#fitNote').hidden=true;$('#orbitTools').hidden=true
+  if(mt())photo(0)
+  $('#products').innerHTML='<p>Teile werden geladen …</p>'
+  $('#groups').innerHTML=$('#category').innerHTML=$('#rule').innerHTML=''
+  $('#compare').hidden=true;$('#total').textContent='';$('#showing').textContent=''
+  if(jump)window.scrollTo(0,0)
+  try{
+    const items=await P.load(id)
+    if(req!==current)return
+    P.parts=items;badges();render();syncModel()
+  }catch(e){if(req===current)$('#products').innerHTML='<p>Teile konnten nicht geladen werden.</p>'+button('retry','Erneut laden')}
+}
+function spots(positions){
+  return Object.entries(positions).map(([id,[x,y]])=>`<button class="spot" style="left:${x}%;top:${y}%" data-hotspot="${id}" aria-label="${names[id]} entdecken">${icon('plus')}<span>${heroNames[id]||names[id]}</span></button>`).join('')
+}
+$('#spots').innerHTML=spots({bremse:[22,77],lenker:[60,29],sitzbank:[79,41],auspuff:[49,78]})
+function photo(n=0){
+  if(is3D&&studio.classList.contains('tour'))window.scrollTo({top:0,behavior:'instant'})
+  is3D=false;frame=n;selected=null;stock=false
+  studio.classList.remove('live')
+  $('#photo').hidden=false;$('#view').hidden=true;$('#orbitTools').hidden=true
+  $('#photo').dataset.frame=n
+  for(const axis of ['x','y'])$('#photo').style.removeProperty('--pan-'+axis)
+  for(const b of $$('[data-frame]'))b.setAttribute('aria-pressed',Number(b.dataset.frame)===n)
+  $('#source').textContent='Foto · Chanokchon'
+  modes();cue('move')
+}
+// Pan across the actual high-resolution photo in either detail view.
+const sheet=$('#photo')
+sheet.addEventListener('pointermove',e=>{
+  if(!frame||reduce.matches||e.pointerType!=='mouse')return
+  const rect=sheet.getBoundingClientRect()
+  const x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5
+  sheet.style.setProperty('--pan-x',(-x*43)+'%')
+  sheet.style.setProperty('--pan-y',(-y*45)+'%')
+})
+sheet.addEventListener('pointerleave',()=>{
+  for(const axis of ['x','y'])sheet.style.removeProperty('--pan-'+axis)
+})
+function modes(){
+  $('#fitNote').hidden=!is3D
+  $('#rail').hidden=is3D||!mt()
+  for(const b of $$('[data-mode]'))b.setAttribute('aria-pressed',is3D===(b.dataset.mode==='model'))
+}
+let mountedKeys=null
+function syncModel(){
+  if(!vm||!mt())return
+  const signature=stock?'':indices.map(key).join('/')
+  if(signature===mountedKeys)return
+  mountedKeys=signature
+  vm.update(stock?[]:indices.map(mapping).filter(Boolean))
+}
+const views=['360°-Ansicht','Cockpit','Antrieb']
+const tourMedia=matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 665px)')
+const showroom=$('.showroom')
+function note3d(){
+  const item=selected!=null&&part(selected)?mapping(selected):null
+  const tour=!item&&tourMedia.matches
+  studio.classList.toggle('tour',tour)
+  const steps=tour?'<div class="steps">'+views.map((label,i)=>'<button data-step="'+i+'" aria-label="'+label+'" aria-pressed="false"></button>').join('')+'</div>':''
+  $('#fitNote').innerHTML=`<b>${item?esc(item.label):stock?'Serienzustand':'360°-Ansicht'}</b>
+    <p>${item?esc((item.visible?'':'Von aussen verdeckt. ')+item.note):tour?'Für die Kamerafahrt scrollen oder zum Drehen ziehen.':'Zum Drehen ziehen. Formen und Montagepositionen sind angenähert.'}</p>${steps}
+    ${item?button('reset','Gesamtansicht','text-btn'):''} ${indices.some(i=>mapping(i)?.visible)?button('stock',stock?'Umbau zeigen':'Serie zeigen','text-btn'):''}`
+  if(tour)pose()
+}
+tourMedia.addEventListener('change',()=>{if(is3D){note3d();pose()}})
+async function model(i=null){
+  if(!mt())return
+  if(!window.WebGL2RenderingContext){say('Dieses Gerät unterstützt kein WebGL 2.');return}
+  const token=req
+  is3D=true;selected=i;stock=false
+  $('#view').hidden=false;$('#photo').hidden=true;$('#orbitTools').hidden=false
+  studio.classList.add('live')
+  $('#source').textContent='3D-Modell · Annäherung'
+  modes();note3d();cue('turn')
+  try{
+    if(!request3D)request3D=import('../studio/viewer.js').then(v=>v.createViewer($('#view'),byCategory,()=>cue('turn')))
+    vm=await request3D
+    if(!is3D||token!==req)return
+    vm.pins(pins);syncModel()
+    pose(true)
+  }catch{request3D=null;if(mt()){photo();say('3D konnte nicht geladen werden. Das Originalfoto ist verfügbar.')}}
+}
+function trackLength(){
+  return Math.max(0,studio.offsetHeight-showroom.offsetHeight)
+}
+function pose(reset=false){
+  if(!is3D||panel.open)return
+  const distance=trackLength()
+  const progress=distance?Math.max(0,Math.min(2,2*window.scrollY/distance)):0
+  if(distance){
+    const chapter=Math.round(progress)
+    const title=$('#fitNote b')
+    const name=stock&&chapter===0?'Serienzustand':views[chapter]
+    if(title&&title.textContent!==name)title.textContent=name
+    for(const el of $$('.steps button')){
+      const active=Number(el.dataset.step)===chapter
+      if(el.ariaPressed!==String(active))el.setAttribute('aria-pressed',active)
+    }
+  }
+  vm?.show(progress,selected!==null?mapping(selected):null,reset)
+}
+let frameRequest
+function scroll(){
+  if(frameRequest)return
+  frameRequest=requestAnimationFrame(()=>{
+    frameRequest=null;pose()
+    const rect=studio.getBoundingClientRect()
+    if(!reduce.matches&&rect.bottom>=0){
+      const t=Math.max(0,-rect.top/rect.height)
+      studio.style.setProperty('--lift',t*10+'%')
+      studio.style.setProperty('--zoom',1+.215*t*t*(3-2*t))
+      studio.style.setProperty('--drift',-t*7+'%')
+    }
+    const section=$('#ratgeber').getBoundingClientRect().top<innerHeight*.45?2:rect.bottom<innerHeight*.35?1:0
+    $$('.head nav a').forEach((b,i)=>b.classList.toggle('active',i===section))
+  })
+}
+window.addEventListener('scroll',scroll,{passive:true})
+window.addEventListener('resize',scroll)
+
+const normalize=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'')
+function toCatalog(instant=false){
+  close();expand(false);$('#teile').scrollIntoView({behavior:instant===true||reduce.matches?'instant':'smooth'})
+}
+function byCategory(id,instant=false){
+  group=getGroup(id)?.id||'';category=id;resetFilters();render();toCatalog(instant)
+}
+function tag(i){
+  const s=status(part(i)),uncertain=mapping(i)?.uncertain
+  return `<span class="tag ${uncertain?'chk':s.k}">${esc(uncertain?'Passform offen':s.t)}</span>`
+}
+const row=i=>({p:part(i),i,price:prices(part(i))[0].t})
+const held=i=>indices.includes(i)
+const removedBy=i=>mapping(i)?.visible?indices.find(j=>mapping(j)?.slot===mapping(i).slot):null
+const paint=(p,i,large=false)=>`<div class="asset">${partArt(p.c,p.n+' '+p.t)}
+  <span class="example">Kategorieillustration</span>
+  ${p.img?`<img loading="${large?'eager':'lazy'}" referrerpolicy="no-referrer" src="${esc(p.img)}" alt="${esc(P.pname(p))}">`:''}</div>`
+function add(i,compact=false){
+  const active=held(i),replacing=!active&&removedBy(i)!=null
+  const title=active?'Aus Warenkorb entfernen':replacing?'Variante ersetzen':'In den Warenkorb'
+  return `<button class="add ${compact?'square':'blk'}" data-add="${i}" aria-pressed="${active}" title="${title}" aria-label="${esc(title+' · '+part(i).n)}">${compact?'':title}${icon(active?'check':replacing?'compare':'plus')}</button>`
+}
+const compareToggle=i=>`<button data-versus="${i}" aria-pressed="${vg.includes(i)}" class="versus">${icon(vg.includes(i)?'check':'compare')}${vg.includes(i)?'Im Vergleich':'Vergleichen'}</button>`
+const fav=i=>`<button class="like" data-save="${i}" aria-pressed="${P.isM(part(i))}" aria-label="${P.isM(part(i))?'Von Merkliste entfernen':'Merken'}">${icon('heart')}</button>`
+function tile(i){
+  const p=part(i),pr=prices(p)
+  return `<article class="product">
+    <div class="visual"><button data-product="${i}" aria-label="${esc(P.pname(p))}">${paint(p,i)}</button>${fav(i)}</div>
+    <div class="data">
+      <div class="meta"><span>${esc(p.br)}</span>${tag(i)}</div>
+      <h3><button data-product="${i}">${esc(p.n)}</button></h3>
+      <div class="description">${esc(p.t||names[p.c])}</div>
+      <div class="buy"><div><strong>${pr.length>1?'ab ':''}${money(p)}</strong><small>${pr.length>1?pr.length+' Angebote':esc(pr[0].n)}${pr[0].l&&pr[0].l!=='CH'&&!pr[0].z?' · geschätzt':''}</small></div>
+        ${add(i,true)}</div>
+      <div class="extra">${compareToggle(i)}<button data-product="${i}">Details ${icon('east')}</button></div>
+    </div></article>`
+}
+document.addEventListener('load',e=>{
+  if(e.target.matches?.('.asset img'))e.target.parentNode.classList.add('loaded')
+},true)
+document.addEventListener('error',e=>{
+  if(e.target.matches?.('.asset img'))e.target.hidden=true
+},true)
+const includesGroup=p=>!group||getGroup(p.c)?.id===group
+function render(){
+  const all=P.parts.map((_,i)=>row(i)).filter(({p})=>!P.NOCAT[st.model]?.includes(p.c))
+  $('#total').textContent=all.length
+  $('#discover span').textContent=all.length?all.length+' Teile ansehen':'Teile entdecken'
+  const available=GROUPS.filter(g=>all.some(x=>g.c.includes(x.p.c)))
+  $('#groups').innerHTML=[{id:'',n:'Alle Teile'},...available].map(g=>choice('group',g.id,g.n,group===g.id)).join('')
+  const counts=id=>all.filter(x=>x.p.c===id).length
+  const cats=group?GROUPS.find(x=>x.id===group).c.filter(counts):[]
+  $('#category').innerHTML=group&&cats.length>1?choice('cat','','Übersicht',!category)+cats.map(k=>choice('cat',k,names[k]+' <small>'+counts(k)+'</small>',k===category)).join(''):''
+  const terms=q.trim().split(/\s+/).map(normalize)
+  const rows=all.filter(({p,i,price})=>{
+    if(!includesGroup(p)||category&&p.c!==category)return false
+    if(filters.status&&filters.status!=='all'&&(filters.status==='allowed'?(status(p).k==='no'||status(p).k==='chk'||mapping(i)?.uncertain):status(p).k!==filters.status))return false
+    if(filters.brand&&p.br!==filters.brand||filters.max&&price>Number(filters.max))return false
+    if(filters.visible&&!mapping(i)?.visible)return false
+    return terms.every(t=>normalize([p.br,p.n,p.t,names[p.c]].join(' ')).includes(t))
+  })
+  const deliver=p=>P.fastest(prices(p))?.d||9999
+  if(sort==='default'&&!group){
+    // Interleave categories instead of showing the first supplier's whole range.
+    const seen=new Map()
+    for(const item of rows){
+      const c=item.p.c
+      item.rank=(seen.get(c)||0)+(mapping(item.i)?.uncertain?10000:0)
+      seen.set(c,item.rank%10000+1)
+    }
+    rows.sort((a,b)=>a.rank-b.rank)
+  }else rows.sort((a,b)=>sort==='up'?a.price-b.price:sort==='down'?b.price-a.price:sort==='az'?a.p.n.localeCompare(b.p.n,'de'):sort==='fast'?deliver(a.p)-deliver(b.p):Number(!!mapping(a.i)?.uncertain)-Number(!!mapping(b.i)?.uncertain))
+  const count=Object.entries(filters).filter(([,v])=>v&&v!=='all').length
+  $('#filters b').textContent=count||''
+  $('#showing').innerHTML=`<strong>${rows.length}</strong> ${rows.length===1?'Ergebnis':'Ergebnisse'} für <button data-act="garage">${esc(M().b+' '+M().s)} ${icon('down')}</button>`
+  $('#rule').innerHTML=category?`<details><summary>${icon('info')} Schweizer Regel für ${esc(names[category])} ${icon('down')}</summary>${rule(category)}</details>`:''
+  $('#products').dataset.layout=layout
+  $('#products').innerHTML=rows.slice(0,limit).map(({i})=>tile(i)).join('')||`<div class="empty"><h3>Keine Treffer</h3><p>Wähle eine andere Kategorie oder setze die Filter zurück.</p>${button('clear','Alle Teile anzeigen','blk')}</div>`
+  $('#more').hidden=rows.length<=limit
+  $('#compare').hidden=!vg.length
+  $('#compare').innerHTML=button('compare',icon('compare')+' Vergleich ('+vg.length+'/3)','blk')+mini('clearVG','close','Vergleich leeren')
+}
+function rule(c){
+  const [text,ref]=RULES[c]
+  return `<p>${esc(text)}</p><small>${esc(ref)} · Angaben ohne Gewähr</small>${SEO[st.model]&&P.parts.some(p=>p.c===c)?`<a href="${SEO[st.model]}/${c==='kennzeichen'?'kennzeichenhalter':c}.html">Mehr zu ${esc(M().s)} ↗</a>`:''}`
+}
+function filter(){
+  const opts=(o,v)=>Object.entries(o).map(([k,n])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`).join('')
+  const vendors=[...new Set(P.parts.map(p=>p.br))].filter(Boolean).sort()
+  draw('Filter',`<div class="filter-form">
+    <label>Zulassungsstatus<select id="approval">${opts({all:'Alle Status',allowed:'Zugelassen mit oder ohne Eintrag',ok:'Eintragungsfrei',warn:'Eintragungspflichtig',chk:'Vorabklärung',no:'Nicht zugelassen'},filters.status)}</select></label>
+    <label>Marke<select id="manufacturer">${opts({'':'Alle Marken',...Object.fromEntries(vendors.map(b=>[b,b]))},filters.brand)}</select></label>
+    <label>Preis bis CHF<input id="priceLimit" type="number" min="0" value="${esc(filters.max||'')}" placeholder="Kein Limit"></label>
+    ${mt()?`<label class="checkbox"><input id="visible" type="checkbox" ${filters.visible?'checked':''}> Mit sichtbarer 3D-Vorschau</label>`:''}
+  </div>`,button('filterOff','Zurücksetzen')+button('apply','Ergebnisse zeigen '+icon('east'),'blk'))
+}
+function details(i,back=null){
+  const p=part(i)
+  if(!p)return
+  const pr=prices(p),fast=P.fastest(pr),m=mapping(i),how=P.howto(p)
+  const offers=pr.map((a,j)=>`<div class="offer"><div><b>${esc(a.n)}</b><small>${esc([a.l,a.lz,a.vs].filter(Boolean).join(' · '))}</small>${a.note?`<small>${esc(a.note)}</small>`:''}
+    ${pr.length>1&&j===0?'<em>Günstigstes Angebot</em>':fast===a&&pr.length>1?'<em>Schnellste Lieferung</em>':''}</div>
+    <strong>${a.l&&a.l!=='CH'&&!a.z?'≈ ':''}${chf(a.t)}<small>${a.cur&&a.cur!=='CHF'?esc(a.o):''}</small></strong>
+    ${a.url?`<a class="shop" href="${esc(a.url)}" target="_blank" rel="noopener nofollow" aria-label="Zu ${esc(a.n)}">${icon('external')}</a>`:''}</div>`).join('')
+  draw(names[p.c],`<div class="detail">
+    <div class="visual">${paint(p,i,true)}${fav(i)}</div>
+    <div class="meta"><span>${esc(p.br)}</span>${tag(i)}</div>
+    <h3>${esc(p.n)}</h3><p>${esc(p.t||'')}</p>
+    <div class="inline"><strong>${pr.length>1?'ab ':''}${money(p)}</strong>${compareToggle(i)}</div>
+    ${m?`<div class="fit-info">${icon(m.visible?'cube':'info')}<span><b>${m.uncertain?'Passform offen':m.visible?'Vereinfachte 3D-Vorschau':'Von aussen nicht sichtbar'}</b> ${esc(m.note)}</span></div>`:''}
+    ${p.info?`<p>${esc(p.info)}</p>`:''}
+    <h4>${pr.length>1?'Preisvergleich':'Angebot'}</h4>${offers}
+    <small>Preisstand ${esc(p.pd||'06.12.2026')}. Ohne Versand. Geschätzte Auslandspreise enthalten laut Katalog 8,1 % MWST und rund CHF 20 für Verzollung. Lieferumfang vor dem Kauf prüfen.</small>
+    <details><summary>Passform und Montage ${icon('down')}</summary>
+    ${facts([['Modell',M().b+' '+M().n],['Nachweis',P.AZ[p.a]],['Katalogstatus',status(p).t]])}
+    <ol>${P.checks(i).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${how?`<a href="${esc(how)}">Einbauanleitung ↗</a>`:''}
+    ${rule(p.c)}</details>
+    <details><summary>Weitere Shops ${icon('down')}</summary>${P.CMP.map(([n,u])=>`<a target="_blank" rel="noopener nofollow" href="${esc(u+encodeURIComponent(P.qstr(p,M())))}">${esc(n)} ↗</a>`).join(' ')}</details>
+  </div>`,add(i),'details',back)
+}
+function badges(){
+  indices=P.parts.map((_,i)=>i).filter(i=>cart.includes(key(i)))
+  for(const [sel,n] of [['#bag',indices.length],['#saved',P.saved.length]]){
+    $(sel+' b').textContent=n;$(sel+' b').hidden=!n
+  }
+}
+function updateCart(i,origin){
+  const k=key(i),has=held(i),replace=removedBy(i)
+  if(has)cart=cart.filter(v=>v!==k)
+  else{
+    if(replace!=null)cart=cart.filter(v=>v!==key(replace))
+    cart.push(k)
+  }
+  try{localStorage.setItem(sourceKey,JSON.stringify(cart))}catch{say('Diese Auswahl bleibt nur im aktuellen Tab.')}
+  cue(has?'remove':'add');badges();render()
+  if(has&&selected===i)selected=null
+  stock=false
+  if(has&&is3D){syncModel();pose(true);note3d()}
+  if(origin==='basket'){basket();return}
+  if(!has&&mapping(i)){
+    close();window.scrollTo({top:0,behavior:'instant'});model(i)
+    say((replace!=null?'Variante ersetzt':'Im Warenkorb')+' · '+mapping(i).label)
+  }else if(!has){basket()}else{close();say('Aus dem Warenkorb entfernt')}
+}
+function basket(){
+  const total=indices.reduce((sum,i)=>sum+row(i).price,0)
+  const problems=[]
+  if(indices.filter(i=>mapping(i)?.originalGrip).length>1)problems.push('Die Evotech-Spiegel setzen Originalgriffe voraus.')
+  if(indices.some(i=>mapping(i)?.variant==='blaze')&&indices.some(i=>mapping(i)?.slot==='exhaust'))problems.push('Abstand zwischen BLAZE-Taschen und Auspuff prüfen.')
+  draw('Warenkorb',`<h3>${esc(M().b+' '+M().n)}</h3>`+(indices.length?indices.map(i=>`<div class="basket-item">
+    <button data-product="${i}">${paint(part(i),i)}</button>
+    <div><button data-product="${i}">${esc(P.pname(part(i)))}</button>${tag(i)}
+    <strong>${money(part(i))}</strong>
+    ${mapping(i)?button('focus-'+i,mapping(i).visible?'Am Bike ansehen':'Einbauort ansehen','text-btn'):''}</div>
+    ${mini('remove-'+i,'bin','Entfernen')}</div>`).join('')+
+    problems.map(v=>`<p class="warning">${v}</p>`).join('')+
+    `<div class="inline total"><b>Geschätzte Summe</b><strong>${chf(total)}</strong></div><small>Günstigste Angebote ohne Versand. Zum Kauf öffnest du den Artikel und wählst einen Shop.</small>`:'<p>Für dieses Modell ist noch kein Teil im Warenkorb.</p>'),button('parts','Zum Katalog')+(mt()&&indices.length?button('whole','Umbau ansehen '+icon('cube'),'blk'):''),'basket')
+}
+
+async function openKey(k,back){
+  const id=k.split('~')[0]
+  if(id!==M().id)await select(id,true)
+  const i=P.parts.findIndex(p=>pkey(id,p)===k)
+  if(i>=0)details(i,back)
+  else say('Der Artikel ist im aktuellen Katalog nicht mehr verfügbar.')
+}
+function saved(){
+  const list=P.saved
+  draw('Merkliste',list.length?list.map(x=>`<div class="row"><button class="entry" data-key="${esc(x.k)}"><span><small>${esc(x.ms)}</small><b>${esc(P.pname(x))}</b><small>${esc(x.stt)} · ${chf(x.t)}</small></span></button>${mini('forget-'+x.k,'bin','Entfernen')}</div>`).join('')+`<div class="inline total"><b>Gesamt</b><strong>≈ ${chf(list.reduce((sum,x)=>sum+x.t,0))}</strong></div>${button('copy','Als Text kopieren')} ${button('empty','Liste leeren')}`:'<p>Mit dem Herz am Artikel merkst du dir Teile für später.</p>',button('print','MFK-Checkliste')+(list.length?button('share','Liste teilen '+icon('external'),'blk'):''),'saved')
+}
+function compare(){
+  if(!vg.length){close();return}
+  const column=(k,fn)=>`<tr><th scope="row">${k}</th>${vg.map(i=>`<td>${fn(i)}</td>`).join('')}</tr>`
+  draw('Teile vergleichen',`<div class="matrix"><table><tbody>
+    ${column('Artikel',i=>`<button data-product="${i}">${paint(part(i),i)}<b>${esc(P.pname(part(i)))}</b></button>`)}
+    ${column('Preis',i=>'<b>'+money(part(i))+'</b>')}
+    ${column('Angebote',i=>prices(part(i)).length)}
+    ${column('Status',i=>tag(i))}
+    ${column('Nachweis',i=>esc(P.AZ[part(i).a]||'–'))}
+    ${column('Lieferung',i=>esc(P.fastest(prices(part(i)))?.lz||'Im Shop prüfen'))}
+    ${column('Ausführung',i=>esc(part(i).t||'–'))}
+    ${column('',i=>compareToggle(i))}
+    </tbody></table></div>`,button('clearVG','Leeren')+button('copy','Kopieren')+button('share','Vergleich teilen','blk'),'comparison')
+}
+function groupLink(){
+  return openState==='saved'?'#merk='+P.saved.map(x=>x.k).join(','):'#vg='+vg.map(key).join(',')
+}
+async function share(asText){
+  const url=location.href.split('#')[0]+groupLink()
+  const lines=openState==='saved'?P.saved.map(x=>x.ms+' · '+P.pname(x)+' · '+chf(x.t)):vg.map(i=>P.pname(part(i))+' · '+money(part(i))+' · '+status(part(i)).t)
+  let text=asText?lines.join('\n')+'\n'+url:url
+  if(location.protocol==='file:')text=lines.join('\n')+'\n'+groupLink()
+  try{
+    if(!asText&&navigator.share&&location.protocol!=='file:'){await navigator.share({url});return}
+    await navigator.clipboard.writeText(text)
+    $('#dock').insertAdjacentHTML('afterbegin','<small>Kopiert</small>')
+  }catch(e){if(e.name!=='AbortError')prompt('Zum Kopieren',text)}
+}
+async function readLink(){
+  const h=location.hash.slice(1)
+  if(h.startsWith('teile=')){
+    const [slug,cat]=h.slice(6).split('/')
+    const id=Object.keys(SEO).find(k=>SEO[k]===slug)
+    if(id&&id!==M().id)await select(id)
+    const c=cat==='kennzeichenhalter'?'kennzeichen':cat
+    if(names[c])byCategory(c,true);else toCatalog(true)
+    return
+  }
+  const match=h.match(/^(merk|vg)=([a-zA-Z\d_~,]+)$/)
+  if(!match)return
+  const keys=match[2].split(',').slice(0,match[1]==='vg'?3:60)
+  history.replaceState(null,'',location.href.split('#')[0])
+  const ids=[...new Set(keys.map(k=>k.split('~')[0]))].filter(id=>MODELS.some(m=>m.id===id))
+  if(!ids.length)return
+  if(match[1]==='vg'){
+    await select(ids[0])
+    vg=P.parts.map((_,i)=>i).filter(i=>keys.includes(key(i)));render();compare()
+  }else{
+    const rows=P.saved.slice()
+    for(const id of ids){
+      const entries=await P.load(id).catch(()=>[])
+      for(const p of entries)if(keys.includes(pkey(id,p))&&!rows.some(x=>x.k===pkey(id,p)))rows.push(P.snap(id,p))
+    }
+    P.saved=rows;badges();render();saved()
+  }
+}
+async function search(ai=false,initial=''){
+  draw(ai?'KI-Teilefinder':'Suche',`<label class="field">${icon(ai?'spark':'search')}<input id="query" type="search" maxlength="240" value="${esc(initial)}" placeholder="${ai?'Was möchtest du verändern?':'Motorrad, Artikel oder Hersteller'}"></label>
+    ${ai?`<p>${esc(M().b+' '+M().s)} · Die KI erkennt deinen Teilewunsch direkt auf dem Gerät. Passform und Zulassung bitte separat prüfen.</p>
+      <div class="ideas">${['Weniger Wind auf der Autobahn','Mehr Platz für Gepäck','Auspuff aus Titan'].map(t=>button('idea',t)).join('')}</div>`:'<p>Suche über alle Modelle und Artikel.</p>'}
+    <div id="hits" aria-live="polite"></div>`,'',ai?'ai-panel':'global')
+  const input=$('#query'),hits=$('#hits')
+  input.focus()
+  let seq=0,timeout
+  async function results(){
+    const id=++seq
+    const raw=input.value.trim(),needle=normalize(raw)
+    if(!needle){hits.innerHTML='';return}
+    let found=[],html=''
+    try{
+      if(ai){
+        const {suggest}=await import('../studio/finder.js')
+        const candidates=P.parts.filter((p,i)=>!mapping(i)?.uncertain&&status(p).k!=='no')
+        const r=suggest(raw,candidates)
+        found=r.indices.map(i=>({m:M(),p:candidates[i]}))
+        if(found.length)html='<h4>'+esc(r.label)+'</h4>'
+      }else{
+        html=MODELS.filter(m=>normalize(m.b+m.n).includes(needle)).slice(0,5).map(m=>`<button data-bike="${m.id}" class="entry"><b>${esc(m.b+' '+m.n)}</b>${icon('cycle')}</button>`).join('')
+        hits.innerHTML=html+'<p>Artikel werden gesucht …</p>'
+        if(!searchCache)searchCache=Promise.all(MODELS.map(async m=>(await P.load(m.id).catch(()=>[])).map(p=>({m,p,title:normalize(m.b+m.s+p.br+p.n+p.t+names[p.c])})))).then(d=>d.flat())
+        const terms=raw.split(/\s+/).map(normalize)
+        found=(await searchCache).filter(r=>terms.every(t=>r.title.includes(t))).sort((a,b)=>Number(b.m.id===M().id)-Number(a.m.id===M().id)).slice(0,50)
+      }
+      if(id!==seq||!hits.isConnected)return
+      hits.innerHTML=html+found.map(({p,m})=>`<button class="entry" data-key="${pkey(m.id,p)}"><span><small>${esc(m.b+' '+m.n)}</small><b>${esc(P.pname(p))}</b></span><strong>${money(p)}</strong></button>`).join('')||'<p>Kein eindeutiger Treffer. Probiere einen anderen Suchbegriff.</p>'
+    }catch{hits.textContent='Die Suche ist momentan nicht verfügbar.'}
+  }
+  input.oninput=()=>{clearTimeout(timeout);timeout=setTimeout(results,140)}
+  input.onkeydown=e=>{if(e.key==='Enter'){clearTimeout(timeout);results()}}
+  if(initial)results()
+}
+function expand(on){
+  document.body.classList.toggle('expanded',on)
+  studio.classList.toggle('expanded',on)
+  $('#full').setAttribute('aria-pressed',on)
+  if(on)window.scrollTo(0,0)
+  pose()
+}
+const actions={
+  garage,specs,saved,compare,filter,close,bag:basket,parts:toCatalog,search:()=>search(),ai:()=>search(true),print:()=>{close();P.printCheck()},
+  back:()=>previous?.(),retry:()=>select(st.model),
+  menu:()=>draw('Menü','<div class="menu-list">'+button('garage','Modell wechseln')+button('parts','Teilekatalog')+button('guide','Ratgeber')+button('ai','KI-Teilefinder')+button('saved','Merkliste')+button('bag','Warenkorb')+'</div>'),
+  guide:()=>{close();$('#ratgeber').scrollIntoView()},
+  idea:b=>{$('#query').value=b.textContent;$('#query').dispatchEvent(new Event('input'))},
+  clear:()=>{group=category='';resetFilters();render()},
+  stock:()=>{stock=!stock;syncModel();note3d();cue('turn')},
+  whole:()=>{close();window.scrollTo(0,0);model()},
+  more:()=>{limit+=12;render()},apply:()=>{
+    if(!$('#priceLimit').reportValidity())return
+    filters={status:$('#approval').value,brand:$('#manufacturer').value,max:$('#priceLimit').value,visible:!!$('#visible')?.checked}
+    limit=12;close();render()
+  },
+  filterOff:()=>{filters={};filter();render()},clearVG:()=>{vg=[];close();render()},
+  copy:()=>share(true),share:()=>share(false),
+  empty:()=>{if(confirm('Alle gemerkten Teile entfernen?')){P.saved=[];badges();render();saved()}},
+  credit:()=>draw('Bildnachweise',`<h3>Yamaha MT-09 · 2024</h3>
+    <p>Foto von <a href="https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg" target="_blank" rel="noopener">Chanokchon, Wikimedia Commons</a>. Passform hat das Foto mit einer SVG-Maske freigestellt und zeigt auch Ausschnitte. Foto und Freistellung sind unter <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> verfügbar.</p>
+    <p>Das 3D-Modell und die Zubehörformen sind vereinfachte Eigenkonstruktionen. Die Darstellung belegt weder Passgenauigkeit noch Zulassung.</p>
+    <p>Andere Motorradbilder sind KI-Illustrationen. Die gezeichneten Teile zeigen eine Kategorie. Verbindliche Produktbilder und Lieferumfang findest du beim jeweiligen Shop.</p>`),
+  sound:async b=>{
+    const on=await setSound(b.getAttribute('aria-pressed')!=='true')
+    b.setAttribute('aria-pressed',on);b.title=on?'Sound ausschalten':'Sound einschalten'
+    b.querySelector('span').textContent=on?'Sound an':'Sound aus'
+    if(on)cue('on')
+  },
+  plus:()=>vm?.zoom(1.25),minus:()=>vm?.zoom(.8),reset:()=>{selected=null;stock=false;window.scrollTo({top:0,behavior:'instant'});note3d();pose(true);syncModel()},
+  hot:b=>{pins=!pins;vm?.pins(pins);b.setAttribute('aria-pressed',pins)},
+  full:()=>expand(!studio.classList.contains('expanded'))
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const d=b.dataset
+  if(d.act){
+    if(actions[d.act])actions[d.act](b)
+    else if(d.act.startsWith('remove-'))updateCart(+d.act.slice(7),'basket')
+    else if(d.act.startsWith('forget-')){P.saved=P.saved.filter(x=>x.k!==d.act.slice(7));badges();render();saved()}
+    else if(d.act.startsWith('focus-')){close();window.scrollTo(0,0);model(+d.act.slice(6))}
+  }else if(d.bike){close();expand(false);select(d.bike,true)}
+  else if(d.step!=null){
+    vm?.reset()
+    window.scrollTo({top:trackLength()*Number(d.step)/2,behavior:reduce.matches?'instant':'smooth'})
+  }
+  else if(d.frame!=null)photo(+d.frame)
+  else if(d.mode)d.mode==='model'?model():photo()
+  else if(d.hotspot)byCategory(d.hotspot)
+  else if(d.group!=null||d.cat!=null){
+    if(d.group!=null){group=d.group;category=''}else category=d.cat
+    limit=12;render();cue('open')
+    $('#groups [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+  }else if(d.layout){layout=d.layout;$$('[data-layout]').forEach(x=>{if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',x===b)});$('#products').dataset.layout=layout}
+  else if(d.product!=null)details(+d.product,openState==='basket'?basket:openState==='comparison'?compare:null)
+  else if(d.key){const ai=openState==='ai-panel',v=$('#query')?.value;openKey(d.key,openState==='saved'?saved:()=>search(ai,v))}
+  else if(d.save!=null){
+    const i=+d.save
+    P.saved=P.isM(part(i))?P.saved.filter(x=>x.k!==key(i)):[...P.saved,P.snap(M().id,part(i))]
+    b.setAttribute('aria-pressed',P.isM(part(i)));badges();render();cue('open')
+  }else if(d.versus!=null){
+    const i=+d.versus
+    if(vg.includes(i))vg=vg.filter(j=>j!==i)
+    else if(vg.length<3)vg.push(i)
+    else{say('Du kannst bis zu drei Artikel vergleichen.');return}
+    b.outerHTML=compareToggle(i);render()
+    if(openState==='comparison')compare()
+  }else if(d.add!=null)updateCart(+d.add,openState)
+})
+$('#order').onchange=e=>{sort=e.target.value;render()}
+$('#filterText').oninput=e=>{q=e.target.value;limit=12;render()}
+document.addEventListener('keydown',e=>{
+  if(panel.open||e.target.closest('input,select,textarea'))return
+  if(e.key==='/'){e.preventDefault();search()}
+  if(e.key==='Escape')expand(false)
+})
+window.addEventListener('hashchange',readLink)
+select(st.model).then(readLink)
+scroll()

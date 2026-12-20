@@ -1,6 +1,6 @@
 # Erzeugt die Ratgeber-Seiten von Passform (statisches HTML).
 # Aufruf: python tools/build_seo.py   (aus dem Projektordner)
-import html, json, os
+import html, json, os, re
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'toeffcheck')
 DOMAIN = 'https://toefflegal.ch'
@@ -4789,12 +4789,70 @@ MODELS = [
 ]
 BADGE = {'ok':('ok','Eintragungsfrei'),'warn':('warn','Eintragungspflichtig'),'no':('no','Keine Strassenzulassung'),'chk':('chk','Vorabklärung beim StVA')}
 
-def page(path, title, desc, body, crumbs, jsonld, src=None):
+# Editorial navigation uses the static sections of our own article templates.
+# Every title, answer, citation and link remains available without JavaScript.
+def editorial(body, path, category, product_count):
+    is_index = path.endswith('/index.html')
+    is_guide = path.startswith('ratgeber/')
+    kind = 'Einbauanleitung' if path.startswith('ratgeber/einbau-') else (
+           'Ratgeber' if is_guide else 'Modellübersicht' if is_index else 'Teile &amp; Zulassung')
+    start, sep, rest = body.strip().partition('</h1>')
+    if not sep:
+        raise ValueError('Keine Überschrift in ' + path)
+    lead = re.match(r'\s*<p class="lead">.*?</p>', rest, flags=re.S)
+    intro = lead[0].strip() if lead else ''
+    if lead:
+        rest = rest[lead.end():]
+    if path == 'ratgeber/toeff-laerm-auspuff.html':
+        # Keep the existing model links, but avoid 130+ links in a single paragraph.
+        link_list = AUSPUFF_LINKS.replace(' · ', '')
+        rest = rest.replace(AUSPUFF_LINKS + '.</p>',
+            f'</p><details><summary>Motorradmodelle</summary><div class="models">{link_list}</div></details>')
+    jumps = []
+    def heading(match):
+        label = match[1]
+        i = len(jumps) + 1
+        jumps.append(f'<a href="#abschnitt-{i}"><span aria-hidden="true">{i:02}</span>{label}</a>')
+        return f'<h2 id="abschnitt-{i}">{label}</h2>'
+    rest = re.sub(r'<h2>(.*?)</h2>', heading, rest)
+    links = ''.join(jumps)
+    aside = (f'<nav class="toc" aria-label="Inhaltsverzeichnis"><b>Auf dieser Seite</b>{links}</nav>'
+             if links else '')
+    artwork, action = '', ''
+    if category:
+        cat = 'kennzeichen' if category == 'kennzeichenhalter' else category
+        artwork = (f'<figure data-part="{e(cat)}" hidden><div aria-hidden="true"></div>'
+                   f'<figcaption>Symbolbild · {e(RULES[category]["name"])}</figcaption></figure>')
+        if product_count:
+            label = '1 Teil ansehen' if product_count == 1 else str(product_count) + ' Teile ansehen'
+            action = f'<a class="jump" href="#abschnitt-2">{label}<span aria-hidden="true">↓</span></a>'
+    if is_guide:
+        answer, sep, article = rest.partition('</div>')
+        if sep and answer.strip().startswith('<div class="answer">'):
+            artwork = answer + sep
+            rest = article
+    cover = (f'<header class="cover"><div><div class="kicker">{kind} <span>Stand {STAND}</span></div>'
+             f'{start}</h1>{intro}{action}</div>{artwork}</header>')
+    return cover + f'<div class="spread">{aside}<article>{rest}</article></div>'
+
+def page(path, title, desc, body, crumbs, jsonld, src=None, category=None, product_count=0):
+    body = editorial(body, path, category, product_count)
     if len(title) > 70: title = title.replace(' | Passform', '')
     depth = path.count('/')
     up = '../' * depth
     canon = DOMAIN + '/' + path.replace('index.html', '')
-    nav = ' › '.join(f'<a href="{up}{h}">{e(t)}</a>' if h else e(t) for t, h in crumbs)
+    nav = '<span aria-hidden="true">/</span>'.join(f'<a href="{up}{h}">{e(t)}</a>' if h else f'<span aria-current="page">{e(t)}</span>' for t,h in crumbs)
+    artwork = "" if not category else f"""<script type="module">
+import {{partArt}} from '{up}img/atelier/part-art.js';
+const illustration = document.querySelector('[data-part]');
+illustration.firstElementChild.innerHTML = partArt(illustration.dataset.part, '');
+illustration.hidden = false;
+</script>"""
+    catalog = '#teile'
+    if not path.startswith('ratgeber/'):
+        catalog += '=' + path.split('/')[0]
+        if category:
+            catalog += '/' + ('kennzeichen' if category == 'kennzeichenhalter' else category)
     srcline = f'Quellen: {e(src)}.' if src else f'Quelle der Regeln: {e(SRC)}.'
     ld = '\n'.join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
     doc = f'''<!DOCTYPE html>
@@ -4807,18 +4865,21 @@ def page(path, title, desc, body, crumbs, jsonld, src=None):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
 <link rel="preload" href="{up}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}legal.css?v=4">
-<link rel="stylesheet" href="{up}seo.css?v=4">
+<link rel="stylesheet" href="{up}img/atelier/editorial.css">
 {ld}
 </head>
-<body>
-<header class="bar"><a class="logo" href="{up}index.html" aria-label="Passform, zur Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 2.8 27.4 9.4v13.2L16 29.2 4.6 22.6V9.4z"/><path class="ck" d="m10.4 16.3 3.9 3.9 7.3-8.2" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passform</span></a><a class="cta" href="{up}index.html">Zum Teilekatalog</a></header>
-<main>
+<body id="anfang">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="bar"><div><a class="logo" href="{up}index.html" aria-label="Passform, zur Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 2.8 27.4 9.4v13.2L16 29.2 4.6 22.6V9.4z"/><path class="ck" d="m10.4 16.3 3.9 3.9 7.3-8.2" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passform</span></a>
+<nav aria-label="Hauptnavigation"><a href="{up}ratgeber/eintragen-toeff-schweiz.html">Ratgeber</a>
+<a class="btn" href="{up}index.html{catalog}">Teilekatalog <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></nav></div></header>
+<main id="inhalt">
 <nav class="crumbs" aria-label="Brotkrumen">{nav}</nav>
 {body}
 <p class="src">{srcline} Stand {STAND}. Angaben ohne Gewähr, massgebend ist das Strassenverkehrsamt deines Kantons. Einige Shop-Links können Partnerlinks sein.</p>
 </main>
-<footer><a href="{up}index.html">Passform</a> · <a href="{up}ratgeber/eintragen-toeff-schweiz.html">Ratgeber: Was muss ich eintragen?</a> · <a href="{up}impressum.html">Impressum</a> · <a href="{up}datenschutz.html">Datenschutz</a></footer>
+<footer><div><a href="{up}index.html">Passform</a><a href="{up}ratgeber/eintragen-toeff-schweiz.html">Ratgeber</a><a href="{up}impressum.html">Impressum</a><a href="{up}datenschutz.html">Datenschutz</a><a href="#anfang">Nach oben ↑</a></div></footer>
+{artwork}
 </body>
 </html>
 '''
@@ -4837,13 +4898,17 @@ for M in MODELS:
       if k not in AV:
           f = os.path.join(ROOT, slug, k + '.html')
           if os.path.exists(f): os.remove(f)
-  # --- MT-07 Seiten pro Teil
+  # --- Seiten pro Teil
   for k in AV:
       r = RULES[k]
       prods = [p for p in P if p[0] == k]
-      rows = ''.join(f'<tr><td><strong>{e(br)}</strong><br>{e(n)}</td><td><span class="badge b-{BADGE[s][0]}">{BADGE[s][1]}</span><br><small>{e(note)}</small></td><td class="n">{e(pr)}</td><td class="n"><a class="btn" href="{e(u)}" target="_blank" rel="noopener nofollow sponsored">{e(shop)}</a></td></tr>' for _, br, n, pr, s, note, shop, u in prods)
-      table = f'<div class="scroll"><table><thead><tr><th>Teil</th><th>Status in der Schweiz</th><th class="n">Preis</th><th></th></tr></thead><tbody>{rows}</tbody></table></div><p class="hint">Preise am {STAND} beim Shop abgelesen, können sich ändern.</p>' if prods else f'<p>Für die {e(m)} haben wir hier noch keine geprüften Produkte. Achte beim Kauf auf die Regeln oben.</p>'
-      others = ' · '.join(f'<a href="{o}.html">{RULES[o]["name"]}</a>' for o in AV if o != k)
+      cards = ''.join(f"""<li class="product">
+        <span class="maker">{e(br)}</span><h3>{e(n)}</h3>
+        <div class="fit"><span class="badge b-{BADGE[s][0]}">{BADGE[s][1]}</span><small>{e(note)}</small></div>
+        <div class="offer"><span>{e(pr)}</span><a class="btn" href="{e(u)}" aria-label="{e(shop)} · {e(br)} {e(n)} (neuer Tab)" target="_blank" rel="noopener nofollow sponsored">{e(shop)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+        </li>""" for _, br, n, pr, s, note, shop, u in prods)
+      table = f'<ul class="products">{cards}</ul><p class="hint">Preise am {STAND} beim Shop abgelesen, können sich ändern.</p>' if prods else f'<p>Für die {e(m)} haben wir hier noch keine geprüften Produkte. Achte beim Kauf auf die Regeln oben.</p>'
+      others = ''.join(f'<a href="{o}.html">{e(RULES[o]["name"])}</a>' for o in AV if o != k)
       body = f'''<h1>{e(mname)}: {e(r["name"])} legal in der Schweiz?</h1>
   <p class="lead">{e(M["gilt"])}</p>
   <div class="answer"><strong>Kurz gesagt:</strong> {e(fmt(r["kurz"]))}</div>
@@ -4856,7 +4921,8 @@ for M in MODELS:
   <ol>{''.join(f'<li>{e(x)}</li>' for x in r["mfk"])}</ol>
   <h2>Häufige Fragen</h2>
   {''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in [(fmt(q), fmt(a)) for q, a in r["faq"]])}
-  <p class="more">Weitere Teile für die {e(m)}: {others} · <a href="index.html">Übersicht</a></p>
+  <h2>Weitere Teile für die {e(m)}</h2>
+  <nav class="related" aria-label="Weitere Teile">{others}<a href="index.html">Übersicht</a></nav>
   '''
       faq = {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q, a in [(fmt(q), fmt(a)) for q, a in r['faq']]]}
       _t = f'{m} {r["name"]} legal in der Schweiz? Regeln & Teile | Passform'
@@ -4865,9 +4931,9 @@ for M in MODELS:
       _d = f'{mname} {r["name"]}: Was ist in der Schweiz legal, was muss eingetragen werden? Regeln nach asa-Richtlinie 2b, MFK-Checkliste und passende Teile.'
       if len(_d) > 165: _d = _d.replace('Regeln nach asa-Richtlinie 2b, MFK', 'Regeln, MFK')
       urls.append(page(f'{slug}/{k}.html', _t, _d,
-           body, [('Passform','index.html'),(mname,f'{slug}/index.html'),(r['name'],None)], [faq]))
+           body, [('Passform','index.html'),(mname,f'{slug}/index.html'),(r['name'],None)], [faq], category=k, product_count=len(prods)))
 
-  # --- MT-07 Übersicht
+  # --- Modellübersicht
   GRUPPEN = [('Motor & Auspuff',['auspuff','luftfilter','kupplung','motor']),('Licht & Kennzeichen',['blinker','licht','kennzeichenhalter']),('Cockpit & Sitz',['spiegel','lenker','hebel','fussrasten','sitzbank']),('Schutz & Verkleidung',['sturz','windschild','verkleidung']),('Fahrwerk & Bremsen',['fahrwerk','bremse','kette','staender']),('Gepäck',['gepaeck'])]
   def _row(k):
       n = sum(1 for p in P if p[0] == k)
@@ -4881,7 +4947,12 @@ for M in MODELS:
 # --- Allgemeiner Ratgeber
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ratgeber_artikel.py'), encoding='utf-8').read())
 _aurls, ARTIKEL_LINKS = artikel_seiten()
-rows = ''.join(f'<tr><td>{e(RULES[k]["name"])}<br><small>' + ' · '.join(f'<a href="../{M["slug"]}/{k}.html">{e(M["m"])}</a>' for M in MODELS if k in M['av']) + f'</small></td><td>{e(RULES[k]["kat"])}</td><td>{e(RULES[k]["kurz"].split(". ")[0])}.</td></tr>' for k in ORDER)
+def guide_row(k):
+    links = ''.join(f'<a href="../{M["slug"]}/{k}.html">{e(M["m"])}</a>' for M in MODELS if k in M['av'])
+    return (f'<section class="rule"><h3>{e(RULES[k]["name"])}</h3>'
+            f'<span>Kategorie {e(RULES[k]["kat"])}</span><p>{e(RULES[k]["kurz"].split(". ")[0])}.</p>'
+            f'<details><summary>Motorradmodelle</summary><div class="models">{links}</div></details></section>')
+rows = ''.join(guide_row(k) for k in ORDER)
 kats = [('A','nicht melde- und prüfpflichtig'),('B','nicht melde- und prüfpflichtig, aber das Bauteil muss typengenehmigt sein (vor allem Beleuchtung)'),('C','meldepflichtig'),('D','melde- und prüfpflichtig, Beurteilung durch die Zulassungsbehörde'),('E','melde- und prüfpflichtig, Eignungserklärung des Bauteileherstellers nötig'),('F','melde- und prüfpflichtig, Nachweis einer anerkannten Prüfstelle nötig'),('G','melde- und prüfpflichtig, Eignungserklärung des Fahrzeugherstellers oder Garantie des Umbauers mit Prüfstellen-Nachweis'),('H','bewilligungs- und prüfpflichtig')]
 gfaq = [('Was bedeutet melde- und prüfpflichtig?','Du musst den Umbau beim Strassenverkehrsamt melden und den Töff vorführen. Danach wird die Änderung im Fahrzeugausweis eingetragen.'),
         ('Welche Regeln gelten für Töff-Umbauten in der Schweiz?','Die Strassenverkehrsämter stützen sich auf die asa-Richtlinie 2b «Abändern und Umbauen von Motorrädern». Sie teilt jede Änderung einer Kategorie von A bis H zu.'),
@@ -4894,7 +4965,7 @@ urls.append(page('ratgeber/eintragen-toeff-schweiz.html', 'Töff umbauen: Was mu
 <h2>Die Kategorien A bis H</h2>
 <div class="scroll"><table><thead><tr><th>Kat.</th><th>Bedeutung</th></tr></thead><tbody>{''.join(f'<tr><td><strong>{a}</strong></td><td>{e(b)}</td></tr>' for a, b in kats)}</tbody></table></div>
 <h2>Die häufigsten Umbauten</h2>
-<div class="scroll"><table><thead><tr><th>Teil</th><th>Kat.</th><th>Regel kurz</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="rules">{rows}</div>
 <h2>Häufige Fragen</h2>
 {''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in gfaq)}
 <h2>Weitere Ratgeber</h2><ul>{ARTIKEL_LINKS}</ul>
