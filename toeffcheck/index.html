@@ -82,29 +82,63 @@
       <div id="fitNote" hidden></div>
     </div>
   </section>
-  <section class="bound catalog" id="teile">
+  <section class="bound catalog" id="teile" aria-labelledby="storeTitle">
     <div class="catalogTitle">
-      <h2>Teilekatalog <small id="total"></small></h2>
+      <div class="storeHeading">
+        <button id="departments" aria-label="Zurück zu den Kategorien" data-act="departments" hidden><i data-icon="west"></i> Kategorien</button>
+        <h2 id="storeTitle">Teilekatalog</h2>
+        <button id="catalogBike" data-act="garage"></button>
+      </div>
       <div class="toolbar">
-        <label class="field"><i data-icon="search"></i><input id="filterText" type="search" aria-label="In den Teilen suchen" placeholder="Was suchst du?"></label>
-        <button data-act="ai" class="ai"><i data-icon="spark"></i>KI-Teilefinder</button>
-        <button data-act="filter" id="filters"><i data-icon="tune"></i>Filter <b></b></button>
+        <label class="field"><i data-icon="search"></i><input id="filterText" type="search" aria-label="In den Teilen suchen" placeholder="Teil oder Marke"></label>
+        <button data-act="ai" class="ai" aria-label="KI-Teilefinder"><i data-icon="spark"></i><span>KI-Teilefinder</span></button>
+        <button data-act="filter" id="filters" aria-label="Filter"><i data-icon="tune"></i><span>Filter</span><b></b></button>
       </div>
     </div>
-    <div class="groups" id="groups" aria-label="Teilegruppen"></div>
-    <div class="browse">
-      <div class="category" id="category" aria-label="Kategorie"></div>
-      <div class="bar">
-        <div id="showing" aria-live="polite"></div>
-        <div class="controls">
-          <label class="ordering"><i data-icon="sort"></i><select id="order" aria-label="Sortieren"><option value="default">Sortierung</option><option value="up">Preis aufsteigend</option><option value="down">Preis absteigend</option><option value="fast">Lieferzeit</option><option value="az">Name A–Z</option></select><i data-icon="down"></i></label>
-          <button data-layout="grid" aria-pressed="true" aria-label="Galerie"><i data-icon="grid"></i></button>
-          <button data-layout="list" aria-pressed="false" aria-label="Liste"><i data-icon="list"></i></button>
+    <div id="departmentsView">
+      <div id="groups" aria-label="Teilegruppen"></div>
+      <button id="seeAll" data-group=""><span>Alle <b id="total"></b> Teile ansehen</span><i data-icon="east"></i></button>
+    </div>
+    <div id="selection" hidden>
+      <aside id="bench" aria-label="Motorradvorschau">
+        <div class="bay">
+          <div class="bayHead">
+            <button id="benchBike" data-act="garage"></button>
+            <div id="optionsBay" hidden role="group" aria-label="Varianten an derselben Position">
+              <button data-act="previousPart" title="Vorheriges Teil" aria-label="Vorheriges Teil"><i data-icon="arrow"></i></button>
+              <span id="positionBay"></span>
+              <button data-act="nextPart" title="Nächstes Teil" aria-label="Nächstes Teil"><i data-icon="arrow"></i></button>
+            </div>
+            <button class="mini" data-act="enlarge" id="enlarge" title="Vorschau vergrössern" aria-label="Vorschau vergrössern" aria-pressed="false"><i data-icon="full"></i></button>
+          </div>
+          <div id="zoomName"></div>
+          <div id="bayImage"></div>
+          <div id="bayCanvas" class="garage" hidden></div>
+          <div id="bayNav" hidden>
+            <button data-act="before" aria-pressed="false">Vorher</button>
+            <button data-act="after" aria-pressed="true">Nachher</button>
+            <button data-act="distance" aria-label="Detailansicht" title="Detailansicht"><i data-icon="focus"></i></button>
+          </div>
+          <div id="baySource"></div>
         </div>
+        <div id="tryInfo" aria-live="polite"></div>
+        <button id="summaryBag" data-act="bag" hidden></button>
+      </aside>
+      <div class="browse">
+        <div class="category" id="category" aria-label="Kategorie"></div>
+        <div id="facets"></div>
+        <div class="bar">
+          <div id="showing" aria-live="polite"></div>
+          <div class="controls">
+            <label class="ordering"><i data-icon="sort"></i><select id="order" aria-label="Sortieren"><option value="default">Sortierung</option><option value="up">Preis aufsteigend</option><option value="down">Preis absteigend</option><option value="fast">Lieferzeit</option><option value="az">Name A–Z</option></select><i data-icon="down"></i></label>
+            <button data-layout="list" aria-pressed="true" aria-label="Liste"><i data-icon="list"></i></button>
+            <button data-layout="grid" aria-pressed="false" aria-label="Galerie"><i data-icon="grid"></i></button>
+          </div>
+        </div>
+        <div id="rule"></div>
+        <div id="products"></div>
+        <button id="more" class="line-btn" data-act="more" hidden>Weitere Teile laden <i data-icon="down"></i></button>
       </div>
-      <div id="rule"></div>
-      <div id="products"></div>
-      <button id="more" class="line-btn" data-act="more" hidden>Weitere Teile laden <i data-icon="down"></i></button>
     </div>
   </section>
   <div id="ratgeber" class="bound">

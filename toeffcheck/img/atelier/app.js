@@ -51,7 +51,7 @@ const getGroup=k=>GROUPS.find(g=>g.c.includes(k))
 const sourceKey='passform.cart.v1'
 const names=Object.fromEntries(CATS.map(c=>[c.id,c.n]))
 const heroNames={auspuff:'Auspuff',spiegel:'Spiegel',gepaeck:'Gepäck',licht:'Licht',bremse:'Bremsen',sitzbank:'Sitzbank',lenker:'Lenker',blinker:'Blinker',kennzeichen:'Kennzeichenhalter'}
-let cart=[],indices=[],vg=[],group='',category='',limit=12,sort='default',q='',filters={},layout='grid'
+let cart=[],indices=[],vg=[],group='',category='',limit=12,sort='default',q='',filters={},layout='list'
 let frame=0,is3D=false,vm,request3D,selected=null,stock=false,pins=false,announcement,req=0,previous,openState='',searchCache
 try{cart=JSON.parse(localStorage.getItem(sourceKey)||'[]').filter(k=>typeof k==='string')}catch{}
 function say(text){
@@ -100,12 +100,14 @@ function resetFilters(){
 }
 async function select(id,jump=false){
   if(!MODELS.some(m=>m.id===id))return
+  leaveTrial();allOpen=false
   stopEngine()
   const current=++req
   st.model=id;P.save();P.parts=[];vg=[];group=category='';selected=null;stock=false;resetFilters()
   is3D=false;studio.classList.remove('live','expanded','other')
   document.body.classList.remove('expanded')
   const m=M()
+  bayPhoto()
   document.title=m.b+' '+m.s+' – Teile und Zubehör | Passform'
   $('.backtype').textContent=m.s
   $('.make').textContent=m.b
@@ -128,15 +130,20 @@ async function select(id,jump=false){
   }
   $('#view').hidden=true;$('#photo').hidden=!mt();$('#fitNote').hidden=true;$('#orbitTools').hidden=true
   if(mt())photo(0)
-  $('#products').innerHTML='<p>Teile werden geladen …</p>'
-  $('#groups').innerHTML=$('#category').innerHTML=$('#rule').innerHTML=''
+  $('#departmentsView').hidden=false
+  $('#selection').hidden=$('#seeAll').hidden=$('#departments').hidden=true
+  $('#catalogBike').hidden=false
+  $('#storeTitle').textContent='Teilekatalog'
+  $('#products').replaceChildren()
+  $('#category').innerHTML=$('#rule').innerHTML=''
+  $('#groups').innerHTML='<p>Teile werden geladen …</p>'
   $('#compare').hidden=true;$('#total').textContent='';$('#showing').textContent=''
   if(jump)window.scrollTo(0,0)
   try{
     const items=await P.load(id)
     if(req!==current)return
     P.parts=items;badges();render();syncModel()
-  }catch(e){if(req===current)$('#products').innerHTML='<p>Teile konnten nicht geladen werden.</p>'+button('retry','Erneut laden')}
+  }catch(e){if(req===current)$('#groups').innerHTML='<p>Teile konnten nicht geladen werden.</p>'+button('retry','Erneut laden')}
 }
 function spots(positions){
   return Object.entries(positions).map(([id,[x,y]])=>`<button class="spot" style="left:${x}%;top:${y}%" data-hotspot="${id}" aria-label="${names[id]} entdecken">${icon('plus')}<span>${heroNames[id]||names[id]}</span></button>`).join('')
@@ -144,6 +151,7 @@ function spots(positions){
 $('#spots').innerHTML=spots({bremse:[22,77],lenker:[60,29],sitzbank:[79,41],auspuff:[49,78]})
 function photo(n=0){
   if(is3D&&studio.classList.contains('tour'))window.scrollTo({top:0,behavior:'instant'})
+  leaveTrial()
   is3D=false;frame=n;selected=null;stock=false
   studio.classList.remove('live')
   $('#photo').hidden=false;$('#view').hidden=true;$('#orbitTools').hidden=true
@@ -172,7 +180,7 @@ function modes(){
 }
 let mountedKeys=null
 function syncModel(){
-  if(!vm||!mt())return
+  if(!vm||!mt()||trial!=null)return
   const signature=stock?'':indices.map(key).join('/')
   if(signature===mountedKeys)return
   mountedKeys=signature
@@ -193,6 +201,7 @@ function note3d(){
 }
 tourMedia.addEventListener('change',()=>{if(is3D){note3d();pose()}})
 async function model(i=null){
+  leaveTrial()
   if(!mt())return
   if(!window.WebGL2RenderingContext){say('Dieses Gerät unterstützt kein WebGL 2.');return}
   const token=req
@@ -202,9 +211,8 @@ async function model(i=null){
   $('#source').textContent='3D-Modell · Annäherung'
   modes();note3d();cue('turn')
   try{
-    if(!request3D)request3D=import('../studio/viewer.js').then(v=>v.createViewer($('#view'),byCategory,()=>cue('turn')))
-    vm=await request3D
-    if(!is3D||token!==req)return
+    vm=await viewer()
+    if(!is3D||token!==req||trial!=null)return
     vm.pins(pins);syncModel()
     pose(true)
   }catch{request3D=null;if(mt()){photo();say('3D konnte nicht geladen werden. Das Originalfoto ist verfügbar.')}}
@@ -213,7 +221,7 @@ function trackLength(){
   return Math.max(0,studio.offsetHeight-showroom.offsetHeight)
 }
 function pose(reset=false){
-  if(!is3D||panel.open)return
+  if(!is3D||panel.open||trial!=null)return
   const distance=trackLength()
   const progress=distance?Math.max(0,Math.min(2,2*window.scrollY/distance)):0
   if(distance){
@@ -232,7 +240,9 @@ let frameRequest
 function scroll(){
   if(frameRequest)return
   frameRequest=requestAnimationFrame(()=>{
-    frameRequest=null;pose()
+    frameRequest=null
+    if(trial!=null&&!bay.classList.contains('zoomed')&&$('#teile').getBoundingClientRect().top>innerHeight*.65)leaveTrial()
+    pose()
     const rect=studio.getBoundingClientRect()
     if(!reduce.matches&&rect.bottom>=0){
       const t=Math.max(0,-rect.top/rect.height)
@@ -252,6 +262,7 @@ function toCatalog(instant=false){
   close();expand(false);$('#teile').scrollIntoView({behavior:instant===true||reduce.matches?'instant':'smooth'})
 }
 function byCategory(id,instant=false){
+  leaveTrial();allOpen=true
   group=getGroup(id)?.id||'';category=id;resetFilters();render();toCatalog(instant)
 }
 function tag(i){
@@ -269,21 +280,168 @@ function add(i,compact=false){
   const title=active?'Aus Warenkorb entfernen':replacing?'Variante ersetzen':'In den Warenkorb'
   return `<button class="add ${compact?'square':'blk'}" data-add="${i}" aria-pressed="${active}" title="${title}" aria-label="${esc(title+' · '+part(i).n)}">${compact?'':title}${icon(active?'check':replacing?'compare':'plus')}</button>`
 }
-const compareToggle=i=>`<button data-versus="${i}" aria-pressed="${vg.includes(i)}" class="versus">${icon(vg.includes(i)?'check':'compare')}${vg.includes(i)?'Im Vergleich':'Vergleichen'}</button>`
+const compareToggle=i=>`<button data-versus="${i}" aria-pressed="${vg.includes(i)}" class="versus" title="${vg.includes(i)?'Aus Vergleich entfernen':'Vergleichen'}">${icon(vg.includes(i)?'check':'compare')}${vg.includes(i)?'Im Vergleich':'Vergleichen'}</button>`
 const fav=i=>`<button class="like" data-save="${i}" aria-pressed="${P.isM(part(i))}" aria-label="${P.isM(part(i))?'Von Merkliste entfernen':'Merken'}">${icon('heart')}</button>`
-function tile(i){
-  const p=part(i),pr=prices(p)
-  return `<article class="product">
-    <div class="visual"><button data-product="${i}" aria-label="${esc(P.pname(p))}">${paint(p,i)}</button>${fav(i)}</div>
-    <div class="data">
-      <div class="meta"><span>${esc(p.br)}</span>${tag(i)}</div>
-      <h3><button data-product="${i}">${esc(p.n)}</button></h3>
-      <div class="description">${esc(p.t||names[p.c])}</div>
-      <div class="buy"><div><strong>${pr.length>1?'ab ':''}${money(p)}</strong><small>${pr.length>1?pr.length+' Angebote':esc(pr[0].n)}${pr[0].l&&pr[0].l!=='CH'&&!pr[0].z?' · geschätzt':''}</small></div>
-        ${add(i,true)}</div>
-      <div class="extra">${compareToggle(i)}<button data-product="${i}">Details ${icon('east')}</button></div>
-    </div></article>`
+// Preview one part without mutating the cart. Both views share a single renderer.
+const bay=$('#bench'),mount=$('#bayCanvas'),view=$('#view')
+const home=view.parentElement,slot=view.nextElementSibling
+let allOpen=false,trial=null,prior=false,near=false,trialId=0
+const artwork={motor:'auspuff',licht:'blinker',cockpit:'spiegel',schutz:'windschild',fahrwerk:'bremse',gepaeck:'gepaeck'}
+function department(g,items){
+  const available=g.c.filter(c=>items.some(({p})=>p.c===c))
+  const total=items.filter(({p})=>g.c.includes(p.c)).length
+  return `<button data-group="${g.id}" class="department">
+    <span class="catalogArt" aria-hidden="true">${partArt(available.includes(artwork[g.id])?artwork[g.id]:available[0])}</span>
+    <span class="deptLabel"><strong>${esc(g.n)}</strong><small>${total} ${total===1?'Teil':'Teile'}</small></span>
+    <i>${icon('east')}</i>
+  </button>`
 }
+function bayPhoto(){
+  const m=M(),label=esc(m.b+' '+m.s)
+  $('#benchBike').innerHTML=label+' '+icon('down')
+  $('#catalogBike').innerHTML=icon('cycle')+label+' '+icon('down')
+  $('#bayImage').innerHTML=mt()?'<div class="bayPhoto"><div class="shadow"></div><img alt="Yamaha MT-09" src="'+$('#real').src+'"></div>':m.img?`<img src="${esc(m.img)}" alt="Illustration ${label}">`:'<div class="missing">'+icon('cycle')+'Kein Modellbild verfügbar</div>'
+  $('#baySource').innerHTML=mt()?'<button data-act="credit">Foto · Chanokchon</button>':m.img?'<button data-act="credit">KI-Illustration</button>':''
+}
+let results=[],variants=[]
+function stepVariant(offset){
+  if(trial==null||variants.length<2)return
+  const i=variants[(variants.indexOf(trial)+offset+variants.length)%variants.length]
+  const pos=results.indexOf(i)
+  if(pos>=limit){limit=Math.ceil((pos+1)/12)*12;render()}
+  tryOn(i,true)
+}
+function benchInfo(){
+  variants=trial==null?[]:results.filter(i=>mapping(i)?.visible&&mapping(i).slot===mapping(trial).slot)
+  const pos=variants.indexOf(trial)
+  $('#optionsBay').hidden=pos<0||variants.length<2
+  $('#positionBay').textContent=(pos+1)+' / '+variants.length
+  $('#zoomName').textContent=trial==null?'':part(trial).br+' · '+part(trial).n
+  const summary=$('#summaryBag')
+  summary.hidden=!indices.length
+  summary.innerHTML=icon('bag')+`<span>Warenkorb · ${indices.length}</span><b>≈ ${chf(indices.reduce((a,i)=>a+row(i).price,0))}</b>`+icon('arrow')
+  const info=$('#tryInfo')
+  if(trial==null){
+    info.innerHTML=mt()?`<p>${icon('cube')} Wähle «Am Bike», um ein Teil vor dem Kauf anzusehen.</p>`:''
+    return
+  }
+  const m=mapping(trial)
+  const replacement=removedBy(trial)
+  const warning=replacement!=null&&!held(trial)?`<small>Ersetzt ${esc(part(replacement).n)} beim Hinzufügen.</small>`:''
+  info.innerHTML=`<div class="trialLabel"><small>${held(trial)?'Im Warenkorb':'Vorschau'} · ${esc(part(trial).br)}</small>
+    <button data-act="cancelTrial" aria-label="Vorschau schliessen">${icon('close')}</button></div>
+    <div class="trialName"><button data-product="${trial}">${esc(part(trial).n)}</button><b>${money(part(trial))}</b></div>
+    <small>${m.uncertain?'Passform offen. ':''}${esc(m.note)}</small>${warning}
+    ${add(trial)}`
+}
+function enlargeBay(on){
+  bay.classList.toggle('zoomed',on)
+  document.body.classList.toggle('inBay',on)
+  $('#enlarge').setAttribute('aria-pressed',on)
+  $('#enlarge').title=on?'Grossansicht schliessen':'Vorschau vergrössern'
+  $('#enlarge').setAttribute('aria-label',$('#enlarge').title)
+  $('#enlarge').innerHTML=icon(on?'close':'full')
+}
+function leaveTrial(){
+  if(bay.classList.contains('zoomed'))enlargeBay(false)
+  if(trial==null)return
+  ++trialId
+  trial=null;prior=false;near=false
+  bay.classList.remove('trying','pending')
+  mount.hidden=$('#bayNav').hidden=true
+  $('#bayImage').hidden=false
+  home.insertBefore(view,slot)
+  view.hidden=!is3D
+  if(vm){
+    studio.classList.add('ready')
+    vm.pins(pins)
+    mountedKeys=null
+    syncModel()
+    pose(true)
+  }
+  bayPhoto()
+  benchInfo()
+  $$('.try').forEach(b=>b.setAttribute('aria-pressed',false))
+  $$('.product.chosen').forEach(b=>b.classList.remove('chosen'))
+}
+function showTrial(){
+  if(trial==null||!vm)return
+  const m=mapping(trial)
+  const base=indices.filter(j=>m.slot!==mapping(j)?.slot)
+  const before=held(trial)?base:indices
+  vm.pins(false)
+  vm.update((prior?before:[...base,trial]).map(mapping).filter(Boolean))
+  vm.show(0,near?m:null,true)
+  $('#bayNav [data-act=before]').setAttribute('aria-pressed',prior)
+  $('#bayNav [data-act=after]').setAttribute('aria-pressed',!prior)
+  const detail=$('#bayNav [data-act=distance]')
+  detail.title=near?'Ganzes Bike':'Detailansicht'
+  detail.setAttribute('aria-label',detail.title)
+  detail.innerHTML=icon(near?'cycle':'focus')
+  $('#baySource').textContent='3D-Annäherung'
+}
+async function tryOn(i,stepping=false){
+  if(!mt()||!mapping(i)?.visible)return
+  close();expand(false)
+  if(trial===i){leaveTrial();return}
+  if($('#selection').hidden){allOpen=true;render()}
+  const previousTop=bay.getBoundingClientRect().top
+  const token=++trialId
+  trial=i;prior=false;if(!stepping)near=false
+  bay.classList.add('trying','pending')
+  $('#bayImage').hidden=true
+  $('#baySource').textContent='3D wird geladen …'
+  mount.hidden=false
+  mount.append(view);view.hidden=false
+  benchInfo()
+  for(const b of $$('.try')){
+    const active=Number(b.dataset.try)===trial
+    b.setAttribute('aria-pressed',active)
+    b.closest('.product')?.classList.toggle('chosen',active)
+  }
+  const box=bay.getBoundingClientRect()
+  if(!stepping&&(box.bottom<120||box.top>innerHeight*.44||innerWidth<=900&&previousTop>0&&previousTop<innerHeight&&box.top>90))bay.scrollIntoView({block:'start',behavior:'instant'})
+  try{
+    vm=await viewer()
+    if(token!==trialId)return
+    showTrial()
+    $('#bayNav').hidden=false
+    bay.classList.remove('pending')
+    cue('turn')
+  }catch{
+    request3D=null
+    if(token===trialId){leaveTrial();say('3D ist auf diesem Gerät nicht verfügbar.')}
+  }
+}
+function viewer(){
+  if(!request3D)request3D=import('../studio/viewer.js').then(v=>v.createViewer(view,byCategory,()=>cue('turn')))
+  return request3D
+}
+const previewButton=i=>mapping(i)?.visible?`<button class="try" data-try="${i}" aria-label="${esc(part(i).n)} am Bike ansehen" aria-pressed="${i===trial}">${icon('cube')} Am Bike</button>`:''
+function tile(i){
+  const p=part(i),pr=prices(p),active=held(i)
+  return `<article class="product${trial===i?' chosen':''}${active?' mounted':''}">
+    <button class="partShot" data-product="${i}" aria-label="${esc(P.pname(p))}">${paint(p,i)}</button>
+    <div class="specs">
+      <div class="manufacturer">${esc(p.br)}${active?' · Im Warenkorb':''}</div>
+      <h3><button data-product="${i}">${esc(p.n)}</button></h3>
+      <div class="variant">${esc(p.t||names[p.c])}</div>
+      ${tag(i)}
+    </div>
+    <div class="quote"><strong>${pr.length>1?'ab ':''}${money(p)}</strong><small>${pr.length>1?pr.length+' Angebote':esc(pr[0].n)}${pr[0].l&&pr[0].l!=='CH'&&!pr[0].z?' · geschätzt':''}</small></div>
+    <div class="partOps">${previewButton(i)}<button class="readPart" data-product="${i}">Details ${icon('arrow')}</button>${fav(i)}${compareToggle(i)}${add(i,true)}</div>
+    </article>`
+}
+function filterStrip(){
+  const labels={ok:'Eintragungsfrei',warn:'Eintragungspflichtig',chk:'Vorabklärung',no:'Nicht zugelassen',allowed:'Mit oder ohne Eintrag'}
+  const values={brand:filters.brand,max:filters.max?'Bis CHF '+filters.max:'',status:labels[filters.status],visible:filters.visible?'3D-Vorschau':''}
+  $('#facets').innerHTML=Object.entries(values).filter(([,v])=>v).map(([k,v])=>`<button data-drop="${k}">${esc(v)} ${icon('close')}</button>`).join('')
+}
+function resultsTop(){
+  const el=$('#teile')
+  if(el.getBoundingClientRect().top<0||el.getBoundingClientRect().top>innerHeight*.3)el.scrollIntoView({block:'start',behavior:'instant'})
+}
+
 document.addEventListener('load',e=>{
   if(e.target.matches?.('.asset img'))e.target.parentNode.classList.add('loaded')
 },true)
@@ -296,14 +454,33 @@ function render(){
   $('#total').textContent=all.length
   $('#discover span').textContent=all.length?all.length+' Teile ansehen':'Teile entdecken'
   const available=GROUPS.filter(g=>all.some(x=>g.c.includes(x.p.c)))
-  $('#groups').innerHTML=[{id:'',n:'Alle Teile'},...available].map(g=>choice('group',g.id,g.n,group===g.id)).join('')
+  const count=Object.entries(filters).filter(([,v])=>v&&v!=='all').length
+  const browsing=!!(allOpen||group||category||q.trim()||count)
+  $('#departmentsView').hidden=browsing
+  $('#selection').hidden=!browsing
+  $('#departments').hidden=!browsing
+  $('#catalogBike').hidden=browsing
+  $('#storeTitle').textContent=browsing?(available.find(g=>g.id===group)?.n||'Alle Teile'):'Teilekatalog'
+  $('#filters b').textContent=count||''
+  $('#compare').hidden=!vg.length
+  $('#compare').innerHTML=button('compare',icon('compare')+' Vergleich ('+vg.length+'/3)','blk')+mini('clearVG','close','Vergleich leeren')
+  filterStrip()
+  if(!browsing){
+    results=[];leaveTrial();benchInfo()
+    $('#groups').innerHTML=available.map(g=>department(g,all)).join('')
+    $('#seeAll').hidden=all.length===0
+    if(!all.length)$('#groups').innerHTML='<p>Für dieses Modell gibt es aktuell keine Teile.</p>'
+    $('#products').replaceChildren()
+    return
+  }
   const counts=id=>all.filter(x=>x.p.c===id).length
-  const cats=group?GROUPS.find(x=>x.id===group).c.filter(counts):[]
-  $('#category').innerHTML=group&&cats.length>1?choice('cat','','Übersicht',!category)+cats.map(k=>choice('cat',k,names[k]+' <small>'+counts(k)+'</small>',k===category)).join(''):''
+  const cats=group?GROUPS.find(x=>x.id===group).c.filter(counts):available.map(g=>g.id)
+  $('#category').innerHTML=group?(cats.length>1?choice('cat','','Alle',!category)+cats.map(k=>choice('cat',k,names[k]+' <small>'+counts(k)+'</small>',k===category)).join(''):''):available.map(g=>choice('group',g.id,g.n,false)).join('')
   const terms=q.trim().split(/\s+/).map(normalize)
   const rows=all.filter(({p,i,price})=>{
     if(!includesGroup(p)||category&&p.c!==category)return false
-    if(filters.status&&filters.status!=='all'&&(filters.status==='allowed'?(status(p).k==='no'||status(p).k==='chk'||mapping(i)?.uncertain):status(p).k!==filters.status))return false
+    const flag=mapping(i)?.uncertain?'chk':status(p).k
+    if(filters.status&&filters.status!=='all'&&(filters.status==='allowed'?['no','chk'].includes(flag):flag!==filters.status))return false
     if(filters.brand&&p.br!==filters.brand||filters.max&&price>Number(filters.max))return false
     if(filters.visible&&!mapping(i)?.visible)return false
     return terms.every(t=>normalize([p.br,p.n,p.t,names[p.c]].join(' ')).includes(t))
@@ -319,15 +496,15 @@ function render(){
     }
     rows.sort((a,b)=>a.rank-b.rank)
   }else rows.sort((a,b)=>sort==='up'?a.price-b.price:sort==='down'?b.price-a.price:sort==='az'?a.p.n.localeCompare(b.p.n,'de'):sort==='fast'?deliver(a.p)-deliver(b.p):Number(!!mapping(a.i)?.uncertain)-Number(!!mapping(b.i)?.uncertain))
-  const count=Object.entries(filters).filter(([,v])=>v&&v!=='all').length
-  $('#filters b').textContent=count||''
-  $('#showing').innerHTML=`<strong>${rows.length}</strong> ${rows.length===1?'Ergebnis':'Ergebnisse'} für <button data-act="garage">${esc(M().b+' '+M().s)} ${icon('down')}</button>`
+  results=rows.map(r=>r.i)
+  if(trial!=null&&!results.includes(trial))leaveTrial()
+  benchInfo()
+  $('#showing').innerHTML=`<strong>${rows.length}</strong> ${rows.length===1?'Teil':'Teile'}`
   $('#rule').innerHTML=category?`<details><summary>${icon('info')} Schweizer Regel für ${esc(names[category])} ${icon('down')}</summary>${rule(category)}</details>`:''
   $('#products').dataset.layout=layout
   $('#products').innerHTML=rows.slice(0,limit).map(({i})=>tile(i)).join('')||`<div class="empty"><h3>Keine Treffer</h3><p>Wähle eine andere Kategorie oder setze die Filter zurück.</p>${button('clear','Alle Teile anzeigen','blk')}</div>`
   $('#more').hidden=rows.length<=limit
-  $('#compare').hidden=!vg.length
-  $('#compare').innerHTML=button('compare',icon('compare')+' Vergleich ('+vg.length+'/3)','blk')+mini('clearVG','close','Vergleich leeren')
+  $('#more').firstChild.textContent='Weitere '+Math.min(12,rows.length-limit)+' Teile laden '
 }
 function rule(c){
   const [text,ref]=RULES[c]
@@ -365,7 +542,7 @@ function details(i,back=null){
     <ol>${P.checks(i).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${how?`<a href="${esc(how)}">Einbauanleitung ↗</a>`:''}
     ${rule(p.c)}</details>
     <details><summary>Weitere Shops ${icon('down')}</summary>${P.CMP.map(([n,u])=>`<a target="_blank" rel="noopener nofollow" href="${esc(u+encodeURIComponent(P.qstr(p,M())))}">${esc(n)} ↗</a>`).join(' ')}</details>
-  </div>`,add(i),'details',back)
+  </div>`,previewButton(i)+add(i),'details',back)
 }
 function badges(){
   indices=P.parts.map((_,i)=>i).filter(i=>cart.includes(key(i)))
@@ -375,6 +552,8 @@ function badges(){
 }
 function updateCart(i,origin){
   const k=key(i),has=held(i),replace=removedBy(i)
+  const inCatalog=!$('#selection').hidden&&$('#teile').getBoundingClientRect().top<innerHeight*.5&&$('#teile').getBoundingClientRect().bottom>90
+  if(trial!=null&&(has||trial!==i))leaveTrial()
   if(has)cart=cart.filter(v=>v!==k)
   else{
     if(replace!=null)cart=cart.filter(v=>v!==key(replace))
@@ -386,6 +565,15 @@ function updateCart(i,origin){
   stock=false
   if(has&&is3D){syncModel();pose(true);note3d()}
   if(origin==='basket'){basket();return}
+  if(inCatalog){
+    close()
+    if(!has&&mapping(i)?.visible){
+      if(trial!==i)tryOn(i)
+      else{prior=false;showTrial();benchInfo()}
+    }
+    say(has?'Aus dem Warenkorb entfernt':replace!=null?'Variante ersetzt':'Im Warenkorb · '+money(part(i)))
+    return
+  }
   if(!has&&mapping(i)){
     close();window.scrollTo({top:0,behavior:'instant'});model(i)
     say((replace!=null?'Variante ersetzt':'Im Warenkorb')+' · '+mapping(i).label)
@@ -447,6 +635,8 @@ async function share(asText){
 }
 async function readLink(){
   const h=location.hash.slice(1)
+  if(h==='teile'){toCatalog(true);return}
+  if(['top','garage','ratgeber'].includes(h))leaveTrial()
   if(h==='mt09-3d'){
     if(!mt())await select('mt09')
     window.scrollTo({top:0,behavior:'instant'})
@@ -457,8 +647,9 @@ async function readLink(){
     const [slug,cat]=h.slice(6).split('/')
     const id=Object.keys(SEO).find(k=>SEO[k]===slug)
     if(id&&id!==M().id)await select(id)
+    allOpen=true
     const c=cat==='kennzeichenhalter'?'kennzeichen':cat
-    if(names[c])byCategory(c,true);else toCatalog(true)
+    if(names[c])byCategory(c,true);else{render();toCatalog(true)}
     return
   }
   const match=h.match(/^(merk|vg)=([a-zA-Z\d_~,]+)$/)
@@ -522,6 +713,12 @@ function expand(on){
   pose()
 }
 const actions={
+  departments:()=>{leaveTrial();group=category='';allOpen=false;resetFilters();render();resultsTop()},
+  previousPart:()=>stepVariant(-1),nextPart:()=>stepVariant(1),
+  before:()=>{prior=true;showTrial()},after:()=>{prior=false;showTrial()},
+  distance:()=>{near=!near;showTrial()},
+  cancelTrial:leaveTrial,
+  enlarge:()=>enlargeBay(!bay.classList.contains('zoomed')),
   garage,specs,saved,compare,filter,close,bag:basket,parts:toCatalog,search:()=>search(),ai:()=>search(true),print:()=>{close();P.printCheck()},
   back:()=>previous?.(),retry:()=>select(st.model),
   menu:()=>draw('Menü','<div class="menu-list">'+button('garage','Modell wechseln')+button('parts','Teilekatalog')+button('guide','Ratgeber')+button('ai','KI-Teilefinder')+button('saved','Merkliste')+button('bag','Warenkorb')+'</div>'),
@@ -533,7 +730,7 @@ const actions={
   more:()=>{limit+=12;render()},apply:()=>{
     if(!$('#priceLimit').reportValidity())return
     filters={status:$('#approval').value,brand:$('#manufacturer').value,max:$('#priceLimit').value,visible:!!$('#visible')?.checked}
-    limit=12;close();render()
+    limit=12;close();render();resultsTop()
   },
   filterOff:()=>{filters={};filter();render()},clearVG:()=>{vg=[];close();render()},
   copy:()=>share(true),share:()=>share(false),
@@ -569,6 +766,8 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
   const d=b.dataset
+  if(d.try!=null){tryOn(+d.try);return}
+  if(d.drop){delete filters[d.drop];limit=12;render();resultsTop();return}
   if(d.act){
     if(actions[d.act])actions[d.act](b)
     else if(d.act.startsWith('remove-'))updateCart(+d.act.slice(7),'basket')
@@ -583,9 +782,13 @@ document.addEventListener('click',e=>{
   else if(d.mode)d.mode==='model'?model():photo()
   else if(d.hotspot)byCategory(d.hotspot)
   else if(d.group!=null||d.cat!=null){
+    leaveTrial();allOpen=true
     if(d.group!=null){group=d.group;category=''}else category=d.cat
     limit=12;render();cue('open')
-    $('#groups [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+    resultsTop()
+    const ribbon=$('#category')
+    const active=ribbon.querySelector('[aria-pressed=true]')
+    ribbon.scrollLeft=active?Math.max(0,active.offsetLeft-ribbon.offsetLeft-14):0
   }else if(d.layout){layout=d.layout;$$('[data-layout]').forEach(x=>{if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',x===b)});$('#products').dataset.layout=layout}
   else if(d.product!=null)details(+d.product,openState==='basket'?basket:openState==='comparison'?compare:null)
   else if(d.key){const ai=openState==='ai-panel',v=$('#query')?.value;openKey(d.key,openState==='saved'?saved:()=>search(ai,v))}
@@ -606,8 +809,11 @@ $('#order').onchange=e=>{sort=e.target.value;render()}
 $('#filterText').oninput=e=>{q=e.target.value;limit=12;render()}
 document.addEventListener('keydown',e=>{
   if(panel.open||e.target.closest('input,select,textarea'))return
+  if(trial!=null&&bay.contains(e.target)&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();stepVariant(e.key==='ArrowLeft'?-1:1);return
+  }
   if(e.key==='/'){e.preventDefault();search()}
-  if(e.key==='Escape')expand(false)
+  if(e.key==='Escape'){if(bay.classList.contains('zoomed'))enlargeBay(false);else if(trial!=null)leaveTrial();else expand(false)}
 })
 window.addEventListener('hashchange',readLink)
 select(st.model).then(readLink)
