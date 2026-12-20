@@ -1,8 +1,10 @@
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(../../fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Archivo;src:url(../../fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 118%;font-display:swap}
 :root{--white:#fff;--soft:#f4f5f6;--line:#e0e3e6;--dark:#131518;--dim:#61656b;--blue:#224eff;--edge:clamp(22px,5.35vw,134px);--header:76px;--r:7px;--ok:#12764b;--warn:#945615;--no:#bb2823;--chk:#2449c4;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--header)}
-body{margin:0;font:450 15px/1.48 Archivo,Arial,sans-serif;color:var(--dark);background:var(--white);-webkit-font-smoothing:antialiased}
+body{margin:0;font:450 15px/1.48 Manrope,Arial,sans-serif;color:var(--dark);background:var(--white);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 button,select,summary{cursor:pointer}
 button{padding:0;border:none;background:none;text-align:inherit}
@@ -810,4 +812,102 @@ body:has(#fitLayer[open]){overflow:hidden}
  .pieceButtons .square,.pieceButtons .try{height:35px}
  .pieceButtons .square{width:35px}
  .purchase{align-items:end}
+}
+
+/* Photography and model selection */
+.logo{font-family:Archivo,Arial,sans-serif}
+h1,h1.wide,.live h1,#storeTitle,#rangeTitle,.caption strong{
+  font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;font-stretch:normal;
+  text-transform:uppercase;letter-spacing:-.015em;line-height:.98
+}
+#garage:not(.live) h1:not(.wide){font-size:clamp(64px,7.3vw,144px)}
+#garage:not(.live) h1.wide{font-size:clamp(42px,4.45vw,85px);text-wrap:balance}
+#storeTitle{font-size:clamp(38px,4.3vw,72px)}
+.piece h4{hyphens:auto;letter-spacing:-.024em;font-weight:725;line-height:1.22}
+.miniBike{width:74px;aspect-ratio:1.42;object-fit:cover;border-radius:5px}
+#shopSound{margin-right:10px}
+#shopSound[aria-pressed=true]{color:var(--blue)}
+#shopSound .waves{transform:scale(.84)}
+#modelle{padding-block:clamp(42px,4vw,82px) 32px}
+.rangeHead,#allBikes,.rangeArrow{display:flex;align-items:center}
+.rangeHead{justify-content:space-between;gap:10px;margin-bottom:24px}
+#rangeTitle{font-size:clamp(36px,3.8vw,64px)}
+#allBikes{gap:12px;font-weight:700;font-size:14px;min-height:42px}
+#allBikes:hover,#credits:hover{color:var(--blue)}
+#lineup{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.25vw,28px)}
+#lineup button{
+  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;width:100%;background:#212429;
+  color:#fff;border-radius:10px;text-align:left;--gutter:clamp(15px,1.55vw,28px)
+}
+#lineup button:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070a0de8,#080a0e6b 29%,transparent 57%)}
+#lineup img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2}
+#lineup [data-bike=rs660] img{object-position:64% center}
+.rangeArrow{position:absolute;right:var(--gutter);top:var(--gutter);justify-content:center;border-radius:50%;width:38px;height:38px;background:#12141670;border:1px solid #ffffff8c;backdrop-filter:blur(12px)}
+.rangeArrow svg{transform:rotate(-45deg);width:18px;height:18px}
+.caption{position:absolute;bottom:var(--gutter);left:var(--gutter);right:4%}
+.caption strong{display:block;font-size:clamp(24px,2.65vw,48px)}
+.caption small{display:block;font-size:clamp(11px,1vw,16px);letter-spacing:.02em;font-weight:660;margin-bottom:6px}
+.caption small span{margin-inline:3px}
+#lineup button:is(:hover,:focus-visible,[aria-pressed=true]) .rangeArrow{background:white;color:#121416}
+#credits{font-size:12px;color:var(--dim);display:block;margin:10px 0 0 auto;padding-block:6px}
+#garage.portrait{
+  --dark:#fff;--white:#15171b;--dim:#e0e2e5;--blue:#a3c6ff;
+  background:radial-gradient(ellipse at 0 85%,color-mix(in srgb,var(--tint) 22%,#101215),#101215 58%)
+}
+.portrait .backtype{display:none}
+.portrait:not(.expanded) .stage{inset:0 0 0 26%}
+.portrait #alternative{width:100%;height:100%;overflow:hidden;position:absolute;inset:0;aspect-ratio:auto}
+.portrait #alternative img{display:block;filter:none;object-fit:cover}
+.portrait:not(.expanded) #alternative{mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.portrait.expanded #alternative img{object-fit:contain}
+#garage.portrait :is(.sound,.swap,#full,#source){
+  background:#101318df;border:1px solid #ffffff42;backdrop-filter:none;border-radius:7px
+}
+#garage.portrait .sound{padding-inline:14px}
+#garage.portrait #source{padding:3px 9px;color:white;border:0}
+#garage.portrait #specs{border-color:#ffffff8a}
+#garage.portrait #discover{background:#fff;color:#111418}
+#fitPhoto.portrait img{height:100%;width:100%;object-fit:cover;transform:none;mask:linear-gradient(90deg,transparent,#000 26%,#000 76%,transparent)}
+@media(max-width:1000px){
+  #lineup{grid-template-columns:repeat(2,1fr)}
+  #lineup button{aspect-ratio:1.32}
+  .caption strong{font-size:32px}
+}
+@media(max-width:760px){
+  #garage:not(.live) h1:not(.wide),#garage:not(.live) h1.wide{font-size:clamp(26px,6.65vw,36px)}
+  #identity .make{font-size:clamp(17px,5.25vw,23px);font-weight:680;letter-spacing:-.03em}
+  .portrait:not(.expanded) .stage{inset:25% 0 17%}
+  .portrait:not(.expanded) #alternative{mask-image:linear-gradient(0deg,transparent,#000 15%,#000 88%,transparent)}
+  #garage.portrait .sound{padding-inline:9px;height:36px}
+  #garage.portrait #source{background:none;padding:0}
+  #modelLine{font-size:12px}
+  #storeTitle{font-size:32px}
+  .rangeHead{margin-bottom:17px}
+  #allBikes{font-size:12px;gap:6px}
+  #allBikes svg{width:16px}
+  #rangeTitle{font-size:29px}
+  #modelle{padding-block:30px 14px}
+  #fitPhoto.portrait{left:52%;right:6%}
+  #fitPhoto.portrait img{opacity:.75}
+}
+@media(max-width:540px){
+  #lineup{display:flex;gap:12px;scroll-snap-type:x mandatory;overflow-x:auto;scroll-padding-inline:var(--edge);margin-inline:calc(-1 * var(--edge));padding:5px var(--edge);scrollbar-width:none}
+  #lineup button{flex:0 0 78%;aspect-ratio:1/1.16;scroll-snap-align:start}
+  #rangeTitle{font-size:clamp(20px,6.15vw,30px)}
+  #allBikes{font-size:11px}
+  #credits{font-size:11px}
+  .miniBike{width:54px}
+  #shopSound{margin-right:2px}
+  .piece .tag{font-size:11.5px;font-weight:630}
+  .piece h4 button{hyphens:auto}
+  #fitPhoto.portrait{left:57%;right:12%}
+}
+@media(prefers-reduced-motion:no-preference){
+  #lineup img{transition:transform .8s cubic-bezier(.17,.67,.29,1)}
+  .rangeArrow,.rangeArrow svg,#discover svg{transition:transform .32s,background .24s,color .24s}
+  #lineup button:is(:hover,:focus-visible) img{transform:scale(1.065)}
+  #lineup button:hover .rangeArrow svg{transform:rotate(0)}
+  #discover:hover svg{transform:translateY(3px)}
+  .portrait #alternative img{animation:focusBike .85s cubic-bezier(.18,.7,.21,1)}
+  @keyframes focusBike{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
 }

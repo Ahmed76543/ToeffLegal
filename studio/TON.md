@@ -20,3 +20,7 @@ Die von Freesound öffentlich verlinkten Hörfassungen wurden in Mono geschnitte
 ## Schaltergeräusche
 
 - `lever-on.wav` und `lever-off.wav` sind Ausschnitte eines schweren Lichtschalters aus Metall. SpliceSound, [Heavy metal light switch, flipping.wav](https://freesound.org/people/SpliceSound/sounds/188194/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Die verwendeten [Ein-](https://github.com/BrennenJohnston/openscad-assistive-forge/blob/main/public/sounds/switches/lever-on-1.wav) und [Ausschaltgeräusche](https://github.com/BrennenJohnston/openscad-assistive-forge/blob/main/public/sounds/switches/lever-off-1.wav) sind auf 130 und 120 Millisekunden gekürzt, mit gedämpften Höhen.
+
+## Katalog
+
+- `ratchet.wav` ist ein Ratschenklick von CallFlan, [Single_Ratchet-05.wav](https://freesound.org/s/495238/). Der [30-Millisekunden-Ausschnitt](https://github.com/BrennenJohnston/openscad-assistive-forge/blob/main/public/sounds/camera/tilt.wav) hat gedämpfte Höhen. Die CC0-Zuordnung steht im [Lizenzverzeichnis des bereitstellenden Projekts](https://github.com/BrennenJohnston/openscad-assistive-forge/blob/main/THIRD_PARTY_NOTICES.md) unter «Ratchet and turnstile».

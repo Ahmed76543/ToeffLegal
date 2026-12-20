@@ -2,10 +2,11 @@
 // Source recordings, cuts and CC0 notices are in studio/TON.md.
 const files={
   ignition:'key-in.wav',release:'key-turn.wav',shift:'shift.wav',
-  tick:'lever-on.wav',back:'lever-off.wav',engine:'mt09-pass.mp3'
+  ratchet:'ratchet.wav',tick:'lever-on.wav',back:'lever-off.wav',engine:'mt09-pass.mp3'
 }
 const actions={
   on:['ignition',.34],add:['shift',.47],remove:['release',.29],
+  filter:['ratchet',.32],bike:['shift',.31],save:['release',.28],
   move:['back',.21],open:['tick',.19],turn:['back',.18]
 }
 let session,engine,animation

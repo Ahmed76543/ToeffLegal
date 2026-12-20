@@ -22,7 +22,7 @@ const paths={
  spark:'M10 3Q11 11 19 12 11 13 10 21 9 13 1 12 9 11 10 3ZM19 1v6m-3-3h6M20 17v4m-2-2h4',
  check:'M4 12l5 5L20 6',external:'M5 19 19 5M6 5h13v13',compare:'M3 6h18m-5-4 5 4-5 4m5 8H3m5-4-5 4 5 4',
  bin:'M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7',
- arrow:'M9 6l6 6-6 6'
+ arrow:'M9 6l6 6-6 6',forward:'M4 12h16m-7-7 7 7-7 7'
 }
 const icon=n=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[n]}"/></svg>`
 for(const i of $$('[data-icon]'))i.outerHTML=icon(i.dataset.icon)
@@ -47,6 +47,36 @@ function playing(active,progress){
   lastBar=position
   Array.from(signal.children).forEach((el,i)=>el.classList.toggle('played',i<position))
 }
+const portraits={
+  rs660:['Cjp24','Aprilia_RS_660_(1).jpg'],
+  mt0725:['AVMOTO','Yamaha_MT-07_2025_EICMA_2024.jpg'],
+  m1000r:['Wikisympathisant','BMW_M1000_R.jpg'],
+  tuono:['BRNO1991','Aprilia_Tuono_660_Factory.jpg','by'],
+  mt07:['PackMecEng','2021_Black_Yamaha_MT-07.jpg']
+}
+const bikeTitle=m=>m.n.split(' (')[0]
+const bikeYear=m=>m.n.match(/\(([^)]+)\)/)?.[1]||''
+const shotCredits=Object.entries(portraits).map(([id,[author,file,license='by-sa']])=>{
+  const m=MODELS.find(m=>m.id===id)
+  return `<p><a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank" rel="noopener">${esc(m.b+' '+m.n)}</a> von ${author} · <a href="https://creativecommons.org/licenses/${license}/4.0/" target="_blank" rel="noopener">CC ${license.toUpperCase()} 4.0</a></p>`
+}).join('')
+$('#lineup').innerHTML=Object.keys(portraits).filter(id=>id!=='mt07').map(id=>{
+  const m=MODELS.find(x=>x.id===id)
+  return `<button data-bike="${id}"><img loading="lazy" decoding="async" src="${m.img}" alt=""><span class="rangeArrow">${icon('forward')}</span><span class="caption"><small>${m.b} <span>·</span> ${bikeYear(m)}</small><strong>${bikeTitle(m)}</strong></span></button>`
+}).join('')
+$('#allBikes').firstChild.textContent=`Alle ${MODELS.length} Modelle `
+function reveal(items){
+  if(reduce.matches)return
+  Array.from(items).slice(0,8).forEach((el,i)=>el.animate(
+    [{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],
+    {duration:420,delay:i*44,fill:'backwards',easing:'cubic-bezier(.19,1,.22,1)'}))
+}
+const arrival=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return
+  arrival.disconnect()
+  reveal($$('#lineup button'))
+})
+arrival.observe($('#lineup'))
 const getGroup=k=>GROUPS.find(g=>g.c.includes(k))
 const sourceKey='passform.cart.v1'
 const names=Object.fromEntries(CATS.map(c=>[c.id,c.n]))
@@ -82,7 +112,7 @@ function garage(){
     const needle=normalize($('#modelSearch').value)
     $('#brands').innerHTML=Object.keys(BRANDS).map(x=>choice('brand',x,x,b===x&&!needle)).join('')
     const list=MODELS.filter(m=>needle?normalize(m.b+m.n).includes(needle):m.b===b)
-    $('#models').innerHTML=list.map(m=>`<button data-bike="${m.id}" class="entry" aria-pressed="${m.id===M().id}"><span><small>${esc(m.b)} · ${esc(KIND[m.k])}</small><b>${esc(m.n)}</b></span>${m.id==='mt09'?icon('cube'):''}${icon(m.id===M().id?'check':'arrow')}</button>`).join('')||'<p>Kein Modell gefunden.</p>'
+    $('#models').innerHTML=list.map(m=>`<button data-bike="${m.id}" class="entry" aria-pressed="${m.id===M().id}">${portraits[m.id]||m.id==='mt09'?`<img class="miniBike" src="${m.id==='mt09'?$('#real').src:m.img}" alt="">`:''}<span><small>${esc(m.b)} · ${esc(KIND[m.k])}</small><b>${esc(m.n)}</b></span>${m.id==='mt09'?icon('cube'):''}${icon(m.id===M().id?'check':'arrow')}</button>`).join('')||'<p>Kein Modell gefunden.</p>'
   }
   $('#modelSearch').oninput=refresh
   $('#brands').onclick=e=>{if(e.target.dataset.brand){b=e.target.dataset.brand;$('#modelSearch').value='';refresh()}}
@@ -107,12 +137,14 @@ async function select(id,jump=false){
   is3D=false;studio.classList.remove('live','expanded','other')
   document.body.classList.remove('expanded')
   const m=M()
+  studio.classList.toggle('portrait',Boolean(portraits[id]))
+  for(const b of $$('#lineup button'))b.setAttribute('aria-pressed',b.dataset.bike===id)
   bayPhoto()
   document.title=m.b+' '+m.s+' – Teile und Zubehör | Passform'
   $('.backtype').textContent=m.s
   $('.make').textContent=m.b
-  $('h1').textContent=m.s
-  $('h1').classList.toggle('wide',m.s.length>7)
+  $('h1').textContent=portraits[id]?bikeTitle(m):m.s
+  $('h1').classList.toggle('wide',$('h1').textContent.length>7)
   $('#modelLine').textContent=[m.n.match(/\(([^)]+)\)/)?.[1],KIND[m.k]].filter(Boolean).join('  ·  ')
   recording.hidden=!mt()||$('.sound').getAttribute('aria-pressed')!=='true'
   if($('.sound').getAttribute('aria-pressed')!=='true'){
@@ -121,21 +153,25 @@ async function select(id,jump=false){
   }
   $('#alternative').hidden=mt()
   for(const el of $$('#mode,#rail'))el.hidden=!mt()
-  $('#source').textContent=mt()?'Foto · Chanokchon':m.img?'KI-Illustration':''
+  $('#source').textContent=mt()?'Foto · Chanokchon':portraits[id]?'Foto · '+portraits[id][0]:m.img?'KI-Illustration':''
   $('#source').hidden=!mt()&&!m.img
   if(!mt()){
     studio.classList.add('other')
-    $('#alternative').innerHTML=m.img?`<img src="${esc(m.img)}" alt="Illustration ${esc(m.s)}">${spots(m.hs)}`:'<div class="missing">'+icon('cycle')+'Keine Modellaufnahme verfügbar</div>'
+    $('#alternative').innerHTML=portraits[id]?`<img src="${m.img}" alt="${esc(m.b+' '+bikeTitle(m))}">`:m.img?`<img src="${esc(m.img)}" alt="Illustration ${esc(m.s)}">${spots(m.hs)}`:'<div class="missing">'+icon('cycle')+'Keine Modellaufnahme verfügbar</div>'
     studio.style.setProperty('--tint',BRANDS[m.b][0])
   }
   $('#view').hidden=true;$('#photo').hidden=!mt();$('#fitNote').hidden=true;$('#orbitTools').hidden=true
-  if(mt())photo(0)
+  if(mt())photo(0,!jump)
   $('#showing').textContent='Teile werden geladen …'
   $('#products').replaceChildren()
   $('#category').innerHTML=$('#rule').innerHTML=''
   $('#groups').innerHTML='<p>Teile werden geladen …</p>'
   $('#compare').hidden=true;$('#facets').replaceChildren()
-  if(jump)window.scrollTo(0,0)
+  if(jump){
+    window.scrollTo({top:0,behavior:'instant'})
+    reveal([$('#identity'),$('#modelLine'),$('#specs')])
+    cue('bike')
+  }
   try{
     const items=await P.load(id)
     if(req!==current)return
@@ -146,7 +182,7 @@ function spots(positions){
   return Object.entries(positions).map(([id,[x,y]])=>`<button class="spot" style="left:${x}%;top:${y}%" data-hotspot="${id}" aria-label="${names[id]} entdecken">${icon('plus')}<span>${heroNames[id]||names[id]}</span></button>`).join('')
 }
 $('#spots').innerHTML=spots({bremse:[22,77],lenker:[60,29],sitzbank:[79,41],auspuff:[49,78]})
-function photo(n=0){
+function photo(n=0,feedback=true){
   if(is3D&&studio.classList.contains('tour'))window.scrollTo({top:0,behavior:'instant'})
   leaveTrial()
   is3D=false;frame=n;selected=null;stock=false
@@ -156,7 +192,7 @@ function photo(n=0){
   for(const axis of ['x','y'])$('#photo').style.removeProperty('--pan-'+axis)
   for(const b of $$('[data-frame]'))b.setAttribute('aria-pressed',Number(b.dataset.frame)===n)
   $('#source').textContent='Foto · Chanokchon'
-  modes();cue('move')
+  modes();if(feedback)cue('move')
 }
 // Pan across the actual high-resolution photo in either detail view.
 const sheet=$('#photo')
@@ -246,7 +282,7 @@ function scroll(){
       studio.style.setProperty('--zoom',1+.215*t*t*(3-2*t))
       studio.style.setProperty('--drift',-t*7+'%')
     }
-    const section=$('#ratgeber').getBoundingClientRect().top<innerHeight*.45?2:rect.bottom<innerHeight*.35?1:0
+    const section=$('#ratgeber').getBoundingClientRect().top<innerHeight*.45?2:$('#teile').getBoundingClientRect().top<innerHeight*.45?1:0
     $$('.head nav a').forEach((b,i)=>b.classList.toggle('active',i===section))
   })
 }
@@ -297,10 +333,11 @@ fitLayer.addEventListener('cancel',e=>{
   else leaveTrial()
 })
 function bayPhoto(){
-  const m=M(),label=esc(m.b+' '+m.s)
+  const m=M(),label=esc(m.b+' '+(m.id==='mt07'?m.n:m.s))
   $('#benchBike').innerHTML=label+' '+icon('down')
   $('#catalogBike').innerHTML=label+' '+icon('down')
-  $('#fitPhoto').innerHTML=mt()?'<img src="'+$('#real').src+'" alt="">':''
+  $('#fitPhoto').classList.toggle('portrait',!!portraits[m.id])
+  $('#fitPhoto').innerHTML=portraits[m.id]?`<img src="${m.img}" alt="">`:mt()?'<img src="'+$('#real').src+'" alt="">':''
 }
 let results=[],variants=[]
 function stepVariant(offset){
@@ -553,6 +590,7 @@ function updateCart(i,origin){
   }
   try{localStorage.setItem(sourceKey,JSON.stringify(cart))}catch{say('Diese Auswahl bleibt nur im aktuellen Tab.')}
   cue(has?'remove':'add');badges();render()
+  if(!reduce.matches)$('#bag svg').animate([{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],290)
   if(has&&selected===i)selected=null
   stock=false
   if(has&&is3D){syncModel();pose(true);note3d()}
@@ -731,27 +769,36 @@ const actions={
   filterOff:()=>{filters={};filter();render()},clearVG:()=>{vg=[];close();render()},
   copy:()=>share(true),share:()=>share(false),
   empty:()=>{if(confirm('Alle gemerkten Teile entfernen?')){P.saved=[];badges();render();saved()}},
-  credit:()=>draw('Bild und Ton',`<h3>Yamaha MT-09 · 2024</h3>
+  credit:()=>draw('Bild und Ton',`<h3>Motorradfotografie</h3>${shotCredits}
+    <p>Fotos über Wikimedia Commons. Die Originaldateien bleiben unverändert. Je nach Bildschirm siehst du Ausschnitte. Farbe und Ausstattung können abweichen.</p>
+    <h3>Yamaha MT-09 · 2024</h3>
     <p>Foto von <a href="https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg" target="_blank" rel="noopener">Chanokchon, Wikimedia Commons</a>. Passform hat das Foto mit einer SVG-Maske freigestellt und zeigt auch Ausschnitte. Foto und Freistellung sind unter <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> verfügbar.</p>
     <p>Das 3D-Modell und die Zubehörformen sind vereinfachte Eigenkonstruktionen. Die Darstellung belegt weder Passgenauigkeit noch Zulassung.</p>
     <h3>Tonaufnahmen</h3>
     <p><a href="https://freesound.org/people/richwise/sounds/429491/" target="_blank" rel="noopener">MT-09 auf der Rennstrecke</a> von richwise, veröffentlicht 2018. Das Motorrad gehört zu einer früheren Generation. Auspuff und genaues Modelljahr sind unbekannt. Die Aufnahme bleibt bei jedem Umbau gleich.</p>
-    <p><a href="https://freesound.org/people/16HPanskaFantys_Tomas/sounds/499267/" target="_blank" rel="noopener">Yamaha-YBR-125-Zündschlüssel</a> von 16HPanskaFantys_Tomas, <a href="https://freesound.org/people/mmmtoop/sounds/674042/" target="_blank" rel="noopener">Schaltgeräusch</a> von mmmtoop und <a href="https://freesound.org/people/SpliceSound/sounds/188194/" target="_blank" rel="noopener">Metallschalter</a> von SpliceSound. Alle Aufnahmen sind gekürzt und unter CC0 verfügbar.</p>
+    <p><a href="https://freesound.org/people/16HPanskaFantys_Tomas/sounds/499267/" target="_blank" rel="noopener">Yamaha-YBR-125-Zündschlüssel</a> von 16HPanskaFantys_Tomas, <a href="https://freesound.org/people/mmmtoop/sounds/674042/" target="_blank" rel="noopener">Schaltgeräusch</a> von mmmtoop und <a href="https://freesound.org/people/SpliceSound/sounds/188194/" target="_blank" rel="noopener">Metallschalter</a> von SpliceSound sowie <a href="https://freesound.org/s/495238/" target="_blank" rel="noopener">Ratsche</a> von CallFlan. Alle Aufnahmen sind gekürzt und unter CC0 verfügbar.</p>
     <h3>Weitere Bilder</h3>
     <p>Studiolicht aus <a href="https://polyhaven.com/a/studio_small_09" target="_blank" rel="noopener">Studio Small 09</a> von Sergej Majboroda, CC0.</p>
-    <p>Andere Motorradbilder sind KI-Illustrationen. Die gezeichneten Teile zeigen eine Kategorie. Verbindliche Produktbilder und Lieferumfang findest du beim jeweiligen Shop.</p>`),
+    <p>Weitere Modellansichten sind als KI-Illustrationen gekennzeichnet. Verbindliche Produktbilder und Lieferumfang findest du beim jeweiligen Shop.</p>`),
   recording:()=>flyby(playing),
   sound:async b=>{
     const enable=b.getAttribute('aria-pressed')!=='true'
-    b.disabled=true
+    const playMotor=mt()&&b.matches('.sound')
+    for(const el of $$('[data-act="sound"]'))el.disabled=true
     const on=await setSound(enable)
+    const shop=$('#shopSound')
+    shop.disabled=false
+    shop.setAttribute('aria-pressed',on)
+    shop.title=on?'Ton ausschalten':'Bedientöne einschalten'
+    shop.setAttribute('aria-label',shop.title)
+    b=$('.sound')
     b.disabled=false
     b.setAttribute('aria-pressed',on)
     b.title=on?'Sound ausschalten':'Sound einschalten'
     b.setAttribute('aria-label',!on&&mt()?'Motor hören und Sound einschalten':b.title)
     b.querySelector('span').textContent=on?'Sound an':mt()?'Motor hören':'Sound aus'
     recording.hidden=!on||!mt()
-    if(on){cue('on');if(mt())flyby(playing,.32)}
+    if(on){cue('on');if(playMotor&&mt())flyby(playing,.32)}
     else if(enable)say('Die Tonaufnahmen konnten nicht geladen werden.')
   },
   plus:()=>vm?.zoom(1.25),minus:()=>vm?.zoom(.8),reset:()=>{selected=null;stock=false;window.scrollTo({top:0,behavior:'instant'});note3d();pose(true);syncModel()},
@@ -770,7 +817,12 @@ document.addEventListener('click',e=>{
     else if(d.act.startsWith('remove-'))updateCart(+d.act.slice(7),'basket')
     else if(d.act.startsWith('forget-')){P.saved=P.saved.filter(x=>x.k!==d.act.slice(7));badges();render();saved()}
     else if(d.act.startsWith('focus-')){close();window.scrollTo(0,0);model(+d.act.slice(6))}
-  }else if(d.bike){close();expand(false);select(d.bike,true)}
+  }else if(d.bike){
+    close();expand(false)
+    history.replaceState(null,'','#garage')
+    select(d.bike,true)
+    if(b.closest('#lineup'))$('.swap').focus({preventScroll:true})
+  }
   else if(d.step!=null){
     vm?.reset()
     window.scrollTo({top:trackLength()*Number(d.step)/2,behavior:reduce.matches?'instant':'smooth'})
@@ -781,28 +833,29 @@ document.addEventListener('click',e=>{
   else if(d.group!=null||d.cat!=null){
     leaveTrial()
     if(d.group!=null){showGroups(false);group=d.group;category=''}else category=d.cat
-    limit=12;render();cue('open')
+    limit=12;render();cue('filter');reveal($$('#products .piece'))
     resultsTop()
     const ribbon=$(d.group!=null?'#groups':'#category')
     const active=ribbon.querySelector('[aria-pressed=true]')
     if(active&&ribbon.scrollWidth>ribbon.clientWidth)ribbon.scrollLeft+=active.getBoundingClientRect().left-ribbon.getBoundingClientRect().left-8
-  }else if(d.layout){layout=d.layout;$$('[data-layout]').forEach(x=>{if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',x===b)});$('#products').dataset.layout=layout}
+  }else if(d.layout){layout=d.layout;$$('[data-layout]').forEach(x=>{if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',x===b)});$('#products').dataset.layout=layout;cue('filter');reveal($$('#products .piece'))}
   else if(d.product!=null)details(+d.product,openState==='basket'?basket:openState==='comparison'?compare:null)
   else if(d.key){const ai=openState==='ai-panel',v=$('#query')?.value;openKey(d.key,openState==='saved'?saved:()=>search(ai,v))}
   else if(d.save!=null){
     const i=+d.save
     P.saved=P.isM(part(i))?P.saved.filter(x=>x.k!==key(i)):[...P.saved,P.snap(M().id,part(i))]
-    b.setAttribute('aria-pressed',P.isM(part(i)));badges();render();cue('open')
+    b.setAttribute('aria-pressed',P.isM(part(i)));badges();render();cue(P.isM(part(i))?'save':'move')
+    if(!reduce.matches)$('#saved svg').animate([{transform:'scale(1)'},{transform:'scale(1.38)'},{transform:'scale(1)'}],300)
   }else if(d.versus!=null){
     const i=+d.versus
     if(vg.includes(i))vg=vg.filter(j=>j!==i)
     else if(vg.length<3)vg.push(i)
     else{say('Du kannst bis zu drei Artikel vergleichen.');return}
-    b.outerHTML=compareToggle(i);render()
+    b.outerHTML=compareToggle(i);render();cue(vg.includes(i)?'open':'filter')
     if(openState==='comparison')compare()
   }else if(d.add!=null)updateCart(+d.add,openState)
 })
-$('#order').onchange=e=>{sort=e.target.value;render()}
+$('#order').onchange=e=>{sort=e.target.value;render();cue('filter');reveal($$('#products .piece'))}
 $('#filterText').oninput=e=>{q=e.target.value;limit=12;render()}
 document.addEventListener('keydown',e=>{
   if(panel.open||e.target.closest('input,select,textarea'))return

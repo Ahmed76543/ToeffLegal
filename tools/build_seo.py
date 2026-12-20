@@ -4519,8 +4519,62 @@ P_ROCKET3 = [
     ('windschild','Puig','Nakedbike-Scheibe (dunkel getönt Windschild New Generation Touring 20283F, für Rocket 3)','CHF 144.99','ok','Kleine Scheibe: ohne Eintrag erlaubt, solange du leicht darüber hinwegsiehst','Motea CH','https://www.motea-shop.ch/de_ch/nakedbike-scheibe-passend-fur-triumph-rocket-3-r-gt-20-26-dunkel-getont-windschild-puig-new-generation-touring-20283f-a204421-0'),
 ]
 
+P_RS660 = [
+    ('sturz', 'Evotech Performance', 'Sturzpads für den Rahmen (PRN015288-018345-01)', 'GBP 199.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/aprilia-rs-660-2021-2024/products/evotech-aprilia-rs660-crash-bobbins-2021-2024'),
+    ('sturz', 'Evotech Performance', 'Achsschutz vorne und hinten (PRN015257-015260-01)', 'GBP 70.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/aprilia-rs-660-2021-2024/products/ep-spindle-bobbin-kit-aprilia-rsv660-2021-onwards'),
+    ('staender', 'Evotech Performance', 'Aufnahmen für Montageständer (PRN012592-19)', 'GBP 28.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/aprilia-rs-660-2021-2024/products/evotech-paddock-stand-bobbins-aprilia-rs660-2021-2024'),
+    ('motor', 'Evotech Performance', 'Kühler- und Krümmerschutz (PRN015268-015269-01)', 'GBP 79.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/aprilia-rs-660-2021-2024/products/ep-radiator-guard-aprilia-rs660-2021'),
+    ('sturz', 'Evotech Performance', 'Achsschutz hinten (PRN015260-01)', 'GBP 37.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/ep-rear-spindle-bobbins-aprilia-rs660-2021'),
+    ('sturz', 'Evotech Performance', 'Achsschutz vorne (PRN015257-01)', 'GBP 37.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/aprilia-rs-660-2021-2024/products/ep-front-spindle-bobbins-aprilia-rsv660-2021'),
+]
+
+P_M1000R = [
+    ('motor', 'Evotech Performance', 'Kühler- und Ölkühlerschutz (PRN014330-014331-08)', 'GBP 110.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/bmw-m-1000-r-2023-2024/products/ep-bmw-m-1000-r-radiator-and-oil-cooler-guard-set-2023'),
+    ('lenker', 'Evotech Performance', 'Lenkerendengewichte (PRN016506-01)', 'GBP 79.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/bmw-m-1000-r-2023-2024/products/ep-bmw-m-1000-r-bar-end-weights-2023'),
+    ('sturz', 'Evotech Performance', 'Sturzschutz für den Rahmen (PRN015589-02)', 'GBP 244.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/bmw-m-1000-r-2023-2024/products/ep-bmw-m-1000-r-crash-protection-2023'),
+    ('sturz', 'Evotech Performance', 'Achsschutz hinten (PRN012010-14)', 'GBP 37.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/ep-rear-spindle-bobbins-bmw-m-1000-r-2023'),
+    ('sturz', 'Evotech Performance', 'Achsschutz vorne (PRN011967-15)', 'GBP 37.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/ep-front-spindle-bobbins-bmw-m-1000-r-2023'),
+    ('spiegel', 'Evotech Performance', 'Lenkerendenspiegel Sport (PRN016466-016469-016516-017477-13)', 'GBP 242.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/evotech-bar-end-mirrors-sport-bmw-m-1000-r-2023'),
+]
+
+P_TUONO = [
+    ('sturz', 'Evotech Performance', 'Sturzpads für den Rahmen (PRN015476-02)', 'GBP 220.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/aprilia-tuono-660-factory-2022/products/evotech-aprilia-tuono-660-factory-crash-bobbins-2022'),
+    ('sturz', 'Evotech Performance', 'Achsschutz vorne (PRN015257-03)', 'GBP 37.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/aprilia-tuono-660-factory-2022/products/ep-front-spindle-bobbins-aprilia-tuono-660-factory-2022-onwards'),
+    ('spiegel', 'Evotech Performance', 'Lenkerendenspiegel Sport (PRN016074-016466-016469-016516-17)', 'GBP 242.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/aprilia-tuono-660-factory-2022/products/evotech-bar-end-mirrors-sport-aprilia-tuono-660-factory-2022'),
+    ('sturz', 'Evotech Performance', 'Achsschutz vorne und hinten (PRN015257-015260-03)', 'GBP 70.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/ep-rear-spindle-bobbins-aprilia-tuono-660-factory-2022-onwards'),
+    ('lenker', 'Evotech Performance', 'Lenkerendengewichte Road (PRN016066-016074-19)', 'GBP 62.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/ep-aprilia-tuono-660-factory-bar-end-weights-2022-road'),
+    ('lenker', 'Evotech Performance', 'Lenkerendengewichte Race (PRN016052-016074-12)', 'GBP 62.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/evotech-bar-end-weights-race-aprilia-tuono-660-factory-2022'),
+    ('sturz', 'Evotech Performance', 'Achsschutz hinten (PRN015260-03)', 'GBP 37.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/ep-rear-spindle-bobbins-aprilia-tuono-660-factory-2022'),
+    ('staender', 'Evotech Performance', 'Aufnahmen für Montageständer (PRN012592-29)', 'GBP 28.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/ep-paddock-stand-bobbins-aprilia-tuono-660-factory-2022-onwards'),
+]
+
+P_MT0725 = [
+    ('motor', 'Evotech Performance', 'Kühlerschutz (PRN018263-01)', 'GBP 67.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/yamaha-mt-07-2025/products/evotech-radiator-guard-yamaha-mt-07-2025'),
+    ('sturz', 'Evotech Performance', 'Achsschutz vorne (PRN018521-03)', 'GBP 49.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/yamaha-mt-07-2025/products/evotech-front-spindle-bobbins-yamaha-mt-07-2025'),
+    ('bremse', 'Evotech Performance', 'Bremssattelschutz vorne (PRN017878-09)', 'GBP 34.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/yamaha-mt-07-2025/products/evotech-front-caliper-guards-yamaha-mt-07-2025'),
+    ('sturz', 'Evotech Performance', 'Sturzpads für den Rahmen (PRN011696-07)', 'GBP 74.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/yamaha-mt-07-2025/products/evotech-crash-bobbins-yamaha-mt-07-2025'),
+]
+
+P_Z900 += [
+    ('sturz', 'Evotech Performance', 'Sturzschutz für den Rahmen (PRN013681-11)', 'GBP 74.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/kawasaki-z900-2025/products/evotech-crash-protection-kawasaki-z900-2025'),
+    ('windschild', 'Evotech Performance', 'Versatzkit für das Windschild (PRN018204-01)', 'GBP 69.98', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/kawasaki-z900-2025/products/evotech-screen-relocator-kit-kawasaki-z900-2025'),
+    ('sturz', 'Evotech Performance', 'Achsschutz hinten (PRN013691-11)', 'GBP 37.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/kawasaki-z900-2025/products/evotech-rear-spindle-bobbins-kawasaki-z900-2025'),
+    ('staender', 'Evotech Performance', 'Aufnahmen für Montageständer (PRN012590-60)', 'GBP 28.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/collections/kawasaki-z900-2025/products/evotech-paddock-stand-bobbins-kawasaki-z900-2025'),
+    ('motor', 'Evotech Performance', 'Kühlerschutz (PRN018157-01)', 'GBP 71.99', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/evotech-radiator-guard-kawasaki-z900-2025'),
+    ('sturz', 'Evotech Performance', 'Achsschutz vorne und hinten (PRN013690-013691-11)', 'GBP 70.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/evotech-spindle-bobbins-kit-kawasaki-z900-2025'),
+    ('sturz', 'Evotech Performance', 'Achsschutz vorne (PRN013690-11)', 'GBP 37.00', 'chk', 'Ausführung und Schweizer Zulassung prüfen', 'Evotech', 'https://evotech-performance.com/products/evotech-front-spindle-bobbins-kawasaki-z900-2025'),
+]
+
 MODELS = [
- dict(slug='yamaha-mt-07', name='Yamaha MT-07', m='MT-07', jahre='ab Baujahr 2021', gilt='Gilt für die MT-07 ab Baujahr 2021 (Euro 5).',
+ dict(slug='yamaha-mt-07-2025', name='Yamaha MT-07 ab 2025', m='MT-07 ab 2025', jahre='ab 2025', gilt='Für die Yamaha MT-07, Baujahr ab 2025. Prüfe die Modellvariante im Fahrzeugausweis.',
+      intro='Hier findest du den Bremssattelschutz, den Kühlerschutz und weitere Teile für die neuere MT-07. Vergleiche die Version im Fahrzeugausweis mit dem Angebot.', P=P_MT0725),
+ dict(slug='aprilia-tuono-660-factory', name='Aprilia Tuono 660 Factory', m='Tuono 660 Factory', jahre='ab 2022', gilt='Für die Aprilia Tuono 660 Factory, Baujahr ab 2022. Prüfe die Modellvariante im Fahrzeugausweis.',
+      intro='Diese Auswahl gilt für die Factory. Prüfe bei den Lenkerenden, welche Gewichte mit deinen Spiegeln und dem verbauten Lenker zusammenpassen.', P=P_TUONO),
+ dict(slug='bmw-m-1000-r', name='BMW M 1000 R', m='M 1000 R', jahre='2023–2024', gilt='Für die BMW M 1000 R, Baujahr 2023–2024. Prüfe die Modellvariante im Fahrzeugausweis.',
+      intro='Hier geht es um die M 1000 R mit einem R. Vergleiche Lenkerenden, Spiegel und Schutzteile mit der Ausstattung deiner Maschine.', P=P_M1000R),
+ dict(slug='aprilia-rs-660', name='Aprilia RS 660', m='RS 660', jahre='2021–2024', gilt='Für die Aprilia RS 660, Baujahr 2021–2024. Prüfe die Modellvariante im Fahrzeugausweis.',
+      intro='Für die RS 660 findest du hier Sturzpads für den Rahmen und Schutz für die Achsen. Vergleiche die Einzelteile mit dem Set, bevor du bestellst.', P=P_RS660),
+ dict(slug='yamaha-mt-07', name='Yamaha MT-07', m='MT-07', jahre='2021–2024', gilt='Gilt für die MT-07 von 2021 bis 2024 (Euro 5).',
       intro='Die MT-07 ist einer der meistverkauften Töffs in der Schweiz und wird oft umgebaut. Hier siehst du pro Teil, was ohne Eintrag geht und worauf die MFK achtet.', P=P_MT07),
  dict(slug='kawasaki-z900', name='Kawasaki Z900', m='Z900', jahre='ab Baujahr 2025', gilt='Gilt für die Z900 ab Baujahr 2025 (Euro 5+), inklusive A2-Version.',
       intro='Die Z900 ist das meistverkaufte Kawasaki-Naked-Bike und seit 2025 komplett überarbeitet. Achtung: Viele Zubehörteile für die Vorgängerin (2017–2024) passen nicht. Hier siehst du pro Teil, was ohne Eintrag geht und worauf die MFK achtet.', P=P_Z900),
@@ -4891,7 +4945,8 @@ illustration.hidden = false;
 urls = []
 for M in MODELS:
   P, slug, mname, m = M['P'], M['slug'], M['name'], M['m']
-  fmt = lambda t: t.format(m=m, jahre=M['jahre'])
+  with_year = mname if mname.endswith(M['jahre']) else f'{mname} ({M["jahre"]})'
+  fmt = lambda t: t.format(m=m.removesuffix(' '+M['jahre']) if '{jahre}' in t else m, jahre=M['jahre'])
   AV = [k for k in ORDER if k in ORDER[:6] or any(p[0] == k for p in P)]
   M['av'] = AV
   for k in ORDER:
@@ -4907,7 +4962,12 @@ for M in MODELS:
         <div class="fit"><span class="badge b-{BADGE[s][0]}">{BADGE[s][1]}</span><small>{e(note)}</small></div>
         <div class="offer"><span>{e(pr)}</span><a class="btn" href="{e(u)}" aria-label="{e(shop)} · {e(br)} {e(n)} (neuer Tab)" target="_blank" rel="noopener nofollow sponsored">{e(shop)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
         </li>""" for _, br, n, pr, s, note, shop, u in prods)
-      table = f'<ul class="products">{cards}</ul><p class="hint">Preise am {STAND} beim Shop abgelesen, können sich ändern.</p>' if prods else f'<p>Für die {e(m)} haben wir hier noch keine geprüften Produkte. Achte beim Kauf auf die Regeln oben.</p>'
+      price_hint = f'Preise am {STAND} beim Shop abgelesen, können sich ändern.'
+      if slug in ('yamaha-mt-07-2025','bmw-m-1000-r','aprilia-rs-660','aprilia-tuono-660-factory','kawasaki-z900') and any(row[6] == 'Evotech' for row in prods):
+          price_hint = 'Herstellerpreise für Evotech in GBP, abgerufen am 21.12.2026. Preise können sich ändern.'
+          if any(row[6] != 'Evotech' for row in prods):
+              price_hint += f' Weitere Angebote laut Katalog vom {STAND}.'
+      table = f'<ul class="products">{cards}</ul><p class="hint">{price_hint}</p>' if prods else f'<p>Für die {e(m)} haben wir hier noch keine geprüften Produkte. Achte beim Kauf auf die Regeln oben.</p>'
       others = ''.join(f'<a href="{o}.html">{e(RULES[o]["name"])}</a>' for o in AV if o != k)
       body = f'''<h1>{e(mname)}: {e(r["name"])} legal in der Schweiz?</h1>
   <p class="lead">{e(M["gilt"])}</p>
@@ -4940,7 +5000,7 @@ for M in MODELS:
       return f'<li><a href="{k}.html"><span class="kn">{e(RULES[k]["name"])}</span><span class="kd">{e(RULES[k]["kurz"].split(". ")[0])}.</span><span class="kc">{n} {"Teil" if n == 1 else "Teile"}</span></a></li>'
   cards = ''.join(f'<section class="kgrp"><h2>{e(gn)}</h2><ul class="klist">' + ''.join(_row(k) for k in ks if k in AV) + '</ul></section>' for gn, ks in GRUPPEN if any(k in AV for k in ks))
   urls.append(page(f'{slug}/index.html', f'{mname} umbauen: Was ist in der Schweiz legal? | Passform',
-     f'{mname} ({M["jahre"]}) umbauen: Auspuff, Blinker, Spiegel, Lenker, Kennzeichenhalter und Licht. Was ist legal, was muss eingetragen werden?',
+     f'{with_year} umbauen: Auspuff, Blinker, Spiegel, Lenker, Kennzeichenhalter und Licht. Was ist legal, was muss eingetragen werden?',
      f'<h1>{e(mname)} umbauen: Was ist in der Schweiz legal?</h1><p class="lead">{e(M["intro"])}</p><div class="kat">{cards}</div>',
      [('Passform','index.html'),(mname,None)], []))
 
