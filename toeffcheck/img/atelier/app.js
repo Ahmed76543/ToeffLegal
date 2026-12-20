@@ -1,6 +1,6 @@
+import {photoUrl} from './supplier.js'
 import {equipment} from '../studio/fit.js'
 import {cue,setSound,flyby,stopEngine} from '../studio/audio.js'
-import {partArt} from './part-art.js'
 
 const P=window.passform
 const {M,MODELS,BRANDS,KIND,GROUPS,CATS,SEO,RULES,st,esc,chf,pkey,prices,status}=P
@@ -51,7 +51,7 @@ const getGroup=k=>GROUPS.find(g=>g.c.includes(k))
 const sourceKey='passform.cart.v1'
 const names=Object.fromEntries(CATS.map(c=>[c.id,c.n]))
 const heroNames={auspuff:'Auspuff',spiegel:'Spiegel',gepaeck:'Gepäck',licht:'Licht',bremse:'Bremsen',sitzbank:'Sitzbank',lenker:'Lenker',blinker:'Blinker',kennzeichen:'Kennzeichenhalter'}
-let cart=[],indices=[],vg=[],group='',category='',limit=12,sort='default',q='',filters={},layout='list'
+let cart=[],indices=[],vg=[],group='',category='',limit=12,sort='default',q='',filters={},layout='grid'
 let frame=0,is3D=false,vm,request3D,selected=null,stock=false,pins=false,announcement,req=0,previous,openState='',searchCache
 try{cart=JSON.parse(localStorage.getItem(sourceKey)||'[]').filter(k=>typeof k==='string')}catch{}
 function say(text){
@@ -100,7 +100,7 @@ function resetFilters(){
 }
 async function select(id,jump=false){
   if(!MODELS.some(m=>m.id===id))return
-  leaveTrial();allOpen=false
+  leaveTrial()
   stopEngine()
   const current=++req
   st.model=id;P.save();P.parts=[];vg=[];group=category='';selected=null;stock=false;resetFilters()
@@ -130,14 +130,11 @@ async function select(id,jump=false){
   }
   $('#view').hidden=true;$('#photo').hidden=!mt();$('#fitNote').hidden=true;$('#orbitTools').hidden=true
   if(mt())photo(0)
-  $('#departmentsView').hidden=false
-  $('#selection').hidden=$('#seeAll').hidden=$('#departments').hidden=true
-  $('#catalogBike').hidden=false
-  $('#storeTitle').textContent='Teilekatalog'
+  $('#showing').textContent='Teile werden geladen …'
   $('#products').replaceChildren()
   $('#category').innerHTML=$('#rule').innerHTML=''
   $('#groups').innerHTML='<p>Teile werden geladen …</p>'
-  $('#compare').hidden=true;$('#total').textContent='';$('#showing').textContent=''
+  $('#compare').hidden=true;$('#facets').replaceChildren()
   if(jump)window.scrollTo(0,0)
   try{
     const items=await P.load(id)
@@ -241,7 +238,6 @@ function scroll(){
   if(frameRequest)return
   frameRequest=requestAnimationFrame(()=>{
     frameRequest=null
-    if(trial!=null&&!bay.classList.contains('zoomed')&&$('#teile').getBoundingClientRect().top>innerHeight*.65)leaveTrial()
     pose()
     const rect=studio.getBoundingClientRect()
     if(!reduce.matches&&rect.bottom>=0){
@@ -262,7 +258,7 @@ function toCatalog(instant=false){
   close();expand(false);$('#teile').scrollIntoView({behavior:instant===true||reduce.matches?'instant':'smooth'})
 }
 function byCategory(id,instant=false){
-  leaveTrial();allOpen=true
+  leaveTrial()
   group=getGroup(id)?.id||'';category=id;resetFilters();render();toCatalog(instant)
 }
 function tag(i){
@@ -272,9 +268,12 @@ function tag(i){
 const row=i=>({p:part(i),i,price:prices(part(i))[0].t})
 const held=i=>indices.includes(i)
 const removedBy=i=>mapping(i)?.visible?indices.find(j=>mapping(j)?.slot===mapping(i).slot):null
-const paint=(p,i,large=false)=>`<div class="asset">${partArt(p.c,p.n+' '+p.t)}
-  <span class="example">Kategorieillustration</span>
-  ${p.img?`<img loading="${large?'eager':'lazy'}" referrerpolicy="no-referrer" src="${esc(p.img)}" alt="${esc(P.pname(p))}">`:''}</div>`
+const paint=p=>{
+  const src=photoUrl(p)
+  return `<div class="asset${src?'':' unavailable'}"><span>Foto nicht verfügbar</span>
+    ${src?`<img alt="${esc(P.pname(p))}" data-src="${esc(src)}" decoding="async" referrerpolicy="no-referrer">`:''}</div>`
+}
+
 function add(i,compact=false){
   const active=held(i),replacing=!active&&removedBy(i)!=null
   const title=active?'Aus Warenkorb entfernen':replacing?'Variante ersetzen':'In den Warenkorb'
@@ -285,23 +284,23 @@ const fav=i=>`<button class="like" data-save="${i}" aria-pressed="${P.isM(part(i
 // Preview one part without mutating the cart. Both views share a single renderer.
 const bay=$('#bench'),mount=$('#bayCanvas'),view=$('#view')
 const home=view.parentElement,slot=view.nextElementSibling
-let allOpen=false,trial=null,prior=false,near=false,trialId=0
-const artwork={motor:'auspuff',licht:'blinker',cockpit:'spiegel',schutz:'windschild',fahrwerk:'bremse',gepaeck:'gepaeck'}
-function department(g,items){
-  const available=g.c.filter(c=>items.some(({p})=>p.c===c))
-  const total=items.filter(({p})=>g.c.includes(p.c)).length
-  return `<button data-group="${g.id}" class="department">
-    <span class="catalogArt" aria-hidden="true">${partArt(available.includes(artwork[g.id])?artwork[g.id]:available[0])}</span>
-    <span class="deptLabel"><strong>${esc(g.n)}</strong><small>${total} ${total===1?'Teil':'Teile'}</small></span>
-    <i>${icon('east')}</i>
-  </button>`
-}
+let trial=null,prior=false,near=false,trialId=0
+const fitLayer=$('#fitLayer')
+fitLayer.addEventListener('click',e=>{
+  if(e.target!==fitLayer)return
+  const b=fitLayer.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)leaveTrial()
+})
+fitLayer.addEventListener('cancel',e=>{
+  e.preventDefault()
+  if(bay.classList.contains('zoomed'))enlargeBay(false)
+  else leaveTrial()
+})
 function bayPhoto(){
   const m=M(),label=esc(m.b+' '+m.s)
   $('#benchBike').innerHTML=label+' '+icon('down')
-  $('#catalogBike').innerHTML=icon('cycle')+label+' '+icon('down')
-  $('#bayImage').innerHTML=mt()?'<div class="bayPhoto"><div class="shadow"></div><img alt="Yamaha MT-09" src="'+$('#real').src+'"></div>':m.img?`<img src="${esc(m.img)}" alt="Illustration ${label}">`:'<div class="missing">'+icon('cycle')+'Kein Modellbild verfügbar</div>'
-  $('#baySource').innerHTML=mt()?'<button data-act="credit">Foto · Chanokchon</button>':m.img?'<button data-act="credit">KI-Illustration</button>':''
+  $('#catalogBike').innerHTML=label+' '+icon('down')
+  $('#fitPhoto').innerHTML=mt()?'<img src="'+$('#real').src+'" alt="">':''
 }
 let results=[],variants=[]
 function stepVariant(offset){
@@ -345,11 +344,11 @@ function enlargeBay(on){
 function leaveTrial(){
   if(bay.classList.contains('zoomed'))enlargeBay(false)
   if(trial==null)return
+  fitLayer.close()
   ++trialId
   trial=null;prior=false;near=false
   bay.classList.remove('trying','pending')
   mount.hidden=$('#bayNav').hidden=true
-  $('#bayImage').hidden=false
   home.insertBefore(view,slot)
   view.hidden=!is3D
   if(vm){
@@ -362,7 +361,7 @@ function leaveTrial(){
   bayPhoto()
   benchInfo()
   $$('.try').forEach(b=>b.setAttribute('aria-pressed',false))
-  $$('.product.chosen').forEach(b=>b.classList.remove('chosen'))
+  $$('.piece.chosen').forEach(b=>b.classList.remove('chosen'))
 }
 function showTrial(){
   if(trial==null||!vm)return
@@ -384,12 +383,10 @@ async function tryOn(i,stepping=false){
   if(!mt()||!mapping(i)?.visible)return
   close();expand(false)
   if(trial===i){leaveTrial();return}
-  if($('#selection').hidden){allOpen=true;render()}
-  const previousTop=bay.getBoundingClientRect().top
+  if(!fitLayer.open)fitLayer.showModal()
   const token=++trialId
   trial=i;prior=false;if(!stepping)near=false
   bay.classList.add('trying','pending')
-  $('#bayImage').hidden=true
   $('#baySource').textContent='3D wird geladen …'
   mount.hidden=false
   mount.append(view);view.hidden=false
@@ -397,10 +394,9 @@ async function tryOn(i,stepping=false){
   for(const b of $$('.try')){
     const active=Number(b.dataset.try)===trial
     b.setAttribute('aria-pressed',active)
-    b.closest('.product')?.classList.toggle('chosen',active)
+    b.closest('.piece')?.classList.toggle('chosen',active)
   }
-  const box=bay.getBoundingClientRect()
-  if(!stepping&&(box.bottom<120||box.top>innerHeight*.44||innerWidth<=900&&previousTop>0&&previousTop<innerHeight&&box.top>90))bay.scrollIntoView({block:'start',behavior:'instant'})
+  if(!stepping)$('#enlarge').focus({preventScroll:true})
   try{
     vm=await viewer()
     if(token!==trialId)return
@@ -419,19 +415,26 @@ function viewer(){
 }
 const previewButton=i=>mapping(i)?.visible?`<button class="try" data-try="${i}" aria-label="${esc(part(i).n)} am Bike ansehen" aria-pressed="${i===trial}">${icon('cube')} Am Bike</button>`:''
 function tile(i){
-  const p=part(i),pr=prices(p),active=held(i)
-  return `<article class="product${trial===i?' chosen':''}${active?' mounted':''}">
-    <button class="partShot" data-product="${i}" aria-label="${esc(P.pname(p))}">${paint(p,i)}</button>
-    <div class="specs">
-      <div class="manufacturer">${esc(p.br)}${active?' · Im Warenkorb':''}</div>
-      <h3><button data-product="${i}">${esc(p.n)}</button></h3>
-      <div class="variant">${esc(p.t||names[p.c])}</div>
+  const p=part(i),offers=prices(p),inBag=held(i)
+  return `<article class="piece${inBag?' mounted':''}">
+    <div class="piecePhoto">
+      <button class="openPhoto" data-product="${i}" aria-label="${esc(P.pname(p))}">${paint(p)}</button>
+      ${fav(i)}${compareToggle(i)}
+    </div>
+    <div class="pieceText">
+      <div class="byline">${esc(p.br)}${inBag?' · Im Warenkorb':''}</div>
+      <h4><button data-product="${i}">${esc(p.n)}</button></h4>
+      <div class="specLine">${esc(p.t||names[p.c])}</div>
       ${tag(i)}
     </div>
-    <div class="quote"><strong>${pr.length>1?'ab ':''}${money(p)}</strong><small>${pr.length>1?pr.length+' Angebote':esc(pr[0].n)}${pr[0].l&&pr[0].l!=='CH'&&!pr[0].z?' · geschätzt':''}</small></div>
-    <div class="partOps">${previewButton(i)}<button class="readPart" data-product="${i}">Details ${icon('arrow')}</button>${fav(i)}${compareToggle(i)}${add(i,true)}</div>
-    </article>`
+    <div class="purchase">
+      <strong>${offers.length>1?'ab ':''}${money(p)}</strong>
+      <small>${offers.length>1?offers.length+' Angebote':esc(offers[0].n)}${offers[0].l&&offers[0].l!=='CH'&&!offers[0].z?' · geschätzt':''}</small>
+      <div class="pieceButtons">${previewButton(i)}${add(i,true)}</div>
+    </div>
+  </article>`
 }
+
 function filterStrip(){
   const labels={ok:'Eintragungsfrei',warn:'Eintragungspflichtig',chk:'Vorabklärung',no:'Nicht zugelassen',allowed:'Mit oder ohne Eintrag'}
   const values={brand:filters.brand,max:filters.max?'Bis CHF '+filters.max:'',status:labels[filters.status],visible:filters.visible?'3D-Vorschau':''}
@@ -442,40 +445,26 @@ function resultsTop(){
   if(el.getBoundingClientRect().top<0||el.getBoundingClientRect().top>innerHeight*.3)el.scrollIntoView({block:'start',behavior:'instant'})
 }
 
-document.addEventListener('load',e=>{
-  if(e.target.matches?.('.asset img'))e.target.parentNode.classList.add('loaded')
-},true)
-document.addEventListener('error',e=>{
-  if(e.target.matches?.('.asset img'))e.target.hidden=true
-},true)
+
 const includesGroup=p=>!group||getGroup(p.c)?.id===group
 function render(){
   const all=P.parts.map((_,i)=>row(i)).filter(({p})=>!P.NOCAT[st.model]?.includes(p.c))
-  $('#total').textContent=all.length
   $('#discover span').textContent=all.length?all.length+' Teile ansehen':'Teile entdecken'
   const available=GROUPS.filter(g=>all.some(x=>g.c.includes(x.p.c)))
   const count=Object.entries(filters).filter(([,v])=>v&&v!=='all').length
-  const browsing=!!(allOpen||group||category||q.trim()||count)
-  $('#departmentsView').hidden=browsing
-  $('#selection').hidden=!browsing
-  $('#departments').hidden=!browsing
-  $('#catalogBike').hidden=browsing
-  $('#storeTitle').textContent=browsing?(available.find(g=>g.id===group)?.n||'Alle Teile'):'Teilekatalog'
+
   $('#filters b').textContent=count||''
   $('#compare').hidden=!vg.length
   $('#compare').innerHTML=button('compare',icon('compare')+' Vergleich ('+vg.length+'/3)','blk')+mini('clearVG','close','Vergleich leeren')
   filterStrip()
-  if(!browsing){
-    results=[];leaveTrial();benchInfo()
-    $('#groups').innerHTML=available.map(g=>department(g,all)).join('')
-    $('#seeAll').hidden=all.length===0
-    if(!all.length)$('#groups').innerHTML='<p>Für dieses Modell gibt es aktuell keine Teile.</p>'
-    $('#products').replaceChildren()
-    return
-  }
   const counts=id=>all.filter(x=>x.p.c===id).length
-  const cats=group?GROUPS.find(x=>x.id===group).c.filter(counts):available.map(g=>g.id)
-  $('#category').innerHTML=group?(cats.length>1?choice('cat','','Alle',!category)+cats.map(k=>choice('cat',k,names[k]+' <small>'+counts(k)+'</small>',k===category)).join(''):''):available.map(g=>choice('group',g.id,g.n,false)).join('')
+  const tab=(id,label,n)=>choice('group',id,esc(label)+' <span>'+n+'</span>',group===id)
+  const selectedGroup=available.find(g=>g.id===group)
+  const nav=$('#groups'),left=nav.scrollLeft
+  nav.innerHTML=tab('','Alle Teile',all.length)+available.map(g=>tab(g.id,g.n,all.filter(x=>g.c.includes(x.p.c)).length)).join('')
+  nav.scrollLeft=left
+  const cats=selectedGroup?.c.filter(counts)||[]
+  $('#category').innerHTML=cats.length>1?choice('cat','','Alle',!category)+cats.map(k=>choice('cat',k,names[k]+' <small>'+counts(k)+'</small>',k===category)).join(''):''
   const terms=q.trim().split(/\s+/).map(normalize)
   const rows=all.filter(({p,i,price})=>{
     if(!includesGroup(p)||category&&p.c!==category)return false
@@ -486,7 +475,7 @@ function render(){
     return terms.every(t=>normalize([p.br,p.n,p.t,names[p.c]].join(' ')).includes(t))
   })
   const deliver=p=>P.fastest(prices(p))?.d||9999
-  if(sort==='default'&&!group){
+  if(sort==='default'){
     // Interleave categories instead of showing the first supplier's whole range.
     const seen=new Map()
     for(const item of rows){
@@ -494,12 +483,15 @@ function render(){
       item.rank=(seen.get(c)||0)+(mapping(item.i)?.uncertain?10000:0)
       seen.set(c,item.rank%10000+1)
     }
-    rows.sort((a,b)=>a.rank-b.rank)
+    // Curated opening selection. Follow the item names across catalogue rebuilds.
+    const picks=mt()?['Racing Line Titan (Komplettanlage)','Bullet 1000 DF','Lenkerendenspiegel Sport','Bremsscheibe hinten (AH3805)','Tankrucksack Tanklock XS319','Tail Tidy','DSX-10 Komplett-Auspuffanlage','Zentralständer Power-Evo','Sinter-Bremsbeläge vorne FA252HH (AC8637)','Atto RB hm (Rück- und Bremslicht)','Kupplungsscheiben-Kit Aramid komplett','Bremshebel und Kupplungshebel kurz / lang mit ABE']:[]
+    const rank=r=>{const pick=picks.indexOf(r.p.n);return pick<0?r.rank+picks.length:pick}
+    rows.sort((a,b)=>rank(a)-rank(b))
   }else rows.sort((a,b)=>sort==='up'?a.price-b.price:sort==='down'?b.price-a.price:sort==='az'?a.p.n.localeCompare(b.p.n,'de'):sort==='fast'?deliver(a.p)-deliver(b.p):Number(!!mapping(a.i)?.uncertain)-Number(!!mapping(b.i)?.uncertain))
   results=rows.map(r=>r.i)
-  if(trial!=null&&!results.includes(trial))leaveTrial()
   benchInfo()
-  $('#showing').innerHTML=`<strong>${rows.length}</strong> ${rows.length===1?'Teil':'Teile'}`
+  const caption=category?names[category]:selectedGroup?.n||'Alle Teile'
+  $('#showing').innerHTML=esc(q.trim()?'Suchergebnisse':caption)+' <span>'+rows.length+'</span>'
   $('#rule').innerHTML=category?`<details><summary>${icon('info')} Schweizer Regel für ${esc(names[category])} ${icon('down')}</summary>${rule(category)}</details>`:''
   $('#products').dataset.layout=layout
   $('#products').innerHTML=rows.slice(0,limit).map(({i})=>tile(i)).join('')||`<div class="empty"><h3>Keine Treffer</h3><p>Wähle eine andere Kategorie oder setze die Filter zurück.</p>${button('clear','Alle Teile anzeigen','blk')}</div>`
@@ -529,7 +521,7 @@ function details(i,back=null){
     <strong>${a.l&&a.l!=='CH'&&!a.z?'≈ ':''}${chf(a.t)}<small>${a.cur&&a.cur!=='CHF'?esc(a.o):''}</small></strong>
     ${a.url?`<a class="shop" href="${esc(a.url)}" target="_blank" rel="noopener nofollow" aria-label="Zu ${esc(a.n)}">${icon('external')}</a>`:''}</div>`).join('')
   draw(names[p.c],`<div class="detail">
-    <div class="visual">${paint(p,i,true)}${fav(i)}</div>
+    <div class="visual">${paint(p)}${fav(i)}</div>
     <div class="meta"><span>${esc(p.br)}</span>${tag(i)}</div>
     <h3>${esc(p.n)}</h3><p>${esc(p.t||'')}</p>
     <div class="inline"><strong>${pr.length>1?'ab ':''}${money(p)}</strong>${compareToggle(i)}</div>
@@ -552,7 +544,7 @@ function badges(){
 }
 function updateCart(i,origin){
   const k=key(i),has=held(i),replace=removedBy(i)
-  const inCatalog=!$('#selection').hidden&&$('#teile').getBoundingClientRect().top<innerHeight*.5&&$('#teile').getBoundingClientRect().bottom>90
+  const inCatalog=fitLayer.open||$('#teile').getBoundingClientRect().top<innerHeight*.5&&$('#teile').getBoundingClientRect().bottom>90
   if(trial!=null&&(has||trial!==i))leaveTrial()
   if(has)cart=cart.filter(v=>v!==k)
   else{
@@ -585,7 +577,7 @@ function basket(){
   if(indices.filter(i=>mapping(i)?.originalGrip).length>1)problems.push('Die Evotech-Spiegel setzen Originalgriffe voraus.')
   if(indices.some(i=>mapping(i)?.variant==='blaze')&&indices.some(i=>mapping(i)?.slot==='exhaust'))problems.push('Abstand zwischen BLAZE-Taschen und Auspuff prüfen.')
   draw('Warenkorb',`<h3>${esc(M().b+' '+M().n)}</h3>`+(indices.length?indices.map(i=>`<div class="basket-item">
-    <button data-product="${i}">${paint(part(i),i)}</button>
+    <button data-product="${i}">${paint(part(i))}</button>
     <div><button data-product="${i}">${esc(P.pname(part(i)))}</button>${tag(i)}
     <strong>${money(part(i))}</strong>
     ${mapping(i)?button('focus-'+i,mapping(i).visible?'Am Bike ansehen':'Einbauort ansehen','text-btn'):''}</div>
@@ -603,13 +595,13 @@ async function openKey(k,back){
 }
 function saved(){
   const list=P.saved
-  draw('Merkliste',list.length?list.map(x=>`<div class="row"><button class="entry" data-key="${esc(x.k)}"><span><small>${esc(x.ms)}</small><b>${esc(P.pname(x))}</b><small>${esc(x.stt)} · ${chf(x.t)}</small></span></button>${mini('forget-'+x.k,'bin','Entfernen')}</div>`).join('')+`<div class="inline total"><b>Gesamt</b><strong>≈ ${chf(list.reduce((sum,x)=>sum+x.t,0))}</strong></div>${button('copy','Als Text kopieren')} ${button('empty','Liste leeren')}`:'<p>Mit dem Herz am Artikel merkst du dir Teile für später.</p>',button('print','MFK-Checkliste')+(list.length?button('share','Liste teilen '+icon('external'),'blk'):''),'saved')
+  draw('Merkliste',list.length?list.map(x=>`<div class="row"><button class="entry" data-key="${esc(x.k)}">${x.img?paint(x):""}<span><small>${esc(x.ms)}</small><b>${esc(P.pname(x))}</b><small>${esc(x.stt)} · ${chf(x.t)}</small></span></button>${mini('forget-'+x.k,'bin','Entfernen')}</div>`).join('')+`<div class="inline total"><b>Gesamt</b><strong>≈ ${chf(list.reduce((sum,x)=>sum+x.t,0))}</strong></div>${button('copy','Als Text kopieren')} ${button('empty','Liste leeren')}`:'<p>Mit dem Herz am Artikel merkst du dir Teile für später.</p>',button('print','MFK-Checkliste')+(list.length?button('share','Liste teilen '+icon('external'),'blk'):''),'saved')
 }
 function compare(){
   if(!vg.length){close();return}
   const column=(k,fn)=>`<tr><th scope="row">${k}</th>${vg.map(i=>`<td>${fn(i)}</td>`).join('')}</tr>`
   draw('Teile vergleichen',`<div class="matrix"><table><tbody>
-    ${column('Artikel',i=>`<button data-product="${i}">${paint(part(i),i)}<b>${esc(P.pname(part(i)))}</b></button>`)}
+    ${column('Artikel',i=>`<button data-product="${i}">${paint(part(i))}<b>${esc(P.pname(part(i)))}</b></button>`)}
     ${column('Preis',i=>'<b>'+money(part(i))+'</b>')}
     ${column('Angebote',i=>prices(part(i)).length)}
     ${column('Status',i=>tag(i))}
@@ -647,7 +639,6 @@ async function readLink(){
     const [slug,cat]=h.slice(6).split('/')
     const id=Object.keys(SEO).find(k=>SEO[k]===slug)
     if(id&&id!==M().id)await select(id)
-    allOpen=true
     const c=cat==='kennzeichenhalter'?'kennzeichen':cat
     if(names[c])byCategory(c,true);else{render();toCatalog(true)}
     return
@@ -698,7 +689,7 @@ async function search(ai=false,initial=''){
         found=(await searchCache).filter(r=>terms.every(t=>r.title.includes(t))).sort((a,b)=>Number(b.m.id===M().id)-Number(a.m.id===M().id)).slice(0,50)
       }
       if(id!==seq||!hits.isConnected)return
-      hits.innerHTML=html+found.map(({p,m})=>`<button class="entry" data-key="${pkey(m.id,p)}"><span><small>${esc(m.b+' '+m.n)}</small><b>${esc(P.pname(p))}</b></span><strong>${money(p)}</strong></button>`).join('')||'<p>Kein eindeutiger Treffer. Probiere einen anderen Suchbegriff.</p>'
+      hits.innerHTML=html+found.map(({p,m})=>`<button class="entry" data-key="${esc(pkey(m.id,p))}">${paint(p)}<span><small>${esc(m.b+' '+m.n)}</small><b>${esc(P.pname(p))}</b></span><strong>${money(p)}</strong></button>`).join('')||'<p>Kein eindeutiger Treffer. Probiere einen anderen Suchbegriff.</p>'
     }catch{hits.textContent='Die Suche ist momentan nicht verfügbar.'}
   }
   input.oninput=()=>{clearTimeout(timeout);timeout=setTimeout(results,140)}
@@ -712,8 +703,13 @@ function expand(on){
   if(on)window.scrollTo(0,0)
   pose()
 }
+function showGroups(expanded){
+  const control=$('#openGroups')
+  control.setAttribute('aria-expanded',expanded)
+  control.setAttribute('aria-label',expanded?'Kategorien einklappen':'Alle Kategorien einblenden')
+}
 const actions={
-  departments:()=>{leaveTrial();group=category='';allOpen=false;resetFilters();render();resultsTop()},
+  toggleGroups:b=>showGroups(b.getAttribute('aria-expanded')!=='true'),
   previousPart:()=>stepVariant(-1),nextPart:()=>stepVariant(1),
   before:()=>{prior=true;showTrial()},after:()=>{prior=false;showTrial()},
   distance:()=>{near=!near;showTrial()},
@@ -768,6 +764,7 @@ document.addEventListener('click',e=>{
   const d=b.dataset
   if(d.try!=null){tryOn(+d.try);return}
   if(d.drop){delete filters[d.drop];limit=12;render();resultsTop();return}
+  if(d.act==='garage'&&fitLayer.open)leaveTrial()
   if(d.act){
     if(actions[d.act])actions[d.act](b)
     else if(d.act.startsWith('remove-'))updateCart(+d.act.slice(7),'basket')
@@ -782,13 +779,13 @@ document.addEventListener('click',e=>{
   else if(d.mode)d.mode==='model'?model():photo()
   else if(d.hotspot)byCategory(d.hotspot)
   else if(d.group!=null||d.cat!=null){
-    leaveTrial();allOpen=true
-    if(d.group!=null){group=d.group;category=''}else category=d.cat
+    leaveTrial()
+    if(d.group!=null){showGroups(false);group=d.group;category=''}else category=d.cat
     limit=12;render();cue('open')
     resultsTop()
-    const ribbon=$('#category')
+    const ribbon=$(d.group!=null?'#groups':'#category')
     const active=ribbon.querySelector('[aria-pressed=true]')
-    ribbon.scrollLeft=active?Math.max(0,active.offsetLeft-ribbon.offsetLeft-14):0
+    if(active&&ribbon.scrollWidth>ribbon.clientWidth)ribbon.scrollLeft+=active.getBoundingClientRect().left-ribbon.getBoundingClientRect().left-8
   }else if(d.layout){layout=d.layout;$$('[data-layout]').forEach(x=>{if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',x===b)});$('#products').dataset.layout=layout}
   else if(d.product!=null)details(+d.product,openState==='basket'?basket:openState==='comparison'?compare:null)
   else if(d.key){const ai=openState==='ai-panel',v=$('#query')?.value;openKey(d.key,openState==='saved'?saved:()=>search(ai,v))}
@@ -813,6 +810,7 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();stepVariant(e.key==='ArrowLeft'?-1:1);return
   }
   if(e.key==='/'){e.preventDefault();search()}
+  if(e.key==='Escape'&&fitLayer.open)return
   if(e.key==='Escape'){if(bay.classList.contains('zoomed'))enlargeBay(false);else if(trial!=null)leaveTrial();else expand(false)}
 })
 window.addEventListener('hashchange',readLink)

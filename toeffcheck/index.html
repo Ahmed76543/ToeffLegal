@@ -82,24 +82,44 @@
       <div id="fitNote" hidden></div>
     </div>
   </section>
-  <section class="bound catalog" id="teile" aria-labelledby="storeTitle">
-    <div class="catalogTitle">
-      <div class="storeHeading">
-        <button id="departments" aria-label="Zurück zu den Kategorien" data-act="departments" hidden><i data-icon="west"></i> Kategorien</button>
-        <h2 id="storeTitle">Teilekatalog</h2>
-        <button id="catalogBike" data-act="garage"></button>
-      </div>
-      <div class="toolbar">
-        <label class="field"><i data-icon="search"></i><input id="filterText" type="search" aria-label="In den Teilen suchen" placeholder="Teil oder Marke"></label>
-        <button data-act="ai" class="ai" aria-label="KI-Teilefinder"><i data-icon="spark"></i><span>KI-Teilefinder</span></button>
-        <button data-act="filter" id="filters" aria-label="Filter"><i data-icon="tune"></i><span>Filter</span><b></b></button>
+  <section id="teile" aria-labelledby="storeTitle">
+    <div class="fit-banner">
+      <div class="bound fit-wrap">
+        <div class="fit-caption">
+          <h2 id="storeTitle">Teilekatalog</h2>
+          <button id="catalogBike" data-act="garage" title="Motorrad wechseln"></button>
+        </div>
+        <div id="fitPhoto" aria-hidden="true"></div>
+        <button id="findParts" data-act="ai"><i data-icon="spark"></i> KI-Teilefinder</button>
       </div>
     </div>
-    <div id="departmentsView">
-      <div id="groups" aria-label="Teilegruppen"></div>
-      <button id="seeAll" data-group=""><span>Alle <b id="total"></b> Teile ansehen</span><i data-icon="east"></i></button>
+    <div class="bound marketplace">
+      <aside id="aisles">
+        <div class="shelfTitle">Kategorien</div>
+        <div id="groups" aria-label="Teilegruppen"></div>
+        <button id="openGroups" aria-controls="groups" aria-expanded="false" aria-label="Alle Kategorien einblenden" data-act="toggleGroups"><i data-icon="down"></i></button>
+      </aside>
+      <div id="selection">
+        <div class="rack">
+          <label class="lookup"><i data-icon="search"></i><input id="filterText" type="search" aria-label="In den Teilen suchen" placeholder="Teile oder Marken suchen"></label>
+          <button data-act="filter" id="filters" aria-label="Filter"><i data-icon="tune"></i><span>Filter</span><b></b></button>
+          <label class="orderBy"><i data-icon="sort"></i><select id="order" aria-label="Sortieren"><option value="default">Empfohlen</option><option value="up">Preis aufsteigend</option><option value="down">Preis absteigend</option><option value="fast">Lieferzeit</option><option value="az">Name A–Z</option></select><i data-icon="down"></i></label>
+        </div>
+        <div id="category" aria-label="Unterkategorien"></div>
+        <div id="facets"></div>
+        <div class="shopBar">
+          <h3 id="showing" aria-live="polite"></h3>
+          <div class="displayMode">
+            <button data-layout="grid" aria-pressed="true" aria-label="Galerie"><i data-icon="grid"></i></button>
+            <button data-layout="list" aria-pressed="false" aria-label="Liste"><i data-icon="list"></i></button>
+          </div>
+        </div>
+        <div id="rule"></div>
+        <div id="products"></div>
+        <button id="more" class="line-btn" data-act="more" hidden>Weitere Teile laden <i data-icon="down"></i></button>
+      </div>
     </div>
-    <div id="selection" hidden>
+    <dialog id="fitLayer" aria-label="Anprobe">
       <aside id="bench" aria-label="Motorradvorschau">
         <div class="bay">
           <div class="bayHead">
@@ -112,7 +132,7 @@
             <button class="mini" data-act="enlarge" id="enlarge" title="Vorschau vergrössern" aria-label="Vorschau vergrössern" aria-pressed="false"><i data-icon="full"></i></button>
           </div>
           <div id="zoomName"></div>
-          <div id="bayImage"></div>
+
           <div id="bayCanvas" class="garage" hidden></div>
           <div id="bayNav" hidden>
             <button data-act="before" aria-pressed="false">Vorher</button>
@@ -124,22 +144,7 @@
         <div id="tryInfo" aria-live="polite"></div>
         <button id="summaryBag" data-act="bag" hidden></button>
       </aside>
-      <div class="browse">
-        <div class="category" id="category" aria-label="Kategorie"></div>
-        <div id="facets"></div>
-        <div class="bar">
-          <div id="showing" aria-live="polite"></div>
-          <div class="controls">
-            <label class="ordering"><i data-icon="sort"></i><select id="order" aria-label="Sortieren"><option value="default">Sortierung</option><option value="up">Preis aufsteigend</option><option value="down">Preis absteigend</option><option value="fast">Lieferzeit</option><option value="az">Name A–Z</option></select><i data-icon="down"></i></label>
-            <button data-layout="list" aria-pressed="true" aria-label="Liste"><i data-icon="list"></i></button>
-            <button data-layout="grid" aria-pressed="false" aria-label="Galerie"><i data-icon="grid"></i></button>
-          </div>
-        </div>
-        <div id="rule"></div>
-        <div id="products"></div>
-        <button id="more" class="line-btn" data-act="more" hidden>Weitere Teile laden <i data-icon="down"></i></button>
-      </div>
-    </div>
+    </dialog>
   </section>
   <div id="ratgeber" class="bound">
       <!--NEU--><section class="guides neu" id="neu"><h2>Neu im Katalog</h2><p>Stand 09.12.2026: 2459 neue oder geprüfte Teile.</p><p><a href="yamaha-mt-03/bremse.html">Yamaha MT-03 · Bremsen</a> <small>+6</small> · <a href="yamaha-mt-10/bremse.html">Yamaha MT-10 · Bremsen</a> <small>+6</small> · <a href="yamaha-mt-125/bremse.html">Yamaha MT-125 · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r125/bremse.html">Yamaha YZF-R125 · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r3/bremse.html">Yamaha YZF-R3 · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r7/bremse.html">Yamaha YZF-R7 · Bremsen</a> <small>+6</small> · <a href="yamaha-tracer-9/bremse.html">Yamaha Tracer 9 · Bremsen</a> <small>+6</small> · <a href="yamaha-xsr900/bremse.html">Yamaha XSR900 · Bremsen</a> <small>+6</small> · <a href="yamaha-xsr900-gp/bremse.html">Yamaha XSR900 GP · Bremsen</a> <small>+6</small> · <a href="yamaha-yzf-r1/bremse.html">Yamaha YZF-R1 · Bremsen</a> <small>+5</small> · <a href="yamaha-tracer-7/bremse.html">Yamaha Tracer 7 · Bremsen</a> <small>+5</small> · <a href="yamaha-xsr125/bremse.html">Yamaha XSR125 · Bremsen</a> <small>+5</small></p><p>Neue Ratgeber: <a href="ratgeber/sitzposition-lenker-fussrasten.html">Sitzposition anpassen: Lenker, Riser, Hebel und Fussrasten</a> · <a href="ratgeber/toeff-kennzeichen-vorschriften.html">Töff-Kennzeichen: Halter, Winkel und Beleuchtung</a></p></section><!--/NEU-->
