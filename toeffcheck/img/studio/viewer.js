@@ -1,5 +1,89 @@
 import * as T from './lib/three.module.min.js'
 import {GLTFLoader} from './lib/GLTFLoader.js'
+// Radiance RGBE, equirectangular 1K scanlines from Studio Small 09 (Poly Haven, CC0).
+// Decode the one supported local format directly into a half-float texture.
+async function studioMap(){
+  const response=await fetch(new URL('./studio_small_09_1k.hdr',import.meta.url))
+  if(!response.ok)throw Error('HDR')
+  const data=new Uint8Array(await response.arrayBuffer())
+  const header=new TextDecoder().decode(data.subarray(0,200))
+  const match=/^#\?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y 512 \+X 1024\n/.exec(header)
+  if(!match)throw Error('RGBE')
+  const w=1024,h=512,line=new Uint8Array(w*4),pixels=new Uint16Array(w*h*4)
+  const half=T.DataUtils.toHalfFloat
+  let offset=match[0].length,out=0
+  for(let y=0;y<h;y++){
+    if(data[offset]!==2||data[offset+1]!==2||data[offset+2]!==4||data[offset+3]!==0)throw Error('HDR row')
+    offset+=4
+    for(let i=0;i<w*4;){
+      const code=data[offset++],count=code>128?code-128:code
+      if(!count||i+count>w*4||offset>=data.length)throw Error('HDR data')
+      if(code>128)line.fill(data[offset++],i,i+count)
+      else{line.set(data.subarray(offset,offset+count),i);offset+=count}
+      i+=count
+    }
+    for(let x=0;x<w;x++){
+      const scale=2**(line[3*w+x]-136)
+      for(let c=0;c<3;c++)pixels[out++]=half(Math.min(72,line[c*w+x]*scale*(.85+c*.118)))
+      pixels[out++]=15360
+    }
+  }
+  const hdr=new T.DataTexture(pixels,w,h,T.RGBAFormat,T.HalfFloatType)
+  hdr.mapping=T.EquirectangularReflectionMapping
+  hdr.minFilter=hdr.magFilter=T.LinearFilter
+  hdr.flipY=true
+  hdr.needsUpdate=true
+  return hdr
+}
+
+// Small-scale surface variation stays anchored to the mesh when the camera orbits.
+const surfaces={
+  saddle:[.092,.048,840],rubber:[.20,.082,730],tread:[.13,.05,690],vinyl:[.18,.068,850],
+  casting:[.125,.043,860],iron:[.113,.045,1000],cover:[.11,.038,940],trim:[.1,.054,1080],
+  brushed:[.08,.032,1270],alloy:[.095,.038,1220],titanium:[.08,.04,890],bronze:[.09,.048,830],
+  graphite:[.065,.014,1500],fairing:[.065,.014,1500],rim:[.03,.009,1480]
+}
+function detail(node){
+  const m=node.material
+  if(m.name==='graphite'){m.clearcoat=.68;m.clearcoatRoughness=.12}
+  if(m.name==='rim'||m.name==='stripe')m.color.multiplyScalar(.83)
+  if(m.name==='lcd'||m.name==='lens')m.roughness=.16
+  node.castShadow=true;node.receiveShadow=true
+  if(!node.geometry.hasAttribute('color'))return
+  const grain=surfaces[m.name]||[0,0,950]
+  m.onBeforeCompile=shader=>{
+    shader.uniforms.surfaceProfile={value:new T.Vector3(...grain)}
+    shader.vertexShader='varying vec3 grainPoint;\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>','#include <begin_vertex>\ngrainPoint=position*1.4;')
+    shader.fragmentShader=`
+      varying vec3 grainPoint;
+      uniform vec3 surfaceProfile;
+      vec3 granule(vec3 p) {
+        p=fract(p*vec3(.1031,.1030,.0973));
+        p+=dot(p,p.yxz+33.33);
+        return fract((p.xxy+p.yxx)*p.zyx)-.5;
+      }
+    `+shader.fragmentShader
+      .replace('#include <color_fragment>', 'diffuseColor.rgb *= mix(vec3(1.),vColor.rgb,.24);')
+      .replace('#include <roughnessmap_fragment>', `
+        #include <roughnessmap_fragment>
+        vec3 coord=grainPoint*surfaceProfile.z;
+        vec3 g=granule(floor(coord))*.76+granule(floor(coord*.46))*.44;
+        float grainFade=1./(1.+.18*length(fwidth(coord)));
+        roughnessFactor=clamp(roughnessFactor+surfaceProfile.x*g.x*grainFade,.055,1.);
+        diffuseColor.rgb*=1.+surfaceProfile.x*g.y*grainFade;
+      `)
+      .replace('#include <normal_fragment_maps>', `
+        #include <normal_fragment_maps>
+        normal=normalize(normal+mat3(viewMatrix)*g*grainFade*surfaceProfile.y);
+      `)
+      .replace('#include <opaque_fragment>', `
+        outgoingLight*=mix(vec3(1.),vColor.rgb,.86);
+        #include <opaque_fragment>
+      `)
+  }
+}
+
 function lightbox(){
   const room=new T.Scene()
   room.background=new T.Color(.095,.11,.15)
@@ -24,7 +108,7 @@ import {equip} from './accessories.js'
 
 // Target, orbit angle, elevation and magnification for the three chapters.
 const frames = [
-  [0,.633,0,2.51,.178,1],
+  [0,.633,0,2.53,.205,.982],
   [.32,.972,.09,1.05,.26,2.08],
   [-.24,.373,.10,-.51,.148,1.61]
 ]
@@ -65,9 +149,10 @@ function contact(scene) {
     g.addColorStop(0,'rgba(0,0,0,'+opacity+')');g.addColorStop(.39,'rgba(0,0,0,'+opacity*.66+')');g.addColorStop(1,'rgba(0,0,0,0)')
     c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
   }
-  shade(251,120,244,102,.26);shade(250,128,202,58,.39)
+  shade(195,91,13,4,.72)
+  shade(251,120,244,98,.19);shade(250,128,202,58,.27)
   for(const x of [142,370]){
-    shade(x,128,64,33,.57);shade(x,128,29,17,1);shade(x,128,18,9,1)
+    shade(x,128,54,25,.49);shade(x,128,29,17,1);shade(x,128,18,9,1)
   }
   const m=new T.MeshBasicMaterial({transparent:true,map:new T.CanvasTexture(canvas),depthWrite:false})
   const plane=new T.Mesh(new T.PlaneGeometry(3.2,1.6),m)
@@ -79,35 +164,51 @@ export async function createViewer(view,choose,turn){
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'})
   if(!context)throw Error('WebGL 2')
   const gltf=new GLTFLoader().loadAsync(new URL('./mt09.glb',import.meta.url).href)
+  const environment=studioMap().catch(()=>null)
   const renderer=new T.WebGLRenderer({canvas,context,antialias:true,alpha:true})
-  renderer.toneMapping=T.AgXToneMapping
-  renderer.toneMappingExposure=1.15
-  const scene=new T.Scene(),camera=new T.PerspectiveCamera(17,1,.04,22)
-  const room=lightbox(),pmrem=new T.PMREMGenerator(renderer)
-  scene.environment=pmrem.fromScene(room,.025).texture
-  scene.environmentIntensity=.83
-  room.children.forEach(p=>{p.material.dispose();p.geometry.dispose()});pmrem.dispose()
+  renderer.toneMapping=T.NeutralToneMapping
+  renderer.toneMappingExposure=1.21
+  renderer.shadowMap.enabled=true
+  renderer.shadowMap.type=T.PCFShadowMap
+  renderer.shadowMap.autoUpdate=false
+  renderer.shadowMap.needsUpdate=true
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(20,1,.04,22)
+  const pmrem=new T.PMREMGenerator(renderer)
+  const [hdr,asset]=await Promise.all([environment,gltf])
+  if(hdr){
+    scene.environment=pmrem.fromEquirectangular(hdr).texture
+    scene.environmentRotation.y=.58
+    scene.environmentIntensity=1.15
+    hdr.dispose()
+  }else{
+    const room=lightbox()
+    scene.environment=pmrem.fromScene(room,.025).texture
+    scene.environmentIntensity=1.1
+    room.children.forEach(p=>{p.material.dispose();p.geometry.dispose()})
+  }
+  pmrem.dispose()
   function light(c,x,y,z,intensity){
     const lamp=new T.DirectionalLight(c,intensity)
     lamp.position.set(x,y,z)
-    scene.add(lamp)
+    lamp.target.position.set(0,.58,0)
+    scene.add(lamp,lamp.target)
+    return lamp
   }
-  light(0xf0f5ff,1,3,3,.54)
-  light(0x8caeff,-2,2,-2,1.65)
-  light(0xfff5e9,3,1,-1,.7)
-  scene.add(new T.HemisphereLight(0xe1e9ff,0x747d9a,.32))
+  const key=light(0xfff9ef,2.5,4,1.6,1.16)
+  key.castShadow=true
+  key.shadow.mapSize.set(1024,1024)
+  Object.assign(key.shadow.camera,{left:-1.24,right:1.24,top:1.24,bottom:-1.24,near:.4,far:8})
+  key.shadow.camera.updateProjectionMatrix()
+  key.shadow.bias=-.00017
+  key.shadow.normalBias=.003
+  key.shadow.radius=3
+  light(0xe2ebff,-2,2.1,-3,1.04)
+  light(0xf4f7ff,2,1.9,-2,.45)
+  scene.add(new T.HemisphereLight(0xf2f6ff,0xe9dfd6,.31))
+  light(0xf4fbff,1.25,1.3,-3.8,.78)
   contact(scene)
-  const bike=(await gltf).scene
-  bike.traverse(node=>{
-    if(!node.isMesh)return
-    const mat=node.material
-    if(node.geometry.hasAttribute('color')){
-      mat.onBeforeCompile=shader=>{
-        shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
-          'outgoingLight *= mix(vec3(1.), vColor.rgb, .57);\n#include <opaque_fragment>')
-      }
-    }
-  })
+  const bike=asset.scene
+  bike.traverse(node=>{if(node.isMesh)detail(node)})
   scene.add(bike)
   view.prepend(canvas)
   const markers=view.querySelector('#markers')
@@ -118,7 +219,7 @@ export async function createViewer(view,choose,turn){
     markers.append(btn)
     return [btn,new T.Vector3(x,y,z)]
   })
-  let on=true,raf=0,progress=0,angle=0,tilt=0,zoom=1,selected=null,showPins=false
+  let motion=0,endMotion=0,on=true,raf=0,progress=0,angle=0,tilt=0,zoom=1,selected=null,showPins=false
   let exhaustSide=false
   let prevTime=0,fullRatio=1,slow=false,continuing=false,drag=null,state=[0,.65,0,2.18,.20,.916],first=true
   function destination(){
@@ -134,13 +235,14 @@ export async function createViewer(view,choose,turn){
     if(!on||document.hidden||!view.clientWidth)return
     const goal=destination()
     const elapsed=continuing?clamp(t-prevTime,4,850):16
-    if(continuing&&elapsed>43)slow=true
+    if(continuing&&elapsed>42)slow=true
     prevTime=t
     const speed=reduced.matches||elapsed>115?1:1-Math.exp(-elapsed/(drag?39:108))
     state=mix(state,goal,speed)
     const settled=state.every((v,i)=>Math.abs(v-goal[i])<.00035)
     continuing=!settled
-    const ratio=slow&&!settled?Math.min(fullRatio,.73):fullRatio
+    // Input takes priority. Refine the still after the last gesture, once.
+    const ratio=motion||!settled?Math.min(fullRatio,slow ? .63 : 1.08):fullRatio
     if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)
     if(settled)state=goal
     const [x,y,z,yaw,pitch,magnification]=state
@@ -162,12 +264,18 @@ export async function createViewer(view,choose,turn){
     if(first){first=false;view.closest('.garage').classList.add('ready')}
     if(!settled)invalidate()
   }
+  function interactive(){
+    motion=1
+    clearTimeout(endMotion)
+    endMotion=setTimeout(()=>{motion=0;invalidate()},185)
+    invalidate()
+  }
   function invalidate(){if(!raf&&on&&!document.hidden)raf=requestAnimationFrame(draw)}
   const resize=new ResizeObserver(()=>{
     const w=view.clientWidth,h=view.clientHeight
     if(w<1||h<1)return
     camera.aspect=w/h
-    fullRatio=Math.min(Math.max(devicePixelRatio,1.14),2,Math.sqrt(1510000/(w*h)))
+    fullRatio=Math.min(Math.max(devicePixelRatio,1.36),2,Math.sqrt(1690000/(w*h)))
     renderer.setSize(w,h,false);invalidate()
   })
   resize.observe(view)
@@ -186,7 +294,7 @@ export async function createViewer(view,choose,turn){
     if(Math.abs(dx)>18&&!drag.moved){drag.moved=true;turn()}
     angle=drag.angle-dx/view.clientWidth*5.5
     tilt=clamp(drag.tilt+(e.clientY-drag.y)/view.clientHeight*1.35,-.35,1)
-    invalidate()
+    interactive()
   })
   view.addEventListener('lostpointercapture',()=>{drag=null})
   view.addEventListener('keydown',e=>{
@@ -196,12 +304,13 @@ export async function createViewer(view,choose,turn){
     update(items){
       exhaustSide=items.some(item=>item.slot==='exhaust')
       equip(bike,items)
+      renderer.shadowMap.needsUpdate=true
       invalidate()
     },
     show(p,item,reset=false){
       if(!reset&&item===selected&&progress===p)return
       if(reset||item!==selected){angle=tilt=0;zoom=1}
-      progress=p;selected=item;invalidate()
+      progress=p;selected=item;interactive()
     },
     zoom(amount){zoom=clamp(zoom*amount,.7,2.7);invalidate()},
     pins(value){markers.hidden=!value;showPins=value;invalidate()},

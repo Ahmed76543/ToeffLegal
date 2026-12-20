@@ -1,5 +1,5 @@
 import {equipment} from '../studio/fit.js'
-import {cue,setSound} from '../studio/audio.js'
+import {cue,setSound,flyby,stopEngine} from '../studio/audio.js'
 import {partArt} from './part-art.js'
 
 const P=window.passform
@@ -33,6 +33,20 @@ const money=p=>chf(prices(p)[0].t), part=i=>P.parts[i], key=i=>pkey(M().id,part(
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const studio=$('#garage'),panel=$('#drawer'),body=$('#body')
 const mt=()=>M().id==='mt09'
+const recording=$('#recording'),signal=$('.signal')
+const levels=[11,13,15,16,17,18,19,21,24,30,25,23,21,20,20,20,19,19,19,19,19,18,18,17,17,16,15,16,15,14,13,13,12,10,4,2]
+signal.innerHTML=levels.map(h=>'<i style="height:'+Math.round(h*3)+'%"></i>').join('')
+let lastBar=-1
+function playing(active,progress){
+  const position=Math.floor(progress*levels.length)
+  if(recording.getAttribute('aria-pressed')!==String(active)){
+    recording.setAttribute('aria-pressed',active)
+    recording.setAttribute('aria-label',active?'Vorbeifahrt stoppen':'MT-09-Vorbeifahrt von 2018 abspielen')
+  }
+  if(position===lastBar)return
+  lastBar=position
+  Array.from(signal.children).forEach((el,i)=>el.classList.toggle('played',i<position))
+}
 const getGroup=k=>GROUPS.find(g=>g.c.includes(k))
 const sourceKey='passform.cart.v1'
 const names=Object.fromEntries(CATS.map(c=>[c.id,c.n]))
@@ -86,6 +100,7 @@ function resetFilters(){
 }
 async function select(id,jump=false){
   if(!MODELS.some(m=>m.id===id))return
+  stopEngine()
   const current=++req
   st.model=id;P.save();P.parts=[];vg=[];group=category='';selected=null;stock=false;resetFilters()
   is3D=false;studio.classList.remove('live','expanded','other')
@@ -97,6 +112,11 @@ async function select(id,jump=false){
   $('h1').textContent=m.s
   $('h1').classList.toggle('wide',m.s.length>7)
   $('#modelLine').textContent=[m.n.match(/\(([^)]+)\)/)?.[1],KIND[m.k]].filter(Boolean).join('  ·  ')
+  recording.hidden=!mt()||$('.sound').getAttribute('aria-pressed')!=='true'
+  if($('.sound').getAttribute('aria-pressed')!=='true'){
+    $('.sound span').textContent=mt()?'Motor hören':'Sound aus'
+    $('.sound').setAttribute('aria-label',mt()?'Motor hören und Sound einschalten':'Sound einschalten')
+  }
   $('#alternative').hidden=mt()
   for(const el of $$('#mode,#rail'))el.hidden=!mt()
   $('#source').textContent=mt()?'Foto · Chanokchon':m.img?'KI-Illustration':''
@@ -427,6 +447,12 @@ async function share(asText){
 }
 async function readLink(){
   const h=location.hash.slice(1)
+  if(h==='mt09-3d'){
+    if(!mt())await select('mt09')
+    window.scrollTo({top:0,behavior:'instant'})
+    await model()
+    return
+  }
   if(h.startsWith('teile=')){
     const [slug,cat]=h.slice(6).split('/')
     const id=Object.keys(SEO).find(k=>SEO[k]===slug)
@@ -512,15 +538,28 @@ const actions={
   filterOff:()=>{filters={};filter();render()},clearVG:()=>{vg=[];close();render()},
   copy:()=>share(true),share:()=>share(false),
   empty:()=>{if(confirm('Alle gemerkten Teile entfernen?')){P.saved=[];badges();render();saved()}},
-  credit:()=>draw('Bildnachweise',`<h3>Yamaha MT-09 · 2024</h3>
+  credit:()=>draw('Bild und Ton',`<h3>Yamaha MT-09 · 2024</h3>
     <p>Foto von <a href="https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg" target="_blank" rel="noopener">Chanokchon, Wikimedia Commons</a>. Passform hat das Foto mit einer SVG-Maske freigestellt und zeigt auch Ausschnitte. Foto und Freistellung sind unter <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> verfügbar.</p>
     <p>Das 3D-Modell und die Zubehörformen sind vereinfachte Eigenkonstruktionen. Die Darstellung belegt weder Passgenauigkeit noch Zulassung.</p>
+    <h3>Tonaufnahmen</h3>
+    <p><a href="https://freesound.org/people/richwise/sounds/429491/" target="_blank" rel="noopener">MT-09 auf der Rennstrecke</a> von richwise, veröffentlicht 2018. Das Motorrad gehört zu einer früheren Generation. Auspuff und genaues Modelljahr sind unbekannt. Die Aufnahme bleibt bei jedem Umbau gleich.</p>
+    <p><a href="https://freesound.org/people/16HPanskaFantys_Tomas/sounds/499267/" target="_blank" rel="noopener">Yamaha-YBR-125-Zündschlüssel</a> von 16HPanskaFantys_Tomas, <a href="https://freesound.org/people/mmmtoop/sounds/674042/" target="_blank" rel="noopener">Schaltgeräusch</a> von mmmtoop und <a href="https://freesound.org/people/SpliceSound/sounds/188194/" target="_blank" rel="noopener">Metallschalter</a> von SpliceSound. Alle Aufnahmen sind gekürzt und unter CC0 verfügbar.</p>
+    <h3>Weitere Bilder</h3>
+    <p>Studiolicht aus <a href="https://polyhaven.com/a/studio_small_09" target="_blank" rel="noopener">Studio Small 09</a> von Sergej Majboroda, CC0.</p>
     <p>Andere Motorradbilder sind KI-Illustrationen. Die gezeichneten Teile zeigen eine Kategorie. Verbindliche Produktbilder und Lieferumfang findest du beim jeweiligen Shop.</p>`),
+  recording:()=>flyby(playing),
   sound:async b=>{
-    const on=await setSound(b.getAttribute('aria-pressed')!=='true')
-    b.setAttribute('aria-pressed',on);b.title=on?'Sound ausschalten':'Sound einschalten'
-    b.querySelector('span').textContent=on?'Sound an':'Sound aus'
-    if(on)cue('on')
+    const enable=b.getAttribute('aria-pressed')!=='true'
+    b.disabled=true
+    const on=await setSound(enable)
+    b.disabled=false
+    b.setAttribute('aria-pressed',on)
+    b.title=on?'Sound ausschalten':'Sound einschalten'
+    b.setAttribute('aria-label',!on&&mt()?'Motor hören und Sound einschalten':b.title)
+    b.querySelector('span').textContent=on?'Sound an':mt()?'Motor hören':'Sound aus'
+    recording.hidden=!on||!mt()
+    if(on){cue('on');if(mt())flyby(playing,.32)}
+    else if(enable)say('Die Tonaufnahmen konnten nicht geladen werden.')
   },
   plus:()=>vm?.zoom(1.25),minus:()=>vm?.zoom(.8),reset:()=>{selected=null;stock=false;window.scrollTo({top:0,behavior:'instant'});note3d();pose(true);syncModel()},
   hot:b=>{pins=!pins;vm?.pins(pins);b.setAttribute('aria-pressed',pins)},

@@ -9,8 +9,14 @@ Die erste 3D-Ansicht gilt für die Standardversion der Yamaha MT-09 im Modelljah
 - Für den Browserbetrieb die Website aus dem Verzeichnis `toeffcheck/` über HTTP öffnen. Mit der Maus oder den Pfeiltasten im fokussierten 3D-Bild lässt sich das Motorrad drehen. Das Fadenkreuz öffnet Kategorielinks. In der Gesamtansicht führt Scrollen über das Cockpit zum Antrieb. Die drei Schaltflächen unter der Anleitung wählen die Position direkt. Bei weniger als 665 Pixeln Fensterhöhe oder reduzierter Bewegung entfällt die Kamerafahrt.
 - Die neue Oberfläche liegt in `toeffcheck/img/atelier/`. Die 20 Kategoriezeichnungen ersetzen fehlende Produktfotos und sind entsprechend beschriftet. Die Katalogverknüpfung aus einem Ratgeber verwendet `index.html#teile=modell-slug/kategorie`. Für die generierten Seiten sind `tools/build_seo.py` und `img/atelier/editorial.css` massgebend.
 - Die Zubehörwahl liegt pro Modell im lokalen Browser unter `passform.cart.v1`. Die Schaltfläche zum Ersetzen tauscht eine Variante derselben sichtbaren Einbaugruppe aus. Die Merkliste bleibt separat. Der Warenkorb enthält eine Preisschätzung und führt über die Produktdetails zu bestehenden Shops. Es gibt keine Zahlungsabwicklung.
-- Sound bleibt bis zum Einschalten aus. Die sechs Klänge werden synthetisch über Web Audio erstellt. Der kurze Motorimpuls ist eine Klangskizze.
+- Sound bleibt bis zum Einschalten aus. Die MT-09-Vorbeifahrt wurde 2018 veröffentlicht und zeigt eine frühere Generation. Die Bediengeräusche stammen aus gesonderten Aufnahmen. [Herkunft und Bearbeitung](TON.md).
 - Der [KI-Teilefinder](../ai/README.md) klassifiziert Wünsche lokal in 20 Kategorien und sucht im ausgewählten Katalog. Die Suche trifft keine Zulassungsentscheidungen.
+
+## Darstellung im Browser
+
+`index.html#mt09-3d` öffnet die MT-09 direkt in der interaktiven Ansicht. Die Startseite ohne diesen Zusatz beginnt mit der realen Aufnahme. Die Studioausleuchtung nutzt [Studio Small 09 von Sergej Majboroda](https://polyhaven.com/a/studio_small_09) unter CC0. Die originale 1K-HDR-Datei liegt neben der GLB-Datei und ist für den Blender-Stand zusätzlich in die .blend-Datei eingebettet. Der WebGL-Viewer lädt das Studio erst beim Umschalten. Die Lichtflächen aus dem bisherigen Viewer stehen als Ersatz bei Ladefehlern zur Verfügung.
+
+Der WebGL-Viewer verwendet Kontaktschatten, berechnete Schatten der aktuellen Teile, eine materialabhängige Feinstruktur und eine reduzierte Auflösung während der Bewegung. Blender berechnet die Lichtwege für ein Standbild mit Cycles. Die Darstellung beider Verfahren kann sich unterscheiden.
 
 ## Herkunft und Grenzen
 
