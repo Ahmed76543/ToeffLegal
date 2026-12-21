@@ -1,3 +1,6 @@
+import {vehicles} from './vehicle-data.js'
+import {viewsByBike} from './studio-views.js'
+import {dashboard,technical,impact,buildImpact,powerLabel} from './performance.js'
 import {photoUrl} from './supplier.js'
 import {equipment} from '../studio/fit.js'
 import {cue,setSound,flyby,stopEngine} from '../studio/audio.js'
@@ -47,6 +50,9 @@ function playing(active,progress){
   lastBar=position
   Array.from(signal.children).forEach((el,i)=>el.classList.toggle('played',i<position))
 }
+const studioUrl=view=>view.src.startsWith('https://')?view.src:'https://images5.1000ps.net/images_bikekat/'+view.src
+const shots=id=>viewsByBike[id]||[]
+const vehicleImage=id=>id==='mt09'?$('#real').src:shots(id).length?studioUrl(shots(id)[0]):''
 const portraits={
   rs660:['Cjp24','Aprilia_RS_660_(1).jpg'],
   mt0725:['AVMOTO','Yamaha_MT-07_2025_EICMA_2024.jpg'],
@@ -62,7 +68,7 @@ const shotCredits=Object.entries(portraits).map(([id,[author,file,license='by-sa
 }).join('')
 $('#lineup').innerHTML=Object.keys(portraits).filter(id=>id!=='mt07').map(id=>{
   const m=MODELS.find(x=>x.id===id)
-  return `<button data-bike="${id}"><img loading="lazy" decoding="async" src="${m.img}" alt=""><span class="rangeArrow">${icon('forward')}</span><span class="caption"><small>${m.b} <span>·</span> ${bikeYear(m)}</small><strong>${bikeTitle(m)}</strong></span></button>`
+  return `<button data-bike="${id}"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(vehicleImage(id))}" alt=""><span class="rangeArrow">${icon('forward')}</span><span class="caption"><small>${m.b} <span>·</span> ${bikeYear(m)}</small><strong>${bikeTitle(m)}</strong></span></button>`
 }).join('')
 $('#allBikes').firstChild.textContent=`Alle ${MODELS.length} Modelle `
 function reveal(items){
@@ -112,7 +118,7 @@ function garage(){
     const needle=normalize($('#modelSearch').value)
     $('#brands').innerHTML=Object.keys(BRANDS).map(x=>choice('brand',x,x,b===x&&!needle)).join('')
     const list=MODELS.filter(m=>needle?normalize(m.b+m.n).includes(needle):m.b===b)
-    $('#models').innerHTML=list.map(m=>`<button data-bike="${m.id}" class="entry" aria-pressed="${m.id===M().id}">${portraits[m.id]||m.id==='mt09'?`<img class="miniBike" src="${m.id==='mt09'?$('#real').src:m.img}" alt="">`:''}<span><small>${esc(m.b)} · ${esc(KIND[m.k])}</small><b>${esc(m.n)}</b></span>${m.id==='mt09'?icon('cube'):''}${icon(m.id===M().id?'check':'arrow')}</button>`).join('')||'<p>Kein Modell gefunden.</p>'
+    $('#models').innerHTML=list.map(m=>`<button data-bike="${m.id}" class="entry" aria-pressed="${m.id===M().id}">${vehicleImage(m.id)?`<img class="miniBike" referrerpolicy="no-referrer" loading="lazy" src="${esc(vehicleImage(m.id))}" alt="">`:''}<span><small>${esc(m.b)} · ${esc(KIND[m.k])}</small><b>${esc(m.n)}</b></span>${m.id==='mt09'?icon('cube'):''}${icon(m.id===M().id?'check':'arrow')}</button>`).join('')||'<p>Kein Modell gefunden.</p>'
   }
   $('#modelSearch').oninput=refresh
   $('#brands').onclick=e=>{if(e.target.dataset.brand){b=e.target.dataset.brand;$('#modelSearch').value='';refresh()}}
@@ -120,9 +126,11 @@ function garage(){
 }
 function specs(){
   const m=M()
-  const data=[['Modell',m.b+' '+m.n],['Bauart',KIND[m.k]],['Typengenehmigung',m.tg||'Siehe Fahrzeugausweis'],['Abgasnorm',m.e]]
-  if(mt())data.push(['Hubraum','890 cm³'],['Leistung','87,5 kW / 119 PS'],['Drehmoment','93 Nm'],['Radstand','1’430 mm'])
-  draw('Fahrzeugdaten',facts(data)+`<p>Massgebend sind die Angaben in deinem Fahrzeugausweis.</p>${mt()?'<a href="https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf" target="_blank" rel="noopener">Datenblatt von Yamaha ↗</a>':''}`,button('garage','Modell wechseln '+icon('cycle'),'blk'))
+  draw('Fahrzeugdaten',`<div class="dataHeading"><small>Serienmodell</small><h3>${esc(vehicles[m.id].model)}</h3></div>
+    ${dashboard(m.id)}
+    ${indices.length?buildImpact(m.id,indices.map(part)):'<p>Lege ein Teil in den Warenkorb, um hier seine Wirkung auf Leistung und Gewicht zu sehen.</p>'}
+    ${technical(m,KIND[m.k],facts)}`,
+    button('garage','Modell wechseln '+icon('cycle'))+button('parts','Teile ansehen '+icon('arrow'),'blk'),'vehicle')
 }
 const facts=rows=>'<dl>'+rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v||'–')}</dd></div>`).join('')+'</dl>'
 function resetFilters(){
@@ -137,7 +145,9 @@ async function select(id,jump=false){
   is3D=false;studio.classList.remove('live','expanded','other')
   document.body.classList.remove('expanded')
   const m=M()
-  studio.classList.toggle('portrait',Boolean(portraits[id]))
+  const data=vehicles[id]
+  $('#specs').innerHTML=icon('info')+' Fahrzeugdaten <strong>'+String(data.ps).replace('.',',')+' PS</strong>'
+  studio.classList.remove('paper','tour')
   for(const b of $$('#lineup button'))b.setAttribute('aria-pressed',b.dataset.bike===id)
   bayPhoto()
   document.title=m.b+' '+m.s+' – Teile und Zubehör | Passform'
@@ -151,17 +161,10 @@ async function select(id,jump=false){
     $('.sound span').textContent=mt()?'Motor hören':'Sound aus'
     $('.sound').setAttribute('aria-label',mt()?'Motor hören und Sound einschalten':'Sound einschalten')
   }
-  $('#alternative').hidden=mt()
-  for(const el of $$('#mode,#rail'))el.hidden=!mt()
-  $('#source').textContent=mt()?'Foto · Chanokchon':portraits[id]?'Foto · '+portraits[id][0]:m.img?'KI-Illustration':''
-  $('#source').hidden=!mt()&&!m.img
-  if(!mt()){
-    studio.classList.add('other')
-    $('#alternative').innerHTML=portraits[id]?`<img src="${m.img}" alt="${esc(m.b+' '+bikeTitle(m))}">`:m.img?`<img src="${esc(m.img)}" alt="Illustration ${esc(m.s)}">${spots(m.hs)}`:'<div class="missing">'+icon('cycle')+'Keine Modellaufnahme verfügbar</div>'
-    studio.style.setProperty('--tint',BRANDS[m.b][0])
-  }
-  $('#view').hidden=true;$('#photo').hidden=!mt();$('#fitNote').hidden=true;$('#orbitTools').hidden=true
-  if(mt())photo(0,!jump)
+  $('#mode').hidden=!mt()
+  studio.style.setProperty('--tint',mt()?'#9ecccc':BRANDS[m.b][0])
+  $('#view').hidden=true;$('#fitNote').hidden=true;$('#orbitTools').hidden=true
+  setupPhotos()
   $('#showing').textContent='Teile werden geladen …'
   $('#products').replaceChildren()
   $('#category').innerHTML=$('#rule').innerHTML=''
@@ -182,35 +185,102 @@ function spots(positions){
   return Object.entries(positions).map(([id,[x,y]])=>`<button class="spot" style="left:${x}%;top:${y}%" data-hotspot="${id}" aria-label="${names[id]} entdecken">${icon('plus')}<span>${heroNames[id]||names[id]}</span></button>`).join('')
 }
 $('#spots').innerHTML=spots({bremse:[22,77],lenker:[60,29],sitzbank:[79,41],auspuff:[49,78]})
-function photo(n=0,feedback=true){
+let pictures=[]
+const rail=$('#rail'),alt=$('#alternative')
+function setupPhotos(){
+  const id=M().id
+  pictures=shots(id).map(v=>({...v,url:studioUrl(v),year:v.year||(v.page||vehicles[id].url).slice(-4)}))
+  if(mt())pictures.unshift({url:$('#real').src,original:true,year:'2024'})
+  rail.innerHTML=pictures.map((v,i)=>`<button data-frame="${i}" aria-label="Ansicht ${i+1} von ${pictures.length} · ${v.year}" aria-pressed="false"><img referrerpolicy="no-referrer" fetchpriority="${i?'low':'high'}" alt="" src="${esc(v.url)}" ${v.original?'class="masked"':''}></button>`).join('')
+  photo(0,false)
+}
+function validFrames(){
+  return pictures.map((v,i)=>v.failed?-1:i).filter(i=>i>=0)
+}
+function stepPhoto(dir){
+  const list=validFrames()
+  if(!list.length)return
+  const next=list[(list.indexOf(frame)+dir+list.length)%list.length]
+  photo(next)
+  if(rail.contains(document.activeElement))rail.children[next].focus({preventScroll:true})
+}
+function unavailable(i){
+  if(!pictures[i]||pictures[i].failed)return
+  pictures[i].failed=true
+  rail.children[i].hidden=true
+  rail.hidden=is3D||validFrames().length<2
+  if(frame===i&&!is3D)photo(validFrames()[0]??-1,false)
+}
+rail.addEventListener('error',e=>{
+  const b=e.target.closest('[data-frame]')
+  if(b&&rail.contains(b))unavailable(+b.dataset.frame)
+},true)
+function photo(n=frame,feedback=true){
   if(is3D&&studio.classList.contains('tour'))window.scrollTo({top:0,behavior:'instant'})
   leaveTrial()
+  const m=M()
+  if(!pictures[n]||pictures[n].failed)n=validFrames()[0]??-1
+  const pic=pictures[n]
+  studio.dataset.tone=pic?.tone||''
   is3D=false;frame=n;selected=null;stock=false
-  studio.classList.remove('live')
-  $('#photo').hidden=false;$('#view').hidden=true;$('#orbitTools').hidden=true
-  $('#photo').dataset.frame=n
-  for(const axis of ['x','y'])$('#photo').style.removeProperty('--pan-'+axis)
-  for(const b of $$('[data-frame]'))b.setAttribute('aria-pressed',Number(b.dataset.frame)===n)
-  $('#source').textContent='Foto · Chanokchon'
-  modes();if(feedback)cue('move')
+  studio.classList.remove('live','tour')
+  studio.classList.toggle('paper',!!pic&&!pic.original)
+  $('#photo').hidden=!pic?.original
+  $('#view').hidden=true;$('#orbitTools').hidden=true
+  alt.hidden=!!pic?.original
+  alt.replaceChildren()
+  const source=$('#source')
+  source.hidden=false
+  if(pic?.original)source.textContent='Foto · Chanokchon'
+  else if(pic){
+    const img=new Image()
+    img.alt=`${m.b} ${bikeTitle(m)} · ${pic.year} · Ansicht ${n+1}`
+    img.referrerPolicy='no-referrer'
+    img.decoding='async'
+    img.fetchPriority='high'
+    img.draggable=false
+    if(pic.fill)img.style.setProperty('--fill',pic.fill)
+    img.onerror=()=>{if(alt.contains(img))unavailable(n)}
+    img.onload=()=>{
+      if(!alt.contains(img))return
+      img.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)
+      if(!reduce.matches)img.animate([{opacity:.25,transform:'translateX(8px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})
+    }
+    img.src=pic.url
+    alt.append(img)
+    source.textContent=`${n+1} / ${pictures.length}   ·   ${pic.year}   ·   ${pic.author||'1000PS'}`
+  }else{
+    alt.innerHTML='<div class="missing">'+icon('cycle')+'Studiofoto nicht verfügbar</div>'
+    source.hidden=true
+  }
+  for(const b of rail.children)b.setAttribute('aria-pressed',Number(b.dataset.frame)===n)
+  const target=rail.children[n]
+  if(target&&rail.scrollWidth>rail.clientWidth)rail.scrollLeft=target.offsetLeft-(rail.clientWidth-target.offsetWidth)/2
+  modes()
+  if(feedback)cue('move')
 }
-// Pan across the actual high-resolution photo in either detail view.
-const sheet=$('#photo')
-sheet.addEventListener('pointermove',e=>{
-  if(!frame||reduce.matches||e.pointerType!=='mouse')return
-  const rect=sheet.getBoundingClientRect()
-  const x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5
-  sheet.style.setProperty('--pan-x',(-x*43)+'%')
-  sheet.style.setProperty('--pan-y',(-y*45)+'%')
-})
-sheet.addEventListener('pointerleave',()=>{
-  for(const axis of ['x','y'])sheet.style.removeProperty('--pan-'+axis)
+let touch
+const stage=$('.stage')
+stage.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true})
+stage.addEventListener('touchend',e=>{
+  if(!touch||is3D||e.touches.length||validFrames().length<2)return
+  const end=e.changedTouches[0],dx=end.clientX-touch.clientX,dy=end.clientY-touch.clientY
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.8)stepPhoto(dx<0?1:-1)
+  touch=null
+},{passive:true})
+rail.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){
+    e.preventDefault();stepPhoto(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)
+  }
 })
 function modes(){
   $('#fitNote').hidden=!is3D
-  $('#rail').hidden=is3D||!mt()
+  rail.hidden=is3D||validFrames().length<2
   for(const b of $$('[data-mode]'))b.setAttribute('aria-pressed',is3D===(b.dataset.mode==='model'))
 }
+document.addEventListener('error',e=>{
+  if(e.target.matches?.('.miniBike,#lineup img,#fitPhoto img'))e.target.hidden=true
+},true)
 let mountedKeys=null
 function syncModel(){
   if(!vm||!mt()||trial!=null)return
@@ -240,6 +310,7 @@ async function model(i=null){
   const token=req
   is3D=true;selected=i;stock=false
   $('#view').hidden=false;$('#photo').hidden=true;$('#orbitTools').hidden=false
+  alt.hidden=true;studio.classList.remove('paper')
   studio.classList.add('live')
   $('#source').textContent='3D-Modell · Annäherung'
   modes();note3d();cue('turn')
@@ -336,8 +407,9 @@ function bayPhoto(){
   const m=M(),label=esc(m.b+' '+(m.id==='mt07'?m.n:m.s))
   $('#benchBike').innerHTML=label+' '+icon('down')
   $('#catalogBike').innerHTML=label+' '+icon('down')
-  $('#fitPhoto').classList.toggle('portrait',!!portraits[m.id])
-  $('#fitPhoto').innerHTML=portraits[m.id]?`<img src="${m.img}" alt="">`:mt()?'<img src="'+$('#real').src+'" alt="">':''
+  const src=vehicleImage(m.id)
+  $('#fitPhoto').classList.toggle('studioShot',!mt())
+  $('#fitPhoto').innerHTML=src?`<img referrerpolicy="no-referrer" src="${esc(src)}" alt="">`:''
 }
 let results=[],variants=[]
 function stepVariant(offset){
@@ -367,7 +439,7 @@ function benchInfo(){
   info.innerHTML=`<div class="trialLabel"><small>${held(trial)?'Im Warenkorb':'Vorschau'} · ${esc(part(trial).br)}</small>
     <button data-act="cancelTrial" aria-label="Vorschau schliessen">${icon('close')}</button></div>
     <div class="trialName"><button data-product="${trial}">${esc(part(trial).n)}</button><b>${money(part(trial))}</b></div>
-    <small>${m.uncertain?'Passform offen. ':''}${esc(m.note)}</small>${warning}
+    <small>${m.uncertain?'Passform offen. ':''}${esc(m.note)}${part(trial).c==='auspuff'?' · '+powerLabel(M().id,part(trial)):''}</small>${warning}
     ${add(trial)}`
 }
 function enlargeBay(on){
@@ -563,6 +635,9 @@ function details(i,back=null){
     <h3>${esc(p.n)}</h3><p>${esc(p.t||'')}</p>
     <div class="inline"><strong>${pr.length>1?'ab ':''}${money(p)}</strong>${compareToggle(i)}</div>
     ${m?`<div class="fit-info">${icon(m.visible?'cube':'info')}<span><b>${m.uncertain?'Passform offen':m.visible?'Vereinfachte 3D-Vorschau':'Von aussen nicht sichtbar'}</b> ${esc(m.note)}</span></div>`:''}
+    <section class="effectDetail"><div class="effectHead"><b>Motorleistung</b><small>Serie · ${String(vehicles[M().id].ps).replace('.',',')} PS</small></div>
+      ${impact(M().id,p)}
+    </section>
     ${p.info?`<p>${esc(p.info)}</p>`:''}
     <h4>${pr.length>1?'Preisvergleich':'Angebot'}</h4>${offers}
     <small>Preisstand ${esc(p.pd||'06.12.2026')}. Ohne Versand. Geschätzte Auslandspreise enthalten laut Katalog 8,1 % MWST und rund CHF 20 für Verzollung. Lieferumfang vor dem Kauf prüfen.</small>
@@ -620,6 +695,7 @@ function basket(){
     <strong>${money(part(i))}</strong>
     ${mapping(i)?button('focus-'+i,mapping(i).visible?'Am Bike ansehen':'Einbauort ansehen','text-btn'):''}</div>
     ${mini('remove-'+i,'bin','Entfernen')}</div>`).join('')+
+    buildImpact(M().id,indices.map(part))+button('specs','Fahrzeugdaten · '+vehicles[M().id].ps.toLocaleString('de-DE')+' PS '+icon('arrow'),'text-btn')+
     problems.map(v=>`<p class="warning">${v}</p>`).join('')+
     `<div class="inline total"><b>Geschätzte Summe</b><strong>${chf(total)}</strong></div><small>Günstigste Angebote ohne Versand. Zum Kauf öffnest du den Artikel und wählst einen Shop.</small>`:'<p>Für dieses Modell ist noch kein Teil im Warenkorb.</p>'),button('parts','Zum Katalog')+(mt()&&indices.length?button('whole','Umbau ansehen '+icon('cube'),'blk'):''),'basket')
 }
@@ -642,6 +718,7 @@ function compare(){
     ${column('Artikel',i=>`<button data-product="${i}">${paint(part(i))}<b>${esc(P.pname(part(i)))}</b></button>`)}
     ${column('Preis',i=>'<b>'+money(part(i))+'</b>')}
     ${column('Angebote',i=>prices(part(i)).length)}
+    ${column('Motorleistung',i=>powerLabel(M().id,part(i)))}
     ${column('Status',i=>tag(i))}
     ${column('Nachweis',i=>esc(P.AZ[part(i).a]||'–'))}
     ${column('Lieferung',i=>esc(P.fastest(prices(part(i)))?.lz||'Im Shop prüfen'))}
@@ -769,17 +846,20 @@ const actions={
   filterOff:()=>{filters={};filter();render()},clearVG:()=>{vg=[];close();render()},
   copy:()=>share(true),share:()=>share(false),
   empty:()=>{if(confirm('Alle gemerkten Teile entfernen?')){P.saved=[];badges();render();saved()}},
-  credit:()=>draw('Bild und Ton',`<h3>Motorradfotografie</h3>${shotCredits}
+  credit:()=>draw('Bild und Ton',`<h3>Studioansichten</h3>
+    <p>${esc(vehicles[M().id].model)} · ${[...new Set([vehicles[M().id].url,...shots(M().id).map(v=>v.page).filter(Boolean)])].map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${u.includes('honda.co.uk')?'Honda':'1000PS '+u.slice(-4)} ↗</a>`).join(' · ')}</p>
+    <p>Die Modellgalerien zeigen unterschiedliche Blickwinkel und Farbvarianten. Die Aufnahmen stammen aus den verlinkten Modellkatalogen. Rechte bei den jeweiligen Rechteinhabern.</p>
+    <h3>Weitere Fotos im Projekt</h3>${shotCredits}
     <p>Fotos über Wikimedia Commons. Die Originaldateien bleiben unverändert. Je nach Bildschirm siehst du Ausschnitte. Farbe und Ausstattung können abweichen.</p>
     <h3>Yamaha MT-09 · 2024</h3>
-    <p>Foto von <a href="https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg" target="_blank" rel="noopener">Chanokchon, Wikimedia Commons</a>. Passform hat das Foto mit einer SVG-Maske freigestellt und zeigt auch Ausschnitte. Foto und Freistellung sind unter <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> verfügbar.</p>
+    <p>Foto von <a href="https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg" target="_blank" rel="noopener">Chanokchon, Wikimedia Commons</a>. Passform hat das Foto mit einer SVG-Maske freigestellt und ergänzt es durch vier separate Aufnahmen. Foto und Freistellung sind unter <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> verfügbar.</p>
     <p>Das 3D-Modell und die Zubehörformen sind vereinfachte Eigenkonstruktionen. Die Darstellung belegt weder Passgenauigkeit noch Zulassung.</p>
     <h3>Tonaufnahmen</h3>
     <p><a href="https://freesound.org/people/richwise/sounds/429491/" target="_blank" rel="noopener">MT-09 auf der Rennstrecke</a> von richwise, veröffentlicht 2018. Das Motorrad gehört zu einer früheren Generation. Auspuff und genaues Modelljahr sind unbekannt. Die Aufnahme bleibt bei jedem Umbau gleich.</p>
     <p><a href="https://freesound.org/people/16HPanskaFantys_Tomas/sounds/499267/" target="_blank" rel="noopener">Yamaha-YBR-125-Zündschlüssel</a> von 16HPanskaFantys_Tomas, <a href="https://freesound.org/people/mmmtoop/sounds/674042/" target="_blank" rel="noopener">Schaltgeräusch</a> von mmmtoop und <a href="https://freesound.org/people/SpliceSound/sounds/188194/" target="_blank" rel="noopener">Metallschalter</a> von SpliceSound sowie <a href="https://freesound.org/s/495238/" target="_blank" rel="noopener">Ratsche</a> von CallFlan. Alle Aufnahmen sind gekürzt und unter CC0 verfügbar.</p>
     <h3>Weitere Bilder</h3>
     <p>Studiolicht aus <a href="https://polyhaven.com/a/studio_small_09" target="_blank" rel="noopener">Studio Small 09</a> von Sergej Majboroda, CC0.</p>
-    <p>Weitere Modellansichten sind als KI-Illustrationen gekennzeichnet. Verbindliche Produktbilder und Lieferumfang findest du beim jeweiligen Shop.</p>`),
+    <p>Verbindliche Produktbilder und Lieferumfang findest du beim jeweiligen Shop.</p>`),
   recording:()=>flyby(playing),
   sound:async b=>{
     const enable=b.getAttribute('aria-pressed')!=='true'
