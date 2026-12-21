@@ -29,3 +29,15 @@ Im Projekt liegen auch die folgenden unveränderten Originaldateien aus Wikimedi
 - [BMW M 1000 R](https://commons.wikimedia.org/wiki/File:BMW_M1000_R.jpg) von Wikisympathisant, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - [Yamaha MT-07 2021](https://commons.wikimedia.org/wiki/File:2021_Black_Yamaha_MT-07.jpg) von PackMecEng, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - [Yamaha MT-07 2025](https://commons.wikimedia.org/wiki/File:Yamaha_MT-07_2025_EICMA_2024.jpg) von AVMOTO, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## Drehansichten und Webmodell
+
+Die Herstelleransichten bleiben externe Ressourcen. Die Modellseiten stehen bei jeder Farbe in `paint.js` und `rotations.js`. Die Bildnummer läuft bei Yamaha, Honda und Suzuki ab 1. Triumph liefert 36 Ansichten als Ausschnitte einer Herstellerdatei. Honda Japan bezeichnet die undatierten Ansichten als Computergrafik. Das Jahr 0 ist hier nur eine interne Kennung. Innerhalb einer Modellreihe sind abweichende Bildjahre als Referenz zu kennzeichnen. Eine Bildreferenz begründet keine Passform.
+
+Die MT-09 nutzt den Webexport aus `studio/opus/models/MT09_2024_WEB.glb` im Stand des ersten Gesamtmodells. Die Arbeitsdateien, internen Referenzbilder und Blender-Caches bleiben getrennt vom Webexport. Geometrie und Anbauteile sind Annäherungen. Nach einem neuen Export die Geometrie mit `node tests/studio.mjs` und die Materialien im WebGL-Viewer prüfen.
+
+## Originalteilenummern
+
+Das separate Nachschlagewerk in `img/atelier/oem` verknüpft eine Modell-ID und genau ein Baujahr mit einem Herstellerkatalog. Jede Baugruppe enthält die URL der Zeichnung oder der PDF-Seite, die Teilenummer, die Bezeichnung aus dem Katalog und die Positionsnummer. Die Verweise stammen aus den MTN-Modellkatalogen bei Bike Parts Yam und den KTM-Ersatzteilkatalogen bei KTMShop.se. Eine Nummer erscheint pro Modelljahr einmal, auch wenn sie in mehreren Zeichnungen vorkommt. Bestimmte Bestellnummern unterscheiden sich nur in Farbe oder Ausführung.
+
+Die Listen dienen dem Nachschlagen. Sie enthalten keine Preis-, Liefer-, Leistungs- oder Zulassungszusagen und keine zusätzlichen 3D-Modelle. Zubehör und SEO-Daten werden weiterhin aus ihren bisherigen Quellen erzeugt. Vor neuen Einträgen die Katalogvariante und den Umfang prüfen und `node tests/garage.mjs` ausführen. Vor einer Veröffentlichung die Nutzungsrechte an Bildern, Daten und Einbettungen klären.

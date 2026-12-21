@@ -240,3 +240,32 @@
 #garage #rail [data-tone=studio] img{filter:brightness(1.28) contrast(1.13)}
 #garage #rail [data-tone=bright] img{filter:brightness(1.09) contrast(1.06)}
 #garage.paper .missing{display:flex;gap:10px;align-items:center;font-size:14px;max-width:280px;text-align:left}
+
+#garage:has(#spin[aria-pressed=true]) #alternative{touch-action:pan-y;overflow:hidden}
+
+.originalLink{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 17px;margin-bottom:15px;border:1px solid var(--line);background:var(--soft);border-radius:10px;text-align:left;color:var(--dark)}
+.originalLink span{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap}
+.originalLink strong{font-size:15px}
+.originalLink small,.oemList small{font-size:12px;color:var(--dim)}
+.originalLink:hover{border-color:var(--dark)}
+.oemList h3{margin:0;font-size:23px;letter-spacing:-.04em}
+.oemList .field{margin:16px 0 8px}
+.oemList select{border:1px solid var(--line);padding:12px;width:100%;border-radius:9px;background:var(--white);color:var(--dark);font:inherit;font-size:14px}
+.oemResults>strong{font-size:14px;display:block;padding-bottom:9px}
+.oemResults article{border-top:1px solid var(--line);padding:16px 0;display:grid;row-gap:6px;font-size:14px;overflow-wrap:anywhere}
+.oemResults article b{text-transform:none;line-height:1.4}
+.oemResults article code{font-size:14px;letter-spacing:.04em}
+.oemResults article div{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:6px;flex-wrap:wrap}
+.oemResults a,.oemResults article button{font-size:13px;font-weight:690;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.oemResults article button{border-radius:20px;text-decoration:none;background:var(--soft);padding-inline:13px}
+.oemResults button:disabled{opacity:.65}
+@media(max-width:600px){.originalLink span{display:grid;gap:3px}.originalLink small{font-size:11px}}
+
+.bikeFilters{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.bikeFilters button{font:inherit;font-size:13px;font-weight:650;padding:10px 14px;border-radius:25px;border:1px solid var(--line)}
+.bikeFilters button[aria-pressed=true]{color:var(--white);background:var(--dark);border-color:var(--dark)}
+.yearGrid span{font-size:12px;color:var(--blue);font-weight:680}
+.yearGrid button{align-content:center}
+
+#finishes button[title*="Black / Pearl Cosmic Blue"]:after{background:linear-gradient(140deg,#161719 40%,#048dd5 40%)}
+#finishes button[title*="Black No.2 / Metallic Mat Sword Silver"]:after{background:linear-gradient(140deg,#161719 45%,#bdc2c8 45%)}

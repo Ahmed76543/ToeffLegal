@@ -53,3 +53,55 @@ for(const urls of [...Object.values(byPage).map(v=>v[1]),...Object.values(additi
   for(const url of urls)assert.equal(new URL(url).protocol,'https:')
 }
 console.log(`${ids.size} Modellreihen, ${options.size} Modelljahre, ${linked} zusätzliche Artikelzuordnungen geprüft.`)
+
+// Each complete spin must have distinct HTTPS frames. Do not count the same
+// manufacturer series repeatedly when it illustrates adjacent model years.
+const {rotation}=await import('../toeffcheck/img/atelier/collection.js')
+const {catalogues}=await import('../toeffcheck/img/atelier/oem/index.js')
+const frames=new Set(),modelsWithSpin=new Set()
+let exactYears=0,referenceYears=0
+for(const m of bikes)for(const y of m.years){
+  const sets=finishes(m.id,y).map(p=>rotation(m.id,y,p.name)).filter(Boolean)
+  if(!sets.length)continue
+  modelsWithSpin.add(m.b+' '+modelName(m))
+  if(sets.some(s=>s.year===y))exactYears++
+  else referenceYears++
+  for(const s of sets){
+    assert(!s.year||m.years.includes(s.year),m.id)
+    const urls=new Set(Array.from({length:s.count},(_,i)=>s.url(i)))
+    assert.equal(urls.size,s.count,m.id)
+    for(const url of urls){
+      assert.equal(new URL(url).protocol,'https:')
+      assert(!url.includes('{')&&!url.includes('undefined'),url)
+    }
+    frames.add(s.url(0))
+  }
+}
+assert.equal(rotation('mt09',2024,paint[0].name).count,36)
+assert.equal(rotation('gsx8s',2025,finishes('gsx8s',2025)[0].name).count,20)
+assert.ok(rotation('garage7490y2014',2015,'Deep Armor').url(35).includes('036.jpg'))
+console.log({models:modelsWithSpin.size,series:frames.size,exactYears,referenceYears})
+let assignments=0
+const numbers=new Set()
+for(const [id,[,total]] of Object.entries(catalogues)){
+  const [bike,year]=id.split('-')
+  const m=bikes.find(m=>m.id===bike)
+  assert(m.years.includes(Number(year)))
+  const rows=JSON.parse(read('img/atelier/oem/'+id+'.json'))
+  const unique=new Set()
+  for(const [title,url,parts]of rows){
+    assert(title&&parts.length)
+    const u=new URL(url)
+    assert.equal(u.protocol,'https:')
+    assert.equal(u.host,m.b==='KTM'?'www.ktmshop.se':'www.bike-parts-yam.com')
+    if(m.b==='Yamaha')assert(url.includes('/'+year+'/MT/'))
+    for(const [num,desc,pos]of parts){
+      assert(desc&&pos&&num&&!unique.has(num),num)
+      unique.add(num)
+      numbers.add(m.b+'/'+num)
+    }
+  }
+  assert.equal(unique.size,total,id)
+  assignments+=total
+}
+console.log({assignments,distinct:numbers.size})

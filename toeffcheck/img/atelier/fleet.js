@@ -127,5 +127,13 @@ export function createFleet({M,finishes,draw,button,icon,close,say,models,choice
       write();update();overview()
     }
   }
-  return {get,update,sync,activate,overview,saveNew,park:()=>get()?edit(get()):saveNew()}
+  function record(part){
+    const x=get()
+    if(!x||x.id!==M().id||x.year!==current().year||x.custom.includes(part))return false
+    x.custom.push(part)
+    if(write())return true
+    x.custom.pop()
+    return false
+  }
+  return {get,update,sync,activate,overview,saveNew,record,park:()=>get()?edit(get()):saveNew()}
 }

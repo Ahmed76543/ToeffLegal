@@ -5,8 +5,20 @@ import { GLTFLoader } from '../toeffcheck/img/studio/lib/GLTFLoader.js'
 import { equipment } from '../toeffcheck/img/studio/fit.js'
 import { equip } from '../toeffcheck/img/studio/accessories.js'
 const source=file=>readFileSync(new URL('../toeffcheck/'+file,import.meta.url))
+globalThis.self ??= globalThis
+// The Node geometry test has no image decoder. Verify embedded WebP containers
+// here. Browser integration tests exercise the actual texture decoder and WebGL.
+const validated=new Set()
+globalThis.createImageBitmap??=async blob=>{
+  const data=Buffer.from(await blob.arrayBuffer())
+  if(data.toString('ascii',0,4)!=='RIFF'||data.toString('ascii',8,12)!=='WEBP'||data.readUInt32LE(4)+8!==data.length)throw Error('WebP')
+  validated.add(blob)
+  return {close(){}}
+}
 const glb=source('img/studio/mt09.glb')
 const {scene}=await new GLTFLoader().parseAsync(glb.buffer.slice(glb.byteOffset,glb.byteOffset+glb.byteLength),'')
+const metadata=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)).toString())
+assert.equal(validated.size,metadata.images.length)
 const parts=JSON.parse(source('data/mt09.json'))
 const key=p=>{
   let h=2166136261

@@ -116,11 +116,13 @@ function draw(title,html='',dock='',type='normal',back=null){
 }
 panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)close()})
 panel.addEventListener('close',()=>{if(!panel.open)openState=''})
-let year,paintName='',activeFinish,spinFrame=0,spinTicket=0
+let year,paintName='',activeFinish,spinFrame=0
 const current=()=>({id:M().id,year,paint:paintName})
 const fleet=createFleet({M,finishes,draw,button,icon,close,say,models:bikes,choice:modelName,image:bikeArt,select,current,
   parts:()=>indices.map(i=>({key:key(i),name:P.pname(part(i)),price:money(part(i))})),
   browse:()=>garage(true),shop:toCatalog})
+import {originals} from './original.js'
+const original=originals({draw,icon,current,fleet,say})
 function garage(add=false,start){
   picker({draw,button,icon,normalize,adding:add===true,start,pick:async(id,y,save)=>{
     close();expand(false);history.replaceState(null,'','#garage')
@@ -214,14 +216,34 @@ function setupPhotos(angle='',position=0){
   const controls=$('#finishes')
   controls.hidden=!choices.length||choices.length===1&&!activeFinish?.hex
   controls.innerHTML=choices.map((v,i)=>`<button data-paint="${i}" style="--paint:${v.hex||'#777'}" title="${esc(v.name)}" aria-label="${esc(v.name)}" aria-pressed="${v===activeFinish}"></button>`).join('')+`<span>${esc(paintName)}</span>`
-  pictures=(activeFinish?.views||[]).map(v=>({...v,url:studioUrl(v),year:v.year||v.src.match(/^\d{4}/)?.[0]||vehicles[id].url.slice(-4)}))
+  pictures=(activeFinish?.views||[]).map(v=>({...v,url:studioUrl(v),year:v.year??v.src.match(/^\d{4}/)?.[0]??vehicles[id].url.slice(-4)}))
   const best=pictures.findIndex(p=>p.angle===angle)
   if(angle&&best<0)say('Diese Farbe gibt es im Katalog nur aus einem anderen Blickwinkel.')
   const selected=best<0?0:best
-  rail.innerHTML=pictures.map((v,i)=>`<button data-tone="${v.tone||''}" data-frame="${i}" aria-label="${esc(v.angle||'Ansicht '+(i+1))} · ${v.year}" aria-pressed="false"><img referrerpolicy="no-referrer" fetchpriority="${i===selected?'high':'low'}" alt="" src="${esc(v.url)}"></button>`).join('')
-  $('#spin').hidden=!rotation(id,year,paintName)
+  rail.innerHTML=pictures.map((v,i)=>`<button data-tone="${v.tone||''}" data-frame="${i}" aria-label="${esc(v.angle||'Ansicht '+(i+1))} · ${v.year||"Referenz"}" aria-pressed="false"><img referrerpolicy="no-referrer" fetchpriority="${i===selected?'high':'low'}" alt="" src="${esc(v.url)}"></button>`).join('')
+  const spin=rotation(id,year,paintName)
+  $('#spin').hidden=!spin
+  $('#spin').title=spin?`${spin.author} · ${spin.count} Ansichten`:''
+  for(const [i,el] of controls.querySelectorAll('button').entries()){
+    if(rotation(id,year,choices[i].name)){
+      el.title+=' · 360°'
+      el.setAttribute('aria-label',el.title)
+    }
+  }
   photo(selected,false)
   if(position)spinTo(position)
+  else if(spin&&!navigator.connection?.saveData){
+    const initial=pictures[selected]
+    // Warm up only the first frame after the main photo has had priority.
+    setTimeout(()=>{
+      if(!is3D&&!turn&&initial===pictures[selected]&&spin.url(0)!==initial?.url){
+        const img=new Image()
+        img.referrerPolicy='no-referrer'
+        img.fetchPriority='low'
+        img.src=spin.url(0)
+      }
+    },850)
+  }
 }
 function changePaint(index){
   const choice=finishes(M().id,year)[index]
@@ -232,44 +254,114 @@ function changePaint(index){
   bayPhoto();fleet.sync();remember();cue('move')
   $('#finishes [aria-pressed=true]')?.focus({preventScroll:true})
 }
+// Load the requested view first, then its neighbours. Only keep a small decoded
+// working set: a full 36-frame sequence at 2000 px can use over 300 MB.
+let turn,drag,paintTick=0,sharpenTimer
+function stopBlur(){
+  clearTimeout(sharpenTimer)
+  alt.style.removeProperty('filter')
+}
 function spinTo(position){
-  const pattern=rotation(M().id,year,paintName)
-  if(!pattern||is3D)return
-  const ticket=++spinTicket
-  spinFrame=((position-1+36)%36)+1
-  const img=new Image()
-  img.referrerPolicy='no-referrer'
-  img.alt=`${M().b} ${modelName(M())} · ${paintName} · 360°`
-  img.draggable=false
-  img.onload=()=>{
-    if(ticket!==spinTicket)return
+  if(is3D)return
+  const series=turn?.series||rotation(M().id,year,paintName)
+  if(!series)return
+  const {count,url,author,year:ref}=series
+  const wrap=n=>((n%count)+count)%count
+  const previous=spinFrame-1
+  const index=wrap(position-1)
+  spinFrame=index+1
+  if(!turn){
+    turn={series,images:new Map()}
+    $('#spin').setAttribute('aria-pressed','true')
+    $('#spinTools').hidden=false
+    rail.hidden=true
+    alt.hidden=false
+    $('#photo').hidden=true
+    $('#source').hidden=false
+    $('#source').textContent='360° wird geladen …'
+  }
+  const session=turn,cache=session.images
+  function show(img,i){
+    if(turn!==session||i!==spinFrame-1)return
     img.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)
     alt.replaceChildren(img)
-    $('#source').textContent=year+'  ·  Yamaha  ·  '+(spinFrame-1)*10+'°'
+    $('#source').textContent=(!ref?'Referenz':ref===year?ref:'Referenz '+ref)+'  ·  '+author+'  ·  '+Math.round(i*360/count)+'°'
   }
-  img.onerror=()=>{if(ticket===spinTicket){photo(frame,false);say('Drehansicht momentan nicht verfügbar.')}}
-  img.src=Array.isArray(pattern)?pattern[spinFrame-1]:pattern.replace('{index}',String(spinFrame).padStart(3,'0'))
-  $('#spin').setAttribute('aria-pressed','true')
-  $('#spinTools').hidden=false
-  rail.hidden=true
+  function request(i,current){
+    const held=cache.get(i)
+    if(held){
+      if(current&&held.complete&&held.naturalWidth)show(held,i)
+      else if(current)held.fetchPriority='high'
+      return
+    }
+    const img=new Image()
+    cache.set(i,img)
+    img.referrerPolicy='no-referrer'
+    img.fetchPriority=current?'high':'low'
+    img.decoding='async'
+    img.alt=`${M().b} ${modelName(M())} · ${paintName} · 360°`
+    img.draggable=false
+    img.onload=()=>show(img,i)
+    img.onerror=()=>{
+      if(turn!==session||cache.get(i)!==img)return
+      cache.delete(i)
+      if(i===spinFrame-1){photo(frame,false);say('Drehansicht momentan nicht verfügbar.')}
+    }
+    img.src=url(i)
+  }
+  const distance=i=>Math.min(wrap(i-index),wrap(index-i))
+  for(const [i,img] of cache)if(distance(i)>4){
+    cache.delete(i)
+    img.onload=img.onerror=null
+    if(!img.complete)img.removeAttribute('src')
+  }
+  request(index,true)
+  if(!navigator.connection?.saveData&&(!drag||distance(previous)<3)){
+    const dir=wrap(index-previous)>count/2?-1:1
+    for(const d of [dir,-dir,2*dir])request(wrap(index+d),false)
+  }
 }
 function stopSpin(){
-  spinTicket++;spinFrame=0
+  cancelAnimationFrame(paintTick)
+  paintTick=0;drag=null;stopBlur()
+  if(turn)for(const img of turn.images.values()){
+    img.onload=img.onerror=null
+    if(!img.complete)img.removeAttribute('src')
+  }
+  turn=null;spinFrame=0
   $('#spin').setAttribute('aria-pressed','false')
   $('#spinTools').hidden=true
 }
-let drag
 alt.addEventListener('pointerdown',e=>{
-  if(!spinFrame)return
-  drag={x:e.clientX,n:spinFrame}
+  if(!spinFrame||!e.isPrimary||e.button!==0)return
+  drag={x:e.clientX,n:spinFrame,last:e.clientX,time:e.timeStamp,step:Math.max(7,alt.offsetWidth/turn.series.count)}
   alt.setPointerCapture(e.pointerId)
 })
 alt.addEventListener('pointermove',e=>{
-  if(!drag||!spinFrame)return
-  const next=drag.n+Math.round((e.clientX-drag.x)/Math.max(9,alt.offsetWidth/36))
-  if((next-spinFrame)%36)spinTo(next)
+  if(!drag||!spinFrame||!e.isPrimary)return
+  const speed=Math.abs(e.clientX-drag.last)/Math.max(1,e.timeStamp-drag.time)
+  drag.time=e.timeStamp;drag.last=e.clientX
+  drag.next=drag.n+Math.round((e.clientX-drag.x)/drag.step)
+  if(!reduce.matches&&speed>.25){
+    clearTimeout(sharpenTimer)
+    alt.style.filter='blur('+Math.min(1.7,speed*.72).toFixed(2)+'px)'
+    sharpenTimer=setTimeout(stopBlur,80)
+  }
+  if(!paintTick)paintTick=requestAnimationFrame(()=>{
+    paintTick=0
+    if(drag&&(drag.next-spinFrame)%turn.series.count)spinTo(drag.next)
+  })
 })
-alt.addEventListener('lostpointercapture',()=>drag=null)
+alt.addEventListener('lostpointercapture',()=>{
+  const final=drag?.next
+  drag=null;stopBlur()
+  if(final!=null&&spinFrame)spinTo(final)
+})
+$('#spin').addEventListener('keydown',e=>{
+  if(!spinFrame||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault();e.stopPropagation()
+  spinTo(spinFrame+(e.key==='ArrowLeft'?-1:1))
+})
 function remember(){
   try{localStorage.setItem('passform.choice',JSON.stringify(current()))}catch{}
 }
@@ -288,8 +380,8 @@ function unavailable(i){
   if(!pictures[i]||pictures[i].failed)return
   pictures[i].failed=true
   rail.children[i].hidden=true
-  rail.hidden=is3D||validFrames().length<2
-  if(frame===i&&!is3D)photo(validFrames()[0]??-1,false)
+  rail.hidden=!!spinFrame||is3D||validFrames().length<2
+  if(frame===i&&!is3D&&!spinFrame)photo(validFrames()[0]??-1,false)
 }
 rail.addEventListener('error',e=>{
   const b=e.target.closest('[data-frame]')
@@ -317,7 +409,7 @@ function photo(n=frame,feedback=true){
   else if(pic){
     const img=new Image()
     img.dataset.make=pic.author||''
-    img.alt=`${m.b} ${bikeTitle(m)} · ${pic.year} · Ansicht ${n+1}`
+    img.alt=`${m.b} ${bikeTitle(m)} · ${pic.year||'Referenz'} · Ansicht ${n+1}`
     img.referrerPolicy='no-referrer'
     img.decoding='async'
     img.fetchPriority='high'
@@ -331,7 +423,7 @@ function photo(n=frame,feedback=true){
     }
     img.src=pic.url
     alt.append(img)
-    source.textContent=`${n+1} / ${pictures.length}   ·   ${Number(pic.year)!==year?'Referenzfoto ':''}${pic.year}   ·   ${pic.author||'1000PS'}`
+    source.textContent=`${n+1} / ${pictures.length}   ·   ${!pic.year?'Referenz':Number(pic.year)!==year?'Referenzfoto ':''}${pic.year||""}   ·   ${pic.author||'1000PS'}`
   }else{
     alt.innerHTML='<div class="missing">'+icon('cycle')+'Für diesen Jahrgang fehlt noch ein Studiofoto</div>'
     source.hidden=true
@@ -358,7 +450,7 @@ rail.addEventListener('keydown',e=>{
 })
 function modes(){
   $('#fitNote').hidden=!is3D
-  rail.hidden=is3D||validFrames().length<2
+  rail.hidden=!!spinFrame||is3D||validFrames().length<2
   for(const b of $$('[data-mode]'))b.setAttribute('aria-pressed',is3D===(b.dataset.mode==='model'))
 }
 document.addEventListener('error',e=>{
@@ -642,8 +734,9 @@ function resultsTop(){
 const includesGroup=p=>!group||getGroup(p.c)?.id===group
 function render(){
   const all=P.parts.map((_,i)=>row(i)).filter(({p})=>!P.NOCAT[st.model]?.includes(p.c))
-  $('#discover').dataset.act=M().profileOnly?'park':'parts'
-  $('#discover span').textContent=M().profileOnly?(fleet.get()?'Umbauten verwalten':'Motorrad speichern'):all.length?all.length+(all.length===1?' Teil ansehen':' Teile ansehen'):'Teile entdecken'
+  original.refresh(q)
+  $('#discover').dataset.act=M().profileOnly&&original.count()?'original':M().profileOnly?'park':'parts'
+  $('#discover span').textContent=original.count()?(all.length+original.count())+' Teile ansehen':M().profileOnly?(fleet.get()?'Umbauten verwalten':'Motorrad speichern'):all.length?all.length+(all.length===1?' Teil ansehen':' Teile ansehen'):'Teile entdecken'
   const available=GROUPS.filter(g=>all.some(x=>g.c.includes(x.p.c)))
   const count=Object.entries(filters).filter(([,v])=>v&&v!=='all').length
 
@@ -655,7 +748,7 @@ function render(){
   const tab=(id,label,n)=>choice('group',id,esc(label)+' <span>'+n+'</span>',group===id)
   const selectedGroup=available.find(g=>g.id===group)
   const nav=$('#groups'),left=nav.scrollLeft
-  nav.innerHTML=tab('','Alle Teile',all.length)+available.map(g=>tab(g.id,g.n,all.filter(x=>g.c.includes(x.p.c)).length)).join('')
+  nav.innerHTML=tab('',original.count()?'Zubehör':'Alle Teile',all.length)+available.map(g=>tab(g.id,g.n,all.filter(x=>g.c.includes(x.p.c)).length)).join('')
   nav.scrollLeft=left
   const cats=selectedGroup?.c.filter(counts)||[]
   $('#category').innerHTML=cats.length>1?choice('cat','','Alle',!category)+cats.map(k=>choice('cat',k,names[k]+' <small>'+counts(k)+'</small>',k===category)).join(''):''
@@ -684,12 +777,12 @@ function render(){
   }else rows.sort((a,b)=>sort==='up'?a.price-b.price:sort==='down'?b.price-a.price:sort==='az'?a.p.n.localeCompare(b.p.n,'de'):sort==='fast'?deliver(a.p)-deliver(b.p):Number(!!mapping(a.i)?.uncertain)-Number(!!mapping(b.i)?.uncertain))
   results=rows.map(r=>r.i)
   benchInfo()
-  const caption=category?names[category]:selectedGroup?.n||'Alle Teile'
+  const caption=category?names[category]:selectedGroup?.n||(original.count()?'Zubehör':'Alle Teile')
   $('#showing').innerHTML=esc(q.trim()?'Suchergebnisse':caption)+' <span>'+rows.length+'</span>'
   $('#rule').innerHTML=category?`<details><summary>${icon('info')} Schweizer Regel für ${esc(names[category])} ${icon('down')}</summary>${rule(category)}</details>`:''
   $('#products').dataset.layout=layout
   $('#products').innerHTML=rows.slice(0,limit).map(({i})=>tile(i)).join('')||`<div class="empty"><h3>Keine Treffer</h3><p>Wähle eine andere Kategorie oder setze die Filter zurück.</p>${button('clear','Alle Teile anzeigen','blk')}</div>`
-  if(M().profileOnly)$('#products').innerHTML=`<div class="empty"><h3>Teile für ${esc(modelName(M()))} · ${year}</h3><p>Für dieses Baujahr haben wir noch keine bestätigten Artikel. Eigene Umbauten kannst du in deiner Garage eintragen.</p>${button('park','Mein Motorrad')+button('search','Alle Teile durchsuchen')}</div>`
+  if(M().profileOnly)$('#products').innerHTML=`<div class="empty"><h3>Teile für ${esc(modelName(M()))} · ${year}</h3><p>Für dieses Baujahr haben wir noch kein bestätigtes Zubehör. Eigene Umbauten kannst du in deiner Garage eintragen.</p>${button('park','Mein Motorrad')+button('search','Alle Teile durchsuchen')}</div>`
   $('#more').hidden=rows.length<=limit
   $('#more').firstChild.textContent='Weitere '+Math.min(12,rows.length-limit)+' Teile laden '
 }
@@ -973,6 +1066,10 @@ async function search(ai=false,initial=''){
       <div class="ideas">${['Weniger Wind auf der Autobahn','Mehr Platz für Gepäck','Auspuff aus Titan'].map(t=>button('idea',t)).join('')}</div>`:'<p>Marke, Modell, Produkt oder Artikelnummer suchen.</p>'}
     <div id="hits" aria-live="polite"></div>`,'',ai?'ai-panel':'global')
   const input=$('#query'),hits=$('#hits')
+  hits.onclick=e=>{
+    const k=e.target.closest('[data-fiche]')?.dataset.fiche
+    if(k)original.open(k,input.value)
+  }
   input.focus()
   let seq=0,timeout
   async function results(){
@@ -991,7 +1088,8 @@ async function search(ai=false,initial=''){
         html=[...new Map(bikes.filter(m=>normalize(m.b+m.n).includes(needle)).map(m=>[m.b+modelName(m),m])).values()].slice(0,5).map(m=>`<button data-search-model="${m.id}" class="entry"><b>${esc(m.b+' '+modelName(m))}</b>${icon('cycle')}</button>`).join('')
         hits.innerHTML=html+'<p>Artikel werden gesucht …</p>'
         const terms=raw.split(/\s+/).map(normalize)
-        const {rows,byItem}=await catalog()
+        const [{rows,byItem},extra]=await Promise.all([catalog(),original.lookup(raw)])
+        html=extra+html
         const matches=rows.filter(r=>terms.every(t=>r.title.includes(t))).sort((a,b)=>Number(b.m.id===M().id)-Number(a.m.id===M().id))
         const seen=new Set()
         for(const row of matches){
@@ -1023,6 +1121,7 @@ function showGroups(expanded){
   control.setAttribute('aria-label',expanded?'Kategorien einklappen':'Alle Kategorien einblenden')
 }
 const actions={
+  original:()=>original.open(),
   fleet:fleet.overview,park:fleet.park,saveBike:()=>fleet.saveNew(),
   spin:()=>spinFrame?photo(frame):spinTo(1),spinLeft:()=>spinTo(spinFrame-1),spinRight:()=>spinTo(spinFrame+1),
   toggleGroups:b=>showGroups(b.getAttribute('aria-expanded')!=='true'),
@@ -1048,7 +1147,7 @@ const actions={
   copy:()=>share(true),share:()=>share(false),
   empty:()=>{if(confirm('Alle gemerkten Teile entfernen?')){P.saved=[];badges();render();saved()}},
   credit:()=>draw('Bild und Ton',`<h3>Studioansichten</h3>
-    <p>${esc(vehicles[M().id].model)} · ${[...new Set([vehicles[M().id].url,activeFinish?.source,...shots(M().id).map(v=>v.page).filter(Boolean)])].filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${u.includes('totalmotorcycle.com')?'Total Motorcycle':u.includes('motorcyclistonline.com')?'Motorcyclist':u.includes('honda.co.uk')?'Honda':u.includes('yamaha-motor.eu')?'Yamaha':'1000PS '+u.slice(-4)} ↗</a>`).join(' · ')}</p>
+    <p>${esc(vehicles[M().id].model)} · ${[...new Set([vehicles[M().id].url,activeFinish?.source,...shots(M().id).map(v=>v.page).filter(Boolean)])].filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${u.includes('triumphmotorcycles')?'Triumph':u.includes('globalsuzuki')?'Suzuki':u.includes('honda.co.jp')?'Honda Japan':u.includes('totalmotorcycle.com')?'Total Motorcycle':u.includes('motorcyclistonline.com')?'Motorcyclist':u.includes('honda.co.uk')?'Honda':u.includes('yamaha-motor.eu')?'Yamaha':'1000PS '+u.slice(-4)} ↗</a>`).join(' · ')}</p>
     <p>Die Modellgalerien zeigen unterschiedliche Blickwinkel und Farbvarianten. Die angezeigte Jahreszahl am Bild bezeichnet die Aufnahme für dieses Modelljahr. Farbpunkte und Farbnamen können vom Lack und der Werksbezeichnung abweichen. Die Aufnahmen stammen aus den verlinkten Modellkatalogen. Rechte bei den jeweiligen Rechteinhabern.</p>
     <h3>Weitere Fotos im Projekt</h3>${shotCredits}
     <p>Fotos über Wikimedia Commons. Die Originaldateien bleiben unverändert. Je nach Bildschirm siehst du Ausschnitte. Farbe und Ausstattung können abweichen.</p>
