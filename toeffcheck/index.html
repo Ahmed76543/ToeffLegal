@@ -17,6 +17,7 @@
 <meta property="og:image" content="https://toefflegal.ch/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="img/atelier/app.css">
+<link rel="stylesheet" href="img/atelier/garage.css">
 <script type="module" src="img/atelier/app.js"></script>
 </head>
 <body>
@@ -24,9 +25,10 @@
   <div class="bound head-in">
     <a class="logo" href="#top" aria-label="Passform, zur Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 2.8 27.4 9.4v13.2L16 29.2 4.6 22.6V9.4z"/><path class="ck" d="m10.4 16.3 3.9 3.9 7.3-8.2" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passform</span></a>
     <nav aria-label="Navigation">
-      <a href="#garage" class="active">Garage</a><a href="#teile">Teilekatalog</a><a href="#ratgeber">Ratgeber</a>
+      <a href="#garage" class="active">Konfigurator</a><a href="#teile">Teilekatalog</a><a href="#ratgeber">Ratgeber</a>
     </nav>
     <div class="tools">
+      <button id="myBikes" data-act="fleet" aria-label="Meine Garage"><i data-icon="home"></i><span>Meine Garage</span><b hidden id="garageTotal"></b></button>
       <button id="search" data-act="search" aria-label="Alle Modelle und Teile durchsuchen" title="Suche (/)"><i data-icon="search"></i></button>
       <button id="saved" data-act="saved" aria-label="Merkliste" title="Merkliste"><i data-icon="heart"></i><b hidden></b></button>
       <button id="bag" data-act="bag" aria-label="Warenkorb" title="Warenkorb"><i data-icon="bag"></i><b hidden></b></button>
@@ -47,7 +49,7 @@
       <div class="stage">
         <div id="photo">
           <div class="shadow"></div>
-          <div class="subject"><img id="real" src="img/atelier/mt09.jpg" width="4032" height="3024" alt="Yamaha MT-09 in Cyan Storm" fetchpriority="high"><div id="spots"></div></div>
+          <div class="subject"><img id="real" src="img/atelier/mt09.jpg" width="4032" height="3024" alt="Yamaha MT-09" loading="lazy"><div id="spots"></div></div>
         </div>
         <div id="view" hidden role="group" tabindex="0" aria-label="3D-Modell mit Maus oder Pfeiltasten drehen"><div id="markers"></div></div>
         <div id="alternative" hidden></div>
@@ -63,6 +65,12 @@
         </button>
       </div>
       <button id="discover" data-act="parts" class="blk"><span>Teile entdecken</span><i data-icon="south"></i></button>
+      <div id="finishRow"><div id="finishes" role="group" aria-label="Lackierung"></div>
+        <button data-act="park" id="parkBike"></button></div>
+      <div id="photoControls">
+        <button id="spin" hidden data-act="spin" aria-pressed="false" title="Drehbare Fotoansicht">360°</button>
+        <div id="spinTools" hidden><button data-act="spinLeft" aria-label="Nach links drehen">‹</button><span>Ziehen</span><button data-act="spinRight" aria-label="Nach rechts drehen">›</button></div>
+      </div>
       <div id="mode">
         <button data-mode="photo" aria-pressed="true"><i data-icon="camera"></i>Foto</button>
         <button data-mode="model" aria-pressed="false"><i data-icon="cube"></i>3D-Ansicht</button>

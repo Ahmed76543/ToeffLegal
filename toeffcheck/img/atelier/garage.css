@@ -1,0 +1,242 @@
+/* Studio and colour selection */
+#garage:not(.live){background:white;--dark:#15191c;--dim:#555d63;--white:white;--blue:#1841dc;color:var(--dark)}
+#garage.live{background:radial-gradient(ellipse at 56% 43%,#b8bdc1 0%,#858d94 65%,#737c84);--dim:#202328;--white:white;--dark:#13161a;color:var(--dark)}
+#garage.live #source{color:#15171a}
+#garage.live .swap{background:#f7f8f9;color:#101315}
+#garage.paper .backtype{display:none}
+#garage.paper .stage{mix-blend-mode:normal}
+#garage:not(.live) #rail button{background:#fff;border-color:#dfe2e6}
+#garage:not(.live) #rail button[aria-pressed=true]{border-color:#181d22;box-shadow:0 0 0 1px #181d22}
+#garage:not(.live) #rail button img{mask:none}
+#garage:not(.live) #rail{overflow:auto;padding:3px;scrollbar-width:thin}
+#garage:not(.live) #rail button{flex:none}
+#garage.paper #alternative{background:white}
+#garage.live :is(#finishRow,#photoControls),#garage.expanded #finishRow{display:none}
+#myBikes{display:flex;width:auto;padding-inline:13px;gap:8px;border-radius:30px;background:var(--soft);font-size:13px;font-weight:700}
+#myBikes svg{width:18px;height:18px}
+#finishRow{position:absolute;left:var(--edge);bottom:21%;max-width:26%;display:grid;gap:11px;z-index:4}
+#finishes{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#finishes span{font-size:12px;font-weight:660;line-height:1.1;color:#42484e}
+#finishes button{width:28px;height:28px;border-radius:100%;padding:3px;display:grid;transition:transform .24s}
+#finishes button:after{content:"";border-radius:inherit;background:var(--paint);box-shadow:inset 0 0 0 1px #0002}
+#finishes button[aria-pressed=true]{box-shadow:0 0 0 1.6px currentColor}
+#finishes button:hover{transform:scale(1.12)}
+#parkBike,.garageLink,#spin,#spinTools{display:flex;gap:7px;align-items:center;font-weight:710;font-size:13px;line-height:1.2}
+#parkBike{max-width:100%;overflow-wrap:anywhere;min-height:24px}
+#parkBike svg,.garageLink svg{height:18px;width:18px}
+#parkBike:hover,.garageLink:hover{color:var(--blue)}
+#photoControls{position:absolute;bottom:4.4%;left:calc(54.5% + 126px);display:flex;align-items:center;gap:10px;z-index:3}
+#spin{border-radius:25px;border:1px solid #d9dddf;padding:0 15px;height:38px}
+#spin[aria-pressed=true]{background:#191d20;color:white}
+#spinTools{font-size:11px}
+#spinTools button{font-size:22px;padding:0 8px}
+#garage:has(#spin[aria-pressed=true]) #alternative{cursor:grab}
+#garage:has(#spin[aria-pressed=true]) #alternative:active{cursor:grabbing}
+#garage.paper #source{font-variant-numeric:tabular-nums}
+#garage.paper #alternative img{max-width:100%;max-height:100%;user-select:none}
+#garage.paper #specs{color:var(--dark)}
+#garage:not(.live) .profile{padding-bottom:8%}
+#garage:not(.live) h1.wide{font-size:clamp(32px,4vw,66px);overflow-wrap:anywhere}
+#garage #specs{margin-top:18px}
+#garage:not(.live) .swap{background:#f6f7f9;border:1px solid #dfe2e6}
+#garage #source:hover{text-decoration:underline}
+#garage.paper #alternative .missing{color:#51575c;font-weight:600}
+@media(min-width:761px){
+ #garage.paper .stage{inset:6% 12% 11% 27%}
+ #garage:not(.live) #rail{max-height:65%}
+ #garage:not(.live) #rail button{width:clamp(53px,min(5vw,8.7svh),83px)}
+ #garage:not(.live):has(#mode[hidden]) #photoControls{left:53%}
+}
+@media(max-width:1070px){
+ #myBikes span{display:none}
+ #myBikes{padding:0;width:36px;justify-content:center}
+ #finishRow{gap:8px;bottom:22%;max-width:24%}
+ #finishes{gap:5px}
+ #finishes span{flex-basis:100%;font-size:11px}
+ #spinTools{position:absolute;top:-37px;right:0;background:white;border-radius:20px}
+ #garage:not(.live) h1.wide{font-size:30px}
+}
+@media(max-width:760px){
+ #garage:not(.live):not(.expanded) .showroom{height:clamp(650px,85svh,815px)}
+ #garage:not(.live) .profile{padding:0}
+ #garage:not(.live) #identity{top:68px;max-width:100%;white-space:nowrap}
+ #garage:not(.live) h1,#garage:not(.live) h1.wide{font-size:clamp(21px,5.7vw,32px);overflow:hidden;text-overflow:ellipsis}
+ #garage:not(.live) .make{font-size:17px}
+ #garage:not(.live) #modelLine,#garage:not(.live) #specs{margin:0;top:105px}
+ #garage.paper:not(.expanded) .stage{inset:21% 0 35%}
+ #finishRow{display:flex;align-items:center;justify-content:space-between;max-width:none;right:var(--edge);bottom:25%;height:54px}
+ #finishes{max-width:55%;gap:4px;padding-left:2px}
+ #finishes button{width:26px;height:26px}
+ #finishes span{margin-top:3px}
+ #parkBike{max-width:42%;text-align:left;font-size:12px;max-height:48px;overflow:auto}
+ #parkBike:first-child,#finishes[hidden]+#parkBike{max-width:80%}
+ #garage:not(.live) #rail,#garage:not(.live):has(#mode:not([hidden])) #rail{bottom:15.5%;height:54px;width:calc(100% - 2 * var(--edge));max-width:none;justify-content:flex-start;gap:6px;padding:3px}
+ #garage:not(.live) #rail button,#garage:not(.live):has(#mode:not([hidden])) #rail button{width:calc((100% - 30px)/6);max-width:68px;height:44px}
+ #garage:not(.live) #mode{right:var(--edge);bottom:34.5%;background:#f6f7f8;box-shadow:none}
+ #garage:not(.live) #mode button{padding-inline:8px;font-size:11px;min-height:27px}
+ #garage:not(.live) #mode svg{display:none}
+ #photoControls{left:var(--edge);bottom:34.5%}
+ #spin{height:32px;font-size:12px;padding-inline:12px;background:white}
+ #spinTools{position:static;gap:2px}
+ #garage.expanded:not(.live) #mode,#garage.expanded #photoControls{bottom:7%}
+ #garage.expanded:not(.live) #rail,#garage.expanded:not(.live):has(#mode:not([hidden])) #rail{bottom:14%}
+ #garage.expanded.paper .stage{inset:10% 0 23%}
+ #garage:not(.live):has(#mode:not([hidden])) #rail[hidden]{display:none}
+ #garage:not(.live) #discover{bottom:6%}
+ #garage:not(.live) #full{bottom:6%}
+ #garage:not(.live) #source{bottom:1.4%}
+}
+@media(max-width:385px){
+ #myBikes,#menu,.tools button{width:30px}
+ #garage:not(.live) #mode button{padding-inline:7px}
+}
+@media(max-width:340px){
+ .logo{font-size:16px}
+ #spinTools span{display:none}
+}
+
+/* Personal garage */
+#drawer.fleet{width:min(920px,100vw)}
+#drawer.fleet #body{background:var(--soft);padding:0 24px 30px}
+.fleetHero,.instrument{color:#fff;position:relative;isolation:isolate;overflow:hidden;background:
+  radial-gradient(ellipse at 86% 0,#497cff85,transparent 50%),
+  linear-gradient(118deg,#10151f,#172338 64%,#233956)}
+.fleetHero{margin:0 -24px -46px;padding:35px 32px 84px}
+.fleetHero:before,.instrument:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.21;background:repeating-linear-gradient(115deg,transparent 0 22px,#88b4ff 22px 23px,transparent 23px 28px,#7ba2dd 28px 29px);mask-image:linear-gradient(90deg,transparent 22%,black)}
+.fleetHero:after{content:"";position:absolute;width:65%;height:3px;top:21%;right:-18%;transform:rotate(-36deg);background:#e1eeff;box-shadow:0 0 8px 2px #77b4ff,0 0 30px 8px #1885ff,0 32px 0 #bbcfe9,0 32px 12px #4385ff;opacity:.72;z-index:-1}
+.fleetHero>span,.dataHeading small,.parking small,.yearGrid small,#brandChoices small{font-size:11px;font-weight:700;letter-spacing:.045em}
+#body .fleetHero h3,#body .instrument h3{font:700 clamp(32px,5vw,52px)/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:10px 0 6px}
+#body .fleetHero p,#body .instrument small{color:#d9e4ff}
+#body .fleetHero p{max-width:70%;font-size:13px;margin:0}
+.fleetGrid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:18px}
+.parking,.newRide{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--white)}
+.newRide{background:var(--white);min-height:154px;display:flex;gap:8px;justify-content:center;align-items:center;font-size:15px;font-weight:730}
+.newRide:hover,.parkLinks button:hover{color:var(--blue)}
+.vehicleCard,.bikeArt,.parkInfo,.parkInfo strong{display:block;width:100%}
+.bikeArt{background:white;position:relative;overflow:hidden;display:grid;place-items:center;color:#525760}
+.bikeArt img{width:100%;height:214px;object-fit:contain;display:block;transition:transform .45s}
+.bikeArt small{position:absolute;bottom:8px;left:10px;padding:3px 7px;background:#ffffffcf;border-radius:4px}
+.bikeArt span{padding:42px}
+.vehicleCard:hover img{transform:scale(1.055)}
+.parkInfo{padding:20px 20px 6px}
+.parkInfo strong{font-size:23px;letter-spacing:-.04em;overflow-wrap:anywhere}
+.parkInfo small,.fleetStats,.deviceNote,.bikeForm small,#brandChoices small,.yearGrid small,.fitBike small{color:var(--dim)}
+.fleetStats,.parkLinks,.parkLinks button,.fitted,.bikeForm form,.fitBike{display:flex;align-items:center;gap:12px}
+.fleetStats{gap:24px;font-size:13px;padding-block:12px}
+.fleetStats b{font-size:17px;color:var(--dark);margin-right:3px}
+.parkLinks{justify-content:space-between;border-top:1px solid var(--line);padding:14px 20px;font-weight:720;font-size:14px}
+.parkLinks button:last-child{color:var(--blue)}
+.bikeForm label{font-size:13px;font-weight:680}
+.bikeForm input:not([type=checkbox]){display:block;margin-top:6px;width:100%;background:var(--soft);padding:11px 12px;border-radius:8px;border:1px solid var(--line);font-size:16px}
+.bikeForm .inline{margin-top:20px}
+.bikeForm .bikeArt{margin-bottom:15px;border-radius:10px}
+.bikeForm form{margin:22px 0 10px;align-items:end}
+.bikeForm form label,.fitted span,.fitBike span{flex:1;overflow-wrap:anywhere}
+.fitted,.fitBike{padding:13px 0;border-bottom:1px solid var(--line)}
+.fitted input{width:19px;height:19px;accent-color:var(--blue)}
+.fitted small,.fitBike small{display:block;margin-top:3px;font-weight:500}
+#removeRide{font-size:13px;color:var(--no);display:block;margin-top:28px}
+#panelTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#compatible{margin-block:20px}
+#compatible>small{display:block;margin-top:12px}
+.fitBike{width:100%;text-align:left;font-size:14px;font-weight:700}
+.fitBike:hover:not(:disabled){color:var(--blue)}
+.fitBike:disabled{cursor:default}
+#body .deviceNote{font-size:12px;margin:18px auto 0}
+#drawer.fleet #dock,#drawer.picker #dock{justify-content:flex-end}
+#drawer.fleet #dock button{flex:0 1 auto}
+.journey{display:flex;gap:8px;margin:0 0 24px}
+.journey button{flex:1;line-height:1.22;padding:0 0 12px;border-bottom:3px solid var(--line);font-size:14px;font-weight:720;overflow-wrap:anywhere}
+.journey button.here{color:var(--blue);border-color:var(--blue)}
+.journey small{display:block;font-size:11px;margin-bottom:6px}
+.journey button:disabled{opacity:.56;cursor:default}
+#brandChoices,.yearGrid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin-top:20px}
+#brandChoices button,.yearGrid button{display:grid;align-items:center;grid-template-columns:1fr auto;gap:4px;padding:18px 14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;letter-spacing:-.02em}
+#brandChoices button:hover,.yearGrid button:hover{color:var(--blue);border-color:var(--blue)}
+#brandChoices small{grid-row:2}
+#brandChoices svg{grid-column:2;grid-row:1/3;width:17px}
+.yearGrid{grid-template-columns:repeat(3,1fr)}
+.yearGrid button{grid-template-columns:1fr}
+.yearGrid b{font:700 26px 'Barlow Condensed',sans-serif}
+#body .journey small{color:inherit}
+#drawer.picker .entry .miniBike{width:88px;height:64px;padding:2px;border-radius:9px}
+@media(max-width:540px){
+ #drawer.fleet #body{padding-inline:16px}
+ .fleetHero{padding-left:24px}
+ #drawer.fleet #dock button{font-size:12px}
+ #brandChoices button,.yearGrid button{padding:13px 10px}
+ .yearGrid small{letter-spacing:0;font-size:10px}
+}
+
+/* Instruments */
+.instrument{padding:25px 23px;border-radius:17px;background:radial-gradient(ellipse at 100% -8%,#24499c 0%,transparent 64%),linear-gradient(125deg,#101722,#152335)}
+#body .instrument h3{margin-top:3px;font-size:clamp(32px,6vw,44px)}
+.instrument .specNumbers{border-color:#ffffff30}
+.instrument .specNumbers b span{color:#e3ebfb}
+.meters{display:grid;gap:14px;padding:20px 0 8px}
+.meter>div:first-child,.cockpitFoot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}
+.meter b{font-variant-numeric:tabular-nums}
+.meterLine{background:#ffffff1a;height:12px;transform:skew(-16deg);mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);margin-top:7px}
+.meterLine i{display:block;height:100%;background:linear-gradient(90deg,#447bff,#76f1ff);transform-origin:left}
+.meter:nth-child(2) i{background:linear-gradient(90deg,#ff5427,#ffb267)}
+.cockpitFoot{flex-wrap:wrap;color:#d5dfed;margin-top:10px;font-size:12px}
+.garageLink{margin-top:20px;color:var(--blue)}
+#body .refNote{font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+ .meterLine i{animation:sweepGauge .85s cubic-bezier(.2,.7,.3,1) both}
+ .meter:nth-child(2) i{animation-delay:.12s}
+ .instrument .specNumbers b,.parking,.newRide{animation:liftEntry .45s ease-out both}
+}
+@keyframes sweepGauge{from{transform:scaleX(0)}}
+@keyframes liftEntry{from{transform:translateY(8px);opacity:0}}
+.articleFrames{display:flex;overflow-x:auto;scrollbar-width:thin;gap:8px;position:relative;margin:10px 0 18px;padding:3px}
+.articleFrames button{width:61px;flex:none;aspect-ratio:1;overflow:hidden;background:white;border:1px solid var(--line);border-radius:8px}
+.articleFrames button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+#drawer .articleFrames .asset{width:100%;height:100%;padding:0;background:white}
+#drawer .articleFrames .asset img{object-fit:contain;padding:4px}
+#drawer .articleFrames .asset span{display:none}
+.openPhoto .numPics{display:flex;align-items:center;gap:4px;position:absolute;bottom:10px;right:10px;padding:3px 7px;background:#ffffffea;color:#30363b;border-radius:6px;font-size:11px;font-weight:720}
+.openPhoto .numPics svg{width:14px;height:14px}
+#products[data-layout=list] .numPics{display:none}
+@media(max-width:500px){
+ .instrument{padding:19px 14px}
+ .cockpitFoot{font-size:10px}
+ .articleFrames button{width:51px}
+ .meterLine{height:9px}
+ #garage.paper[data-tone=""]:not(.expanded) #alternative img[data-make=Yamaha]{scale:1.12}
+}
+
+.bikeForm select{display:block;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--dark);width:100%;padding:10px;font-size:16px;margin:5px 0 16px}
+.bikeForm h3{margin-bottom:16px}
+#finishes button[title*="Cyan"]:after{background:linear-gradient(140deg,var(--paint) 50%,#14d4d7 50%)}
+#finishes button[title*="Ice Storm"]:after{background:linear-gradient(140deg,#eee 50%,#389fea 50%)}
+#drawer .bikeArt:is([data-tone=bright],[data-tone=studio]) img{filter:brightness(1.14) contrast(1.09);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+#garage:not(.live) #finishes{align-self:center}
+#garage:not(.live) #rail button[data-frame] img{max-height:100%}
+#garage:not(.live) #rail button[data-frame]{display:flex;justify-content:center}
+#garage.paper #alternative img[data-make=Yamaha]{scale:1.065}
+#garage.paper.expanded #alternative img{scale:1}
+#garage:not(.live).expanded #rail{bottom:14%}
+#garage:not(.live) #parkBike{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:38px}
+#garage:not(.live) #parkBike svg{display:inline-block;vertical-align:middle;margin-right:6px}
+@media(min-width:761px){
+ #garage:not(.live):not(.expanded) .stage{inset:9% 12% 13% 27%}
+ #garage:not(.live).expanded #rail{bottom:auto}
+ #finishes{max-width:260px}
+ #garage:not(.live) #rail{overflow-y:auto;overflow-x:hidden}
+}
+@media(max-width:760px){
+ #garage:not(.live) #modelLine{max-width:45%}
+ #garage.paper #alternative img[data-make=Yamaha]{scale:1.11}
+ #garage:not(.live) #finishes{max-width:59%}
+ #garage:not(.live) #finishes span{flex-basis:100%}
+ #garage:not(.live).expanded #full{bottom:auto}
+ #garage:not(.live) .missing{max-width:80vw}
+}
+
+/* The stock photo remains untouched. Only the surrounding light studio tones blend into the page. */
+#garage.catalogReference.paper[data-tone=studio] #alternative img{filter:brightness(1.31) contrast(1.13)}
+#garage.catalogReference.paper[data-tone=studio] #alternative:after{background:linear-gradient(#414141 13%,#131313 48%,#141414 69%,black 83%)}
+#garage #rail [data-tone=studio] img{filter:brightness(1.28) contrast(1.13)}
+#garage #rail [data-tone=bright] img{filter:brightness(1.09) contrast(1.06)}
+#garage.paper .missing{display:flex;gap:10px;align-items:center;font-size:14px;max-width:280px;text-align:left}

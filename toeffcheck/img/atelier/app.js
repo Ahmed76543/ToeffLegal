@@ -1,3 +1,6 @@
+import {additional,byPage,seriesPhotos} from './article-images.js'
+import {bikes,modelName,reference,photoSrc,finishes,picture,rotation,bikeArt,picker} from './collection.js'
+import {createFleet} from './fleet.js'
 import {vehicles} from './vehicle-data.js'
 import {viewsByBike} from './studio-views.js'
 import {dashboard,technical,impact,buildImpact,powerLabel} from './performance.js'
@@ -6,9 +9,12 @@ import {equipment} from '../studio/fit.js'
 import {cue,setSound,flyby,stopEngine} from '../studio/audio.js'
 
 const P=window.passform
-const {M,MODELS,BRANDS,KIND,GROUPS,CATS,SEO,RULES,st,esc,chf,pkey,prices,status}=P
+const M=()=>bikes.find(m=>m.id===P.st.model)
+P.M=M
+const {MODELS,BRANDS,KIND,GROUPS,CATS,SEO,RULES,st,esc,chf,pkey,prices,status}=P
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s)
 const paths={
+ home:'M2 20V8L12 3 22 8V20M5 20V10H19V20M6 14H18M6 17H18',
  search:'M20.5 20.5 16 16 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
  heart:'M20.4 5.5c-2.5-2.6-6.8-1.6-8.4 1.1-1.6-2.7-5.9-3.7-8.4-1.1-3.8 4 0 9 8.4 15 8.4-6 12.2-11 8.4-15Z',
  bag:'M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 1 1 8 0v3',
@@ -52,7 +58,7 @@ function playing(active,progress){
 }
 const studioUrl=view=>view.src.startsWith('https://')?view.src:'https://images5.1000ps.net/images_bikekat/'+view.src
 const shots=id=>viewsByBike[id]||[]
-const vehicleImage=id=>id==='mt09'?$('#real').src:shots(id).length?studioUrl(shots(id)[0]):''
+const vehicleImage=id=>{const v=picture({id});return v?photoSrc(v):''}
 const portraits={
   rs660:['Cjp24','Aprilia_RS_660_(1).jpg'],
   mt0725:['AVMOTO','Yamaha_MT-07_2025_EICMA_2024.jpg'],
@@ -70,7 +76,7 @@ $('#lineup').innerHTML=Object.keys(portraits).filter(id=>id!=='mt07').map(id=>{
   const m=MODELS.find(x=>x.id===id)
   return `<button data-bike="${id}"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(vehicleImage(id))}" alt=""><span class="rangeArrow">${icon('forward')}</span><span class="caption"><small>${m.b} <span>·</span> ${bikeYear(m)}</small><strong>${bikeTitle(m)}</strong></span></button>`
 }).join('')
-$('#allBikes').firstChild.textContent=`Alle ${MODELS.length} Modelle `
+$('#allBikes').firstChild.textContent=`Alle ${new Set(bikes.map(m=>m.b+' '+modelName(m))).size} Modelle `
 function reveal(items){
   if(reduce.matches)return
   Array.from(items).slice(0,8).forEach((el,i)=>el.animate(
@@ -110,34 +116,47 @@ function draw(title,html='',dock='',type='normal',back=null){
 }
 panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)close()})
 panel.addEventListener('close',()=>{if(!panel.open)openState=''})
-function garage(){
-  draw('Motorrad wählen',`<label class="field"><i>${icon('search')}</i><input id="modelSearch" type="search" placeholder="Marke oder Modell suchen" aria-label="Motorrad suchen"></label>
-    <div id="brands"></div><div id="models"></div>`)
-  let b=M().b
-  function refresh(){
-    const needle=normalize($('#modelSearch').value)
-    $('#brands').innerHTML=Object.keys(BRANDS).map(x=>choice('brand',x,x,b===x&&!needle)).join('')
-    const list=MODELS.filter(m=>needle?normalize(m.b+m.n).includes(needle):m.b===b)
-    $('#models').innerHTML=list.map(m=>`<button data-bike="${m.id}" class="entry" aria-pressed="${m.id===M().id}">${vehicleImage(m.id)?`<img class="miniBike" referrerpolicy="no-referrer" loading="lazy" src="${esc(vehicleImage(m.id))}" alt="">`:''}<span><small>${esc(m.b)} · ${esc(KIND[m.k])}</small><b>${esc(m.n)}</b></span>${m.id==='mt09'?icon('cube'):''}${icon(m.id===M().id?'check':'arrow')}</button>`).join('')||'<p>Kein Modell gefunden.</p>'
-  }
-  $('#modelSearch').oninput=refresh
-  $('#brands').onclick=e=>{if(e.target.dataset.brand){b=e.target.dataset.brand;$('#modelSearch').value='';refresh()}}
-  refresh()
+let year,paintName='',activeFinish,spinFrame=0,spinTicket=0
+const current=()=>({id:M().id,year,paint:paintName})
+const fleet=createFleet({M,finishes,draw,button,icon,close,say,models:bikes,choice:modelName,image:bikeArt,select,current,
+  parts:()=>indices.map(i=>({key:key(i),name:P.pname(part(i)),price:money(part(i))})),
+  browse:()=>garage(true),shop:toCatalog})
+function garage(add=false,start){
+  picker({draw,button,icon,normalize,adding:add===true,start,pick:async(id,y,save)=>{
+    close();expand(false);history.replaceState(null,'','#garage')
+    await select(id,true,{year:y})
+    if(save&&M().id===id&&year===y)fleet.saveNew(true)
+  }})
 }
 function specs(){
-  const m=M()
-  draw('Fahrzeugdaten',`<div class="dataHeading"><small>Serienmodell</small><h3>${esc(vehicles[m.id].model)}</h3></div>
-    ${dashboard(m.id)}
-    ${indices.length?buildImpact(m.id,indices.map(part)):'<p>Lege ein Teil in den Warenkorb, um hier seine Wirkung auf Leistung und Gewicht zu sehen.</p>'}
-    ${technical(m,KIND[m.k],facts)}`,
-    button('garage','Modell wechseln '+icon('cycle'))+button('parts','Teile ansehen '+icon('arrow'),'blk'),'vehicle')
+  const m=M(),v=vehicles[m.id],x=fleet.get()
+  const changes=indices.length?buildImpact(m.id,indices.map(part)):m.profileOnly?'':`<p>Wähle ein Teil, um seinen Einfluss auf Leistung und Gewicht zu sehen.</p>`
+  draw('Fahrzeugdaten',`<div class="instrument"><div class="dataHeading"><small>${esc(m.b)} &nbsp; / &nbsp; ${year}</small><h3>${esc(modelName(m))}</h3></div>
+    ${v?.ps?dashboard(m.id):''}</div>
+    ${Number(v.url.slice(-4))!==year?`<p class="refNote">Referenz für die technischen Daten · ${esc(v.model)}</p>`:''}
+    ${x?`<button class="garageLink" data-act="park">${icon('home')} ${esc(x.name)} · ${x.installed.length+x.custom.length} montiert ${icon('arrow')}</button>`:''}
+    ${changes}
+    ${v?.ps?technical(m,KIND[m.k],facts):`<p>Für diesen Jahrgang sind noch keine vollständigen technischen Daten hinterlegt.</p><a class="text-btn" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Modell bei 1000PS ansehen ↗</a>`}`,
+    button('park',x?'Meine Umbauten':'In meine Garage')+(m.profileOnly?button('garage','Modell wechseln','blk'):button('parts','Teile ansehen '+icon('arrow'),'blk')),'vehicle')
 }
+
 const facts=rows=>'<dl>'+rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v||'–')}</dd></div>`).join('')+'</dl>'
 function resetFilters(){
   filters={};q='';$('#filterText').value='';limit=12;sort='default';$('#order').value='default'
 }
-async function select(id,jump=false){
-  if(!MODELS.some(m=>m.id===id))return
+async function select(id,jump=false,config={}){
+  const bike=bikes.find(m=>m.id===id)
+  if(!bike)return
+  if(config.uid||fleet.get()){
+    const profile=fleet.activate(config.uid?config:null)
+    if(profile)cart=profile.items.map(x=>x.key)
+    else{
+      try{cart=JSON.parse(localStorage.getItem(sourceKey)||'[]').filter(k=>typeof k==='string')}catch{cart=[]}
+    }
+  }
+  year=bike.years.includes(config.year)?config.year:reference(id)
+  paintName=config.paint||''
+  indices=[]
   leaveTrial()
   stopEngine()
   const current=++req
@@ -146,25 +165,26 @@ async function select(id,jump=false){
   document.body.classList.remove('expanded')
   const m=M()
   const data=vehicles[id]
-  $('#specs').innerHTML=icon('info')+' Fahrzeugdaten <strong>'+String(data.ps).replace('.',',')+' PS</strong>'
+  $('#parkBike').disabled=true
+  $('#specs').innerHTML=icon('info')+' Fahrzeugdaten'+(data.ps?' <strong>'+String(data.ps).replace('.',',')+' PS</strong>':'')
   studio.classList.remove('paper','tour')
   for(const b of $$('#lineup button'))b.setAttribute('aria-pressed',b.dataset.bike===id)
-  bayPhoto()
+  fleet.update()
   document.title=m.b+' '+m.s+' – Teile und Zubehör | Passform'
   $('.backtype').textContent=m.s
   $('.make').textContent=m.b
-  $('h1').textContent=portraits[id]?bikeTitle(m):m.s
+  $('h1').textContent=modelName(m)
   $('h1').classList.toggle('wide',$('h1').textContent.length>7)
-  $('#modelLine').textContent=[m.n.match(/\(([^)]+)\)/)?.[1],KIND[m.k]].filter(Boolean).join('  ·  ')
+  $('#modelLine').textContent=[year,KIND[m.k]].filter(Boolean).join('  ·  ')
   recording.hidden=!mt()||$('.sound').getAttribute('aria-pressed')!=='true'
   if($('.sound').getAttribute('aria-pressed')!=='true'){
     $('.sound span').textContent=mt()?'Motor hören':'Sound aus'
     $('.sound').setAttribute('aria-label',mt()?'Motor hören und Sound einschalten':'Sound einschalten')
   }
   $('#mode').hidden=!mt()
-  studio.style.setProperty('--tint',mt()?'#9ecccc':BRANDS[m.b][0])
+  studio.style.setProperty('--tint',mt()?'#9ecccc':BRANDS[m.b]?.[0]||'#777')
   $('#view').hidden=true;$('#fitNote').hidden=true;$('#orbitTools').hidden=true
-  setupPhotos()
+  setupPhotos();bayPhoto();remember()
   $('#showing').textContent='Teile werden geladen …'
   $('#products').replaceChildren()
   $('#category').innerHTML=$('#rule').innerHTML=''
@@ -176,9 +196,9 @@ async function select(id,jump=false){
     cue('bike')
   }
   try{
-    const items=await P.load(id)
+    const items=m.profileOnly?[]:await P.load(id)
     if(req!==current)return
-    P.parts=items;badges();render();syncModel()
+    P.parts=items;badges();render();syncModel();$('#parkBike').disabled=false
   }catch(e){if(req===current)$('#groups').innerHTML='<p>Teile konnten nicht geladen werden.</p>'+button('retry','Erneut laden')}
 }
 function spots(positions){
@@ -187,13 +207,73 @@ function spots(positions){
 $('#spots').innerHTML=spots({bremse:[22,77],lenker:[60,29],sitzbank:[79,41],auspuff:[49,78]})
 let pictures=[]
 const rail=$('#rail'),alt=$('#alternative')
-function setupPhotos(){
-  const id=M().id
-  pictures=shots(id).map(v=>({...v,url:studioUrl(v),year:v.year||(v.page||vehicles[id].url).slice(-4)}))
-  if(mt())pictures.unshift({url:$('#real').src,original:true,year:'2024'})
-  rail.innerHTML=pictures.map((v,i)=>`<button data-frame="${i}" aria-label="Ansicht ${i+1} von ${pictures.length} · ${v.year}" aria-pressed="false"><img referrerpolicy="no-referrer" fetchpriority="${i?'low':'high'}" alt="" src="${esc(v.url)}" ${v.original?'class="masked"':''}></button>`).join('')
-  photo(0,false)
+function setupPhotos(angle='',position=0){
+  const id=M().id,choices=finishes(id,year)
+  activeFinish=choices.find(v=>v.name===paintName)||choices[0]
+  paintName=activeFinish?.name||''
+  const controls=$('#finishes')
+  controls.hidden=!choices.length||choices.length===1&&!activeFinish?.hex
+  controls.innerHTML=choices.map((v,i)=>`<button data-paint="${i}" style="--paint:${v.hex||'#777'}" title="${esc(v.name)}" aria-label="${esc(v.name)}" aria-pressed="${v===activeFinish}"></button>`).join('')+`<span>${esc(paintName)}</span>`
+  pictures=(activeFinish?.views||[]).map(v=>({...v,url:studioUrl(v),year:v.year||v.src.match(/^\d{4}/)?.[0]||vehicles[id].url.slice(-4)}))
+  const best=pictures.findIndex(p=>p.angle===angle)
+  if(angle&&best<0)say('Diese Farbe gibt es im Katalog nur aus einem anderen Blickwinkel.')
+  const selected=best<0?0:best
+  rail.innerHTML=pictures.map((v,i)=>`<button data-tone="${v.tone||''}" data-frame="${i}" aria-label="${esc(v.angle||'Ansicht '+(i+1))} · ${v.year}" aria-pressed="false"><img referrerpolicy="no-referrer" fetchpriority="${i===selected?'high':'low'}" alt="" src="${esc(v.url)}"></button>`).join('')
+  $('#spin').hidden=!rotation(id,year,paintName)
+  photo(selected,false)
+  if(position)spinTo(position)
 }
+function changePaint(index){
+  const choice=finishes(M().id,year)[index]
+  if(!choice||choice.name===paintName)return
+  const pos=spinFrame,angle=pictures[frame]?.angle
+  paintName=choice.name
+  setupPhotos(angle,pos)
+  bayPhoto();fleet.sync();remember();cue('move')
+  $('#finishes [aria-pressed=true]')?.focus({preventScroll:true})
+}
+function spinTo(position){
+  const pattern=rotation(M().id,year,paintName)
+  if(!pattern||is3D)return
+  const ticket=++spinTicket
+  spinFrame=((position-1+36)%36)+1
+  const img=new Image()
+  img.referrerPolicy='no-referrer'
+  img.alt=`${M().b} ${modelName(M())} · ${paintName} · 360°`
+  img.draggable=false
+  img.onload=()=>{
+    if(ticket!==spinTicket)return
+    img.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)
+    alt.replaceChildren(img)
+    $('#source').textContent=year+'  ·  Yamaha  ·  '+(spinFrame-1)*10+'°'
+  }
+  img.onerror=()=>{if(ticket===spinTicket){photo(frame,false);say('Drehansicht momentan nicht verfügbar.')}}
+  img.src=Array.isArray(pattern)?pattern[spinFrame-1]:pattern.replace('{index}',String(spinFrame).padStart(3,'0'))
+  $('#spin').setAttribute('aria-pressed','true')
+  $('#spinTools').hidden=false
+  rail.hidden=true
+}
+function stopSpin(){
+  spinTicket++;spinFrame=0
+  $('#spin').setAttribute('aria-pressed','false')
+  $('#spinTools').hidden=true
+}
+let drag
+alt.addEventListener('pointerdown',e=>{
+  if(!spinFrame)return
+  drag={x:e.clientX,n:spinFrame}
+  alt.setPointerCapture(e.pointerId)
+})
+alt.addEventListener('pointermove',e=>{
+  if(!drag||!spinFrame)return
+  const next=drag.n+Math.round((e.clientX-drag.x)/Math.max(9,alt.offsetWidth/36))
+  if((next-spinFrame)%36)spinTo(next)
+})
+alt.addEventListener('lostpointercapture',()=>drag=null)
+function remember(){
+  try{localStorage.setItem('passform.choice',JSON.stringify(current()))}catch{}
+}
+
 function validFrames(){
   return pictures.map((v,i)=>v.failed?-1:i).filter(i=>i>=0)
 }
@@ -220,11 +300,13 @@ function photo(n=frame,feedback=true){
   leaveTrial()
   const m=M()
   if(!pictures[n]||pictures[n].failed)n=validFrames()[0]??-1
+  stopSpin()
   const pic=pictures[n]
   studio.dataset.tone=pic?.tone||''
+  studio.classList.toggle('catalogReference',m.id.startsWith('garage'))
   is3D=false;frame=n;selected=null;stock=false
   studio.classList.remove('live','tour')
-  studio.classList.toggle('paper',!!pic&&!pic.original)
+  studio.classList.add('paper')
   $('#photo').hidden=!pic?.original
   $('#view').hidden=true;$('#orbitTools').hidden=true
   alt.hidden=!!pic?.original
@@ -234,6 +316,7 @@ function photo(n=frame,feedback=true){
   if(pic?.original)source.textContent='Foto · Chanokchon'
   else if(pic){
     const img=new Image()
+    img.dataset.make=pic.author||''
     img.alt=`${m.b} ${bikeTitle(m)} · ${pic.year} · Ansicht ${n+1}`
     img.referrerPolicy='no-referrer'
     img.decoding='async'
@@ -248,9 +331,9 @@ function photo(n=frame,feedback=true){
     }
     img.src=pic.url
     alt.append(img)
-    source.textContent=`${n+1} / ${pictures.length}   ·   ${pic.year}   ·   ${pic.author||'1000PS'}`
+    source.textContent=`${n+1} / ${pictures.length}   ·   ${Number(pic.year)!==year?'Referenzfoto ':''}${pic.year}   ·   ${pic.author||'1000PS'}`
   }else{
-    alt.innerHTML='<div class="missing">'+icon('cycle')+'Studiofoto nicht verfügbar</div>'
+    alt.innerHTML='<div class="missing">'+icon('cycle')+'Für diesen Jahrgang fehlt noch ein Studiofoto</div>'
     source.hidden=true
   }
   for(const b of rail.children)b.setAttribute('aria-pressed',Number(b.dataset.frame)===n)
@@ -263,7 +346,7 @@ let touch
 const stage=$('.stage')
 stage.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true})
 stage.addEventListener('touchend',e=>{
-  if(!touch||is3D||e.touches.length||validFrames().length<2)return
+  if(!touch||is3D||spinFrame||e.touches.length||validFrames().length<2)return
   const end=e.changedTouches[0],dx=end.clientX-touch.clientX,dy=end.clientY-touch.clientY
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.8)stepPhoto(dx<0?1:-1)
   touch=null
@@ -308,6 +391,7 @@ async function model(i=null){
   if(!mt())return
   if(!window.WebGL2RenderingContext){say('Dieses Gerät unterstützt kein WebGL 2.');return}
   const token=req
+  stopSpin();$('#source').hidden=false
   is3D=true;selected=i;stock=false
   $('#view').hidden=false;$('#photo').hidden=true;$('#orbitTools').hidden=false
   alt.hidden=true;studio.classList.remove('paper')
@@ -404,11 +488,11 @@ fitLayer.addEventListener('cancel',e=>{
   else leaveTrial()
 })
 function bayPhoto(){
-  const m=M(),label=esc(m.b+' '+(m.id==='mt07'?m.n:m.s))
+  const m=M(),label=esc(m.b+' '+modelName(m)+' · '+year)
   $('#benchBike').innerHTML=label+' '+icon('down')
   $('#catalogBike').innerHTML=label+' '+icon('down')
-  const src=vehicleImage(m.id)
-  $('#fitPhoto').classList.toggle('studioShot',!mt())
+  const view=picture(current()),src=view?photoSrc(view):''
+  $('#fitPhoto').classList.add('studioShot')
   $('#fitPhoto').innerHTML=src?`<img referrerpolicy="no-referrer" src="${esc(src)}" alt="">`:''
 }
 let results=[],variants=[]
@@ -527,7 +611,7 @@ function tile(i){
   const p=part(i),offers=prices(p),inBag=held(i)
   return `<article class="piece${inBag?' mounted':''}">
     <div class="piecePhoto">
-      <button class="openPhoto" data-product="${i}" aria-label="${esc(P.pname(p))}">${paint(p)}</button>
+      <button class="openPhoto" data-product="${i}" aria-label="${esc(P.pname(p))}">${paint(p)}${moreShots(p).length?`<span class="numPics">${icon('camera')} ${moreShots(p).length+1}</span>`:''}</button>
       ${fav(i)}${compareToggle(i)}
     </div>
     <div class="pieceText">
@@ -558,7 +642,8 @@ function resultsTop(){
 const includesGroup=p=>!group||getGroup(p.c)?.id===group
 function render(){
   const all=P.parts.map((_,i)=>row(i)).filter(({p})=>!P.NOCAT[st.model]?.includes(p.c))
-  $('#discover span').textContent=all.length?all.length+' Teile ansehen':'Teile entdecken'
+  $('#discover').dataset.act=M().profileOnly?'park':'parts'
+  $('#discover span').textContent=M().profileOnly?(fleet.get()?'Umbauten verwalten':'Motorrad speichern'):all.length?all.length+(all.length===1?' Teil ansehen':' Teile ansehen'):'Teile entdecken'
   const available=GROUPS.filter(g=>all.some(x=>g.c.includes(x.p.c)))
   const count=Object.entries(filters).filter(([,v])=>v&&v!=='all').length
 
@@ -604,6 +689,7 @@ function render(){
   $('#rule').innerHTML=category?`<details><summary>${icon('info')} Schweizer Regel für ${esc(names[category])} ${icon('down')}</summary>${rule(category)}</details>`:''
   $('#products').dataset.layout=layout
   $('#products').innerHTML=rows.slice(0,limit).map(({i})=>tile(i)).join('')||`<div class="empty"><h3>Keine Treffer</h3><p>Wähle eine andere Kategorie oder setze die Filter zurück.</p>${button('clear','Alle Teile anzeigen','blk')}</div>`
+  if(M().profileOnly)$('#products').innerHTML=`<div class="empty"><h3>Teile für ${esc(modelName(M()))} · ${year}</h3><p>Für dieses Baujahr haben wir noch keine bestätigten Artikel. Eigene Umbauten kannst du in deiner Garage eintragen.</p>${button('park','Mein Motorrad')+button('search','Alle Teile durchsuchen')}</div>`
   $('#more').hidden=rows.length<=limit
   $('#more').firstChild.textContent='Weitere '+Math.min(12,rows.length-limit)+' Teile laden '
 }
@@ -621,6 +707,53 @@ function filter(){
     ${mt()?`<label class="checkbox"><input id="visible" type="checkbox" ${filters.visible?'checked':''}> Mit sichtbarer 3D-Vorschau</label>`:''}
   </div>`,button('filterOff','Zurücksetzen')+button('apply','Ergebnisse zeigen '+icon('east'),'blk'))
 }
+const itemShots=p=>byPage[p.url]?.[0]===p.img?byPage[p.url][1]:additional[p.img]
+const moreShots=p=>itemShots(p)||seriesPhotos[p.img]||[]
+function detailGallery(p){
+  const urls=[p.img,...moreShots(p)].filter(src=>photoUrl({img:src}))
+  if(urls.length<2)return ''
+  return `<div class="articleFrames" role="group" aria-label="Produktbilder">${urls.map((src,i)=>`<button data-pic="${i}" aria-label="Bild ${i+1} von ${urls.length}" aria-pressed="${!i}">${paint({...p,img:src})}</button>`).join('')}</div>${!itemShots(p)?'<small>Beispielbilder der Produktserie. Halter und Lieferumfang können je nach Modell abweichen.</small>':''}`
+}
+function bindGallery(){
+  const gallery=$('.articleFrames')
+  if(!gallery)return
+  const visual=$('#drawer .visual')
+  const buttons=[...gallery.querySelectorAll('button')]
+  function change(b){
+    if(!b||b.hidden)return
+    for(const x of buttons)x.setAttribute('aria-pressed',x===b)
+    const img=b.querySelector('img')
+    const copy=document.createElement('div')
+    copy.className='asset'
+    copy.innerHTML=`<span>Foto nicht verfügbar</span><img data-src="${esc(img.dataset.src)}" alt="${esc(img.alt)}" decoding="async" referrerpolicy="no-referrer">`
+    visual.querySelector('.asset').replaceWith(copy)
+    if(gallery.scrollWidth>gallery.clientWidth)gallery.scrollLeft=b.offsetLeft-(gallery.clientWidth-b.offsetWidth)/2
+    cue('move')
+  }
+  const step=d=>{
+    const list=buttons.filter(x=>!x.hidden)
+    const at=list.indexOf(gallery.querySelector('[aria-pressed=true]'))
+    if(list.length)change(list[(at+d+list.length)%list.length])
+  }
+  gallery.onclick=e=>change(e.target.closest('[data-pic]'))
+  gallery.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+    e.preventDefault()
+    step(e.key==='ArrowRight'?1:-1)
+    gallery.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+  }
+  gallery.addEventListener('error',e=>{
+    const b=e.target.closest('[data-pic]')
+    if(!b)return
+    b.hidden=true
+    if(b.getAttribute('aria-pressed')==='true')step(1)
+    gallery.hidden=buttons.filter(x=>!x.hidden).length<2
+  },true)
+  let x
+  visual.ontouchstart=e=>{x=e.touches[0]?.clientX}
+  visual.ontouchend=e=>{const diff=e.changedTouches[0]?.clientX-x;if(Math.abs(diff)>55)step(diff>0?-1:1)}
+}
+
 function details(i,back=null){
   const p=part(i)
   if(!p)return
@@ -630,11 +763,12 @@ function details(i,back=null){
     <strong>${a.l&&a.l!=='CH'&&!a.z?'≈ ':''}${chf(a.t)}<small>${a.cur&&a.cur!=='CHF'?esc(a.o):''}</small></strong>
     ${a.url?`<a class="shop" href="${esc(a.url)}" target="_blank" rel="noopener nofollow" aria-label="Zu ${esc(a.n)}">${icon('external')}</a>`:''}</div>`).join('')
   draw(names[p.c],`<div class="detail">
-    <div class="visual">${paint(p)}${fav(i)}</div>
+    <div class="visual">${paint(p)}${fav(i)}</div>${detailGallery(p)}
     <div class="meta"><span>${esc(p.br)}</span>${tag(i)}</div>
     <h3>${esc(p.n)}</h3><p>${esc(p.t||'')}</p>
     <div class="inline"><strong>${pr.length>1?'ab ':''}${money(p)}</strong>${compareToggle(i)}</div>
     ${m?`<div class="fit-info">${icon(m.visible?'cube':'info')}<span><b>${m.uncertain?'Passform offen':m.visible?'Vereinfachte 3D-Vorschau':'Von aussen nicht sichtbar'}</b> ${esc(m.note)}</span></div>`:''}
+    <section id="compatible"><h4>Kompatible Motorräder</h4><p>Modellzuordnungen werden geladen …</p></section>
     <section class="effectDetail"><div class="effectHead"><b>Motorleistung</b><small>Serie · ${String(vehicles[M().id].ps).replace('.',',')} PS</small></div>
       ${impact(M().id,p)}
     </section>
@@ -647,6 +781,7 @@ function details(i,back=null){
     ${rule(p.c)}</details>
     <details><summary>Weitere Shops ${icon('down')}</summary>${P.CMP.map(([n,u])=>`<a target="_blank" rel="noopener nofollow" href="${esc(u+encodeURIComponent(P.qstr(p,M())))}">${esc(n)} ↗</a>`).join(' ')}</details>
   </div>`,previewButton(i)+add(i),'details',back)
+  bindGallery();compatibility(p)
 }
 function badges(){
   indices=P.parts.map((_,i)=>i).filter(i=>cart.includes(key(i)))
@@ -663,7 +798,8 @@ function updateCart(i,origin){
     if(replace!=null)cart=cart.filter(v=>v!==key(replace))
     cart.push(k)
   }
-  try{localStorage.setItem(sourceKey,JSON.stringify(cart))}catch{say('Diese Auswahl bleibt nur im aktuellen Tab.')}
+  if(fleet.get()){badges();fleet.sync()}
+  else try{localStorage.setItem(sourceKey,JSON.stringify(cart))}catch{say('Diese Auswahl bleibt nur im aktuellen Tab.')}
   cue(has?'remove':'add');badges();render()
   if(!reduce.matches)$('#bag svg').animate([{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],290)
   if(has&&selected===i)selected=null
@@ -689,7 +825,7 @@ function basket(){
   const problems=[]
   if(indices.filter(i=>mapping(i)?.originalGrip).length>1)problems.push('Die Evotech-Spiegel setzen Originalgriffe voraus.')
   if(indices.some(i=>mapping(i)?.variant==='blaze')&&indices.some(i=>mapping(i)?.slot==='exhaust'))problems.push('Abstand zwischen BLAZE-Taschen und Auspuff prüfen.')
-  draw('Warenkorb',`<h3>${esc(M().b+' '+M().n)}</h3>`+(indices.length?indices.map(i=>`<div class="basket-item">
+  draw('Warenkorb',`<h3>${esc(fleet.get()?.name||M().b+' '+modelName(M()))} · ${year}</h3>`+button('park',fleet.get()?'Meine Umbauten':'In meine Garage','text-btn')+(indices.length?indices.map(i=>`<div class="basket-item">
     <button data-product="${i}">${paint(part(i))}</button>
     <div><button data-product="${i}">${esc(P.pname(part(i)))}</button>${tag(i)}
     <strong>${money(part(i))}</strong>
@@ -776,10 +912,65 @@ async function readLink(){
     P.saved=rows;badges();render();saved()
   }
 }
+// Match supplier items, keeping the shop's actual variant in the URL.
+function articleId(p){
+  if(!p.url)return ''
+  try{
+    const url=new URL(p.url)
+    if(url.hostname.endsWith('.louis-moto.ch')&&url.searchParams.has('filter_article_number'))url.searchParams.delete('filter_bike_id')
+    if(url.hostname.endsWith('sc-project.com')||url.hostname.includes('ebay.'))return p.br+'|'+p.c+'|'+p.img+'|'+p.t
+    url.hash=''
+    return p.br+'|'+p.c+'|'+url.href
+  }catch{return ''}
+}
+async function catalog(){
+  if(!searchCache)searchCache=(async()=>{
+    const rows=[],byItem=new Map(),queue=MODELS.slice()
+    let incomplete=false
+    async function batch(){
+      while(queue.length){
+        const m=queue.shift()
+        let entries
+        try{entries=await P.load(m.id)}catch{incomplete=true;continue}
+        for(const p of entries){
+          const item=articleId(p),k=pkey(m.id,p)
+          const row={m,p,k,item,title:normalize([m.b,m.n,p.br,p.n,p.t,names[p.c]].join(' '))}
+          rows.push(row)
+          if(!item||!p.fit?.includes(m.id))continue
+          if(!byItem.has(item))byItem.set(item,new Map())
+          byItem.get(item).set(m.id,row)
+        }
+      }
+    }
+    await Promise.all(Array.from({length:6},batch))
+    rows.sort((a,b)=>a.p.n.localeCompare(b.p.n,'de'))
+    if(incomplete)searchCache=null
+    return {rows,byItem,incomplete}
+  })()
+  return searchCache
+}
+async function compatibility(p){
+  const region=$('#compatible')
+  const currentId=M().id
+  const {byItem,incomplete}=await catalog()
+  if(!region?.isConnected)return
+  const list=[...byItem.get(articleId(p))?.values()||[]].sort((a,b)=>Number(b.m.id===currentId)-Number(a.m.id===currentId)||a.m.n.localeCompare(b.m.n))
+  const links=list.map(({m,k})=>{
+    const active=m.id===currentId
+    const unsure=equipment.get(k)?.uncertain
+    return `<button class="fitBike" data-match="${esc(k)}" ${active?'disabled':''}>
+      ${icon(unsure?'info':'cycle')}<span>${esc(m.b+' '+m.n)}
+      <small>${unsure?'Passform offen':active?'Aktuelle Modellreihe':'Im Katalog zugeordnet'}</small></span>${active?'':icon('arrow')}</button>`
+  }).join('')
+  region.innerHTML=`<h4>Kompatible Motorräder ${list.length?'· '+list.length:''}</h4>
+    ${links||'<p>Keine eindeutige Artikelzuordnung vorhanden.</p>'}
+    <small>${incomplete?'Katalog teilweise geladen. ':''}Die Liste zeigt Modellreihen zum selben Shopartikel. Baujahr, Ausführung und Freigabe beim Anbieter prüfen.</small>`
+}
+
 async function search(ai=false,initial=''){
   draw(ai?'KI-Teilefinder':'Suche',`<label class="field">${icon(ai?'spark':'search')}<input id="query" type="search" maxlength="240" value="${esc(initial)}" placeholder="${ai?'Was möchtest du verändern?':'Motorrad, Artikel oder Hersteller'}"></label>
     ${ai?`<p>${esc(M().b+' '+M().s)} · Die KI erkennt deinen Teilewunsch direkt auf dem Gerät. Passform und Zulassung bitte separat prüfen.</p>
-      <div class="ideas">${['Weniger Wind auf der Autobahn','Mehr Platz für Gepäck','Auspuff aus Titan'].map(t=>button('idea',t)).join('')}</div>`:'<p>Suche über alle Modelle und Artikel.</p>'}
+      <div class="ideas">${['Weniger Wind auf der Autobahn','Mehr Platz für Gepäck','Auspuff aus Titan'].map(t=>button('idea',t)).join('')}</div>`:'<p>Marke, Modell, Produkt oder Artikelnummer suchen.</p>'}
     <div id="hits" aria-live="polite"></div>`,'',ai?'ai-panel':'global')
   const input=$('#query'),hits=$('#hits')
   input.focus()
@@ -797,14 +988,22 @@ async function search(ai=false,initial=''){
         found=r.indices.map(i=>({m:M(),p:candidates[i]}))
         if(found.length)html='<h4>'+esc(r.label)+'</h4>'
       }else{
-        html=MODELS.filter(m=>normalize(m.b+m.n).includes(needle)).slice(0,5).map(m=>`<button data-bike="${m.id}" class="entry"><b>${esc(m.b+' '+m.n)}</b>${icon('cycle')}</button>`).join('')
+        html=[...new Map(bikes.filter(m=>normalize(m.b+m.n).includes(needle)).map(m=>[m.b+modelName(m),m])).values()].slice(0,5).map(m=>`<button data-search-model="${m.id}" class="entry"><b>${esc(m.b+' '+modelName(m))}</b>${icon('cycle')}</button>`).join('')
         hits.innerHTML=html+'<p>Artikel werden gesucht …</p>'
-        if(!searchCache)searchCache=Promise.all(MODELS.map(async m=>(await P.load(m.id).catch(()=>[])).map(p=>({m,p,title:normalize(m.b+m.s+p.br+p.n+p.t+names[p.c])})))).then(d=>d.flat())
         const terms=raw.split(/\s+/).map(normalize)
-        found=(await searchCache).filter(r=>terms.every(t=>r.title.includes(t))).sort((a,b)=>Number(b.m.id===M().id)-Number(a.m.id===M().id)).slice(0,50)
+        const {rows,byItem}=await catalog()
+        const matches=rows.filter(r=>terms.every(t=>r.title.includes(t))).sort((a,b)=>Number(b.m.id===M().id)-Number(a.m.id===M().id))
+        const seen=new Set()
+        for(const row of matches){
+          const key=row.item||row.k
+          if(seen.has(key))continue
+          seen.add(key)
+          found.push({...row,count:byItem.get(key)?.size||1})
+          if(found.length===60)break
+        }
       }
       if(id!==seq||!hits.isConnected)return
-      hits.innerHTML=html+found.map(({p,m})=>`<button class="entry" data-key="${esc(pkey(m.id,p))}">${paint(p)}<span><small>${esc(m.b+' '+m.n)}</small><b>${esc(P.pname(p))}</b></span><strong>${money(p)}</strong></button>`).join('')||'<p>Kein eindeutiger Treffer. Probiere einen anderen Suchbegriff.</p>'
+      hits.innerHTML=html+found.map(({p,m,count})=>`<button class="entry" data-key="${esc(pkey(m.id,p))}">${paint(p)}<span><small>${count>1?count+' Modellreihen · ':''}${esc(m.b+' '+m.n)}</small><b>${esc(P.pname(p))}</b></span><strong>${money(p)}</strong></button>`).join('')||'<p>Kein eindeutiger Treffer. Probiere einen anderen Suchbegriff.</p>'
     }catch{hits.textContent='Die Suche ist momentan nicht verfügbar.'}
   }
   input.oninput=()=>{clearTimeout(timeout);timeout=setTimeout(results,140)}
@@ -824,6 +1023,8 @@ function showGroups(expanded){
   control.setAttribute('aria-label',expanded?'Kategorien einklappen':'Alle Kategorien einblenden')
 }
 const actions={
+  fleet:fleet.overview,park:fleet.park,saveBike:()=>fleet.saveNew(),
+  spin:()=>spinFrame?photo(frame):spinTo(1),spinLeft:()=>spinTo(spinFrame-1),spinRight:()=>spinTo(spinFrame+1),
   toggleGroups:b=>showGroups(b.getAttribute('aria-expanded')!=='true'),
   previousPart:()=>stepVariant(-1),nextPart:()=>stepVariant(1),
   before:()=>{prior=true;showTrial()},after:()=>{prior=false;showTrial()},
@@ -831,8 +1032,8 @@ const actions={
   cancelTrial:leaveTrial,
   enlarge:()=>enlargeBay(!bay.classList.contains('zoomed')),
   garage,specs,saved,compare,filter,close,bag:basket,parts:toCatalog,search:()=>search(),ai:()=>search(true),print:()=>{close();P.printCheck()},
-  back:()=>previous?.(),retry:()=>select(st.model),
-  menu:()=>draw('Menü','<div class="menu-list">'+button('garage','Modell wechseln')+button('parts','Teilekatalog')+button('guide','Ratgeber')+button('ai','KI-Teilefinder')+button('saved','Merkliste')+button('bag','Warenkorb')+'</div>'),
+  back:()=>previous?.(),retry:()=>select(st.model,false,fleet.get()||current()),
+  menu:()=>draw('Menü','<div class="menu-list">'+button('fleet','Meine Garage')+button('garage','Modell wechseln')+button('search','Produkt suchen')+button('parts','Teilekatalog')+button('guide','Ratgeber')+button('ai','KI-Teilefinder')+button('saved','Merkliste')+button('bag','Warenkorb')+'</div>'),
   guide:()=>{close();$('#ratgeber').scrollIntoView()},
   idea:b=>{$('#query').value=b.textContent;$('#query').dispatchEvent(new Event('input'))},
   clear:()=>{group=category='';resetFilters();render()},
@@ -847,12 +1048,12 @@ const actions={
   copy:()=>share(true),share:()=>share(false),
   empty:()=>{if(confirm('Alle gemerkten Teile entfernen?')){P.saved=[];badges();render();saved()}},
   credit:()=>draw('Bild und Ton',`<h3>Studioansichten</h3>
-    <p>${esc(vehicles[M().id].model)} · ${[...new Set([vehicles[M().id].url,...shots(M().id).map(v=>v.page).filter(Boolean)])].map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${u.includes('honda.co.uk')?'Honda':'1000PS '+u.slice(-4)} ↗</a>`).join(' · ')}</p>
-    <p>Die Modellgalerien zeigen unterschiedliche Blickwinkel und Farbvarianten. Die Aufnahmen stammen aus den verlinkten Modellkatalogen. Rechte bei den jeweiligen Rechteinhabern.</p>
+    <p>${esc(vehicles[M().id].model)} · ${[...new Set([vehicles[M().id].url,activeFinish?.source,...shots(M().id).map(v=>v.page).filter(Boolean)])].filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${u.includes('totalmotorcycle.com')?'Total Motorcycle':u.includes('motorcyclistonline.com')?'Motorcyclist':u.includes('honda.co.uk')?'Honda':u.includes('yamaha-motor.eu')?'Yamaha':'1000PS '+u.slice(-4)} ↗</a>`).join(' · ')}</p>
+    <p>Die Modellgalerien zeigen unterschiedliche Blickwinkel und Farbvarianten. Die angezeigte Jahreszahl am Bild bezeichnet die Aufnahme für dieses Modelljahr. Farbpunkte und Farbnamen können vom Lack und der Werksbezeichnung abweichen. Die Aufnahmen stammen aus den verlinkten Modellkatalogen. Rechte bei den jeweiligen Rechteinhabern.</p>
     <h3>Weitere Fotos im Projekt</h3>${shotCredits}
     <p>Fotos über Wikimedia Commons. Die Originaldateien bleiben unverändert. Je nach Bildschirm siehst du Ausschnitte. Farbe und Ausstattung können abweichen.</p>
     <h3>Yamaha MT-09 · 2024</h3>
-    <p>Foto von <a href="https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg" target="_blank" rel="noopener">Chanokchon, Wikimedia Commons</a>. Passform hat das Foto mit einer SVG-Maske freigestellt und ergänzt es durch vier separate Aufnahmen. Foto und Freistellung sind unter <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> verfügbar.</p>
+    <p>Foto von <a href="https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg" target="_blank" rel="noopener">Chanokchon, Wikimedia Commons</a>. Passform hat das Foto mit einer SVG-Maske freigestellt und bewahrt es im Projekt auf. Foto und Freistellung sind unter <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> verfügbar.</p>
     <p>Das 3D-Modell und die Zubehörformen sind vereinfachte Eigenkonstruktionen. Die Darstellung belegt weder Passgenauigkeit noch Zulassung.</p>
     <h3>Tonaufnahmen</h3>
     <p><a href="https://freesound.org/people/richwise/sounds/429491/" target="_blank" rel="noopener">MT-09 auf der Rennstrecke</a> von richwise, veröffentlicht 2018. Das Motorrad gehört zu einer früheren Generation. Auspuff und genaues Modelljahr sind unbekannt. Die Aufnahme bleibt bei jedem Umbau gleich.</p>
@@ -889,19 +1090,19 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
   const d=b.dataset
+  if(d.searchModel){garage(false,bikes.find(m=>m.id===d.searchModel));return}
+  if(d.paint!=null){changePaint(Number(d.paint));return}
+  if(d.match){openKey(d.match,previous);return}
   if(d.try!=null){tryOn(+d.try);return}
   if(d.drop){delete filters[d.drop];limit=12;render();resultsTop();return}
-  if(d.act==='garage'&&fitLayer.open)leaveTrial()
+  if(['garage','fleet'].includes(d.act)&&fitLayer.open)leaveTrial()
   if(d.act){
     if(actions[d.act])actions[d.act](b)
     else if(d.act.startsWith('remove-'))updateCart(+d.act.slice(7),'basket')
     else if(d.act.startsWith('forget-')){P.saved=P.saved.filter(x=>x.k!==d.act.slice(7));badges();render();saved()}
     else if(d.act.startsWith('focus-')){close();window.scrollTo(0,0);model(+d.act.slice(6))}
   }else if(d.bike){
-    close();expand(false)
-    history.replaceState(null,'','#garage')
-    select(d.bike,true)
-    if(b.closest('#lineup'))$('.swap').focus({preventScroll:true})
+    garage(false,bikes.find(m=>m.id===d.bike))
   }
   else if(d.step!=null){
     vm?.reset()
@@ -947,5 +1148,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(bay.classList.contains('zoomed'))enlargeBay(false);else if(trial!=null)leaveTrial();else expand(false)}
 })
 window.addEventListener('hashchange',readLink)
-select(st.model).then(readLink)
+let initial=fleet.get()
+if(!initial)try{initial=JSON.parse(localStorage.getItem('passform.choice'))}catch{}
+if(!bikes.some(m=>m.id===initial?.id))initial={id:st.model}
+select(initial.id,false,initial).then(readLink)
 scroll()

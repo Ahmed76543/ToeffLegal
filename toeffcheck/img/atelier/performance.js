@@ -40,8 +40,11 @@ function assess(model,p){
 export function powerLabel(id,p){return esc(assess(id,p).summary)}
 const metric=(key,value,unit)=>`<div><small>${key}</small><b>${value} <span>${unit}</span></b></div>`
 export function dashboard(id){
-  const v=vehicles[id]
-  return `<div class="specNumbers">${metric('Leistung',fmt(v.ps,2),'PS')}${metric('Drehmoment',fmt(v.nm,2),'Nm')}${metric('Hubraum',fmt(v.cc,1),'cm³')}</div>`
+  const v=vehicles[id],max=Math.ceil(Math.max(v.rpm||0,v.torqueRpm||0)/2000)*2000
+  const bar=(rpm,label)=>rpm?`<div class="meter"><div><span>${label}</span><b>${fmt(rpm)} U/min</b></div><div class="meterLine"><i style="width:${100*rpm/max}%"></i></div></div>`:''
+  return `<div class="specNumbers">${metric('Leistung',fmt(v.ps,2),'PS')}${metric('Drehmoment',v.nm?fmt(v.nm,2):'–','Nm')}${metric('Hubraum',fmt(v.cc,1),'cm³')}</div>
+    ${max?`<div class="meters">${bar(v.rpm,'Max. Leistung')}${bar(v.torqueRpm,'Max. Drehmoment')}</div>`:''}
+    <div class="cockpitFoot">${[v.cylinders&&v.cylinders+' Zyl.',v.gears&&v.gears+' Gänge',v.weight&&fmt(v.weight)+' kg fahrbereit',v.weight&&fmt(v.ps/v.weight,2)+' PS/kg'].filter(Boolean).map(t=>`<span>${t}</span>`).join('')}</div>`
 }
 export function technical(m,kind,facts){
   const v=vehicles[m.id]
