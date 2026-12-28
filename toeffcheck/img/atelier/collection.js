@@ -53,13 +53,14 @@ export function rotation(id,year,name){
   const pattern=spin[id]?.[ref]?.[name]
   if(!pattern)return
   const author=official[id][ref].find(p=>p.name===name)?.author||'Yamaha'
-  const count=Array.isArray(pattern)?pattern.length:author==='Suzuki'?20:36
-  function url(i){
+  const heights=typeof pattern==='string'&&pattern.includes('{row}')?3:1
+  const count=Array.isArray(pattern)?pattern.length:author==='Suzuki'||heights>1?20:36
+  function url(i,row=0){
     if(Array.isArray(pattern))return pattern[i]
-    return pattern.replace('{index}',String(i+1).padStart(3,'0')).replace('{nn}',String(i+1).padStart(2,'0')).replace('{offset}',i*1100)
+    return pattern.replace('{index}',String(i+1).padStart(3,'0')).replace('{nn}',String(i+1).padStart(2,'0')).replace('{offset}',i*1100).replace('{row}',row).replace('{zero}',i)
   }
   if(url(0)===url(1))return
-  return {year:Number(ref),author,count,url}
+  return {year:Number(ref),author,count,url,heights}
 }
 function hasSpin(id,y){
   return !!official[id]?.[studioYear(id,y)]?.some(p=>rotation(id,y,p.name))

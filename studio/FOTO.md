@@ -32,12 +32,18 @@ Im Projekt liegen auch die folgenden unveränderten Originaldateien aus Wikimedi
 
 ## Drehansichten und Webmodell
 
-Die Herstelleransichten bleiben externe Ressourcen. Die Modellseiten stehen bei jeder Farbe in `paint.js` und `rotations.js`. Die Bildnummer läuft bei Yamaha, Honda und Suzuki ab 1. Triumph liefert 36 Ansichten als Ausschnitte einer Herstellerdatei. Honda Japan bezeichnet die undatierten Ansichten als Computergrafik. Das Jahr 0 ist hier nur eine interne Kennung. Innerhalb einer Modellreihe sind abweichende Bildjahre als Referenz zu kennzeichnen. Eine Bildreferenz begründet keine Passform.
+Die Herstelleransichten bleiben externe Ressourcen. Bei Kawasaki stammen die Ansichten aus der australischen Modellübersicht von 2026. Die Bildnummern beginnen bei 0 und laufen je Kamerahöhe bis 19. Bildquellen mit dem Hinweis AU sind Referenzen für die dort angebotene Variante. Eine Drehung wird nur auf ausdrückliche Auswahl abgespielt und beim Verlassen der Ansicht gestoppt. Die Modellseiten stehen bei jeder Farbe in `paint.js` und `rotations.js`. Die Bildnummer läuft bei Yamaha, Honda und Suzuki ab 1. Triumph liefert 36 Ansichten als Ausschnitte einer Herstellerdatei. Honda Japan bezeichnet die undatierten Ansichten als Computergrafik. Das Jahr 0 ist hier nur eine interne Kennung. Innerhalb einer Modellreihe sind abweichende Bildjahre als Referenz zu kennzeichnen. Eine Bildreferenz begründet keine Passform.
 
-Die MT-09 nutzt den Webexport aus `studio/opus/models/MT09_2024_WEB.glb` im Stand des ersten Gesamtmodells. Die Arbeitsdateien, internen Referenzbilder und Blender-Caches bleiben getrennt vom Webexport. Geometrie und Anbauteile sind Annäherungen. Nach einem neuen Export die Geometrie mit `node tests/studio.mjs` und die Materialien im WebGL-Viewer prüfen.
+Die MT-09 nutzt den Webexport aus `studio/opus/models/MT09_2024_WEB.glb` sowie die separaten Exporte für Mobile und Ultra aus dem Arbeitsstand vom 23. Dezember 2026. Die Arbeitsdateien, internen Referenzbilder und Blender-Caches bleiben getrennt vom Webexport. Geometrie und Anbauteile sind Annäherungen. Nach einem neuen Export die Geometrie mit `node tests/studio.mjs` und die Materialien im WebGL-Viewer prüfen.
 
 ## Originalteilenummern
 
 Das separate Nachschlagewerk in `img/atelier/oem` verknüpft eine Modell-ID und genau ein Baujahr mit einem Herstellerkatalog. Jede Baugruppe enthält die URL der Zeichnung oder der PDF-Seite, die Teilenummer, die Bezeichnung aus dem Katalog und die Positionsnummer. Die Verweise stammen aus den MTN-Modellkatalogen bei Bike Parts Yam und den KTM-Ersatzteilkatalogen bei KTMShop.se. Eine Nummer erscheint pro Modelljahr einmal, auch wenn sie in mehreren Zeichnungen vorkommt. Bestimmte Bestellnummern unterscheiden sich nur in Farbe oder Ausführung.
 
 Die Listen dienen dem Nachschlagen. Sie enthalten keine Preis-, Liefer-, Leistungs- oder Zulassungszusagen und keine zusätzlichen 3D-Modelle. Zubehör und SEO-Daten werden weiterhin aus ihren bisherigen Quellen erzeugt. Vor neuen Einträgen die Katalogvariante und den Umfang prüfen und `node tests/garage.mjs` ausführen. Vor einer Veröffentlichung die Nutzungsrechte an Bildern, Daten und Einbettungen klären.
+
+## Farben und Detailstufen der MT-09
+
+Die drei Webmodelle laden auf Abruf. Bei aktiviertem Datensparen oder bis 760 Pixel Bildschirmbreite startet die mobile Version. Die grosse Version Ultra wird nur auf Wunsch geladen. Die Werte in `img/studio/finish.js` stammen aus `studio/opus/data/color_variants.json` und sind anhand der Herstellerbilder geschätzt. Sie gelten für sieben benannte Materialien. Die Farben sind keine verbindlichen Lackcodes. Die Exporte stammen aus verschiedenen Arbeitsschritten. Die Qualitätsmessungen des Blender-Mastermodells gelten nicht automatisch für die reduzierten Webdateien.
+
+Die Originalteilsuche nutzt deutsche Suchbegriffe zusätzlich zu den Katalogbezeichnungen. Der Vergleich zeigt nur identische Nummern innerhalb desselben Herstellers. Fehlende Treffer bedeuten, dass es im jeweiligen Index keinen passenden Eintrag gibt. Die Kataloge sind unvollständig.

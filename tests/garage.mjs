@@ -74,9 +74,22 @@ for(const m of bikes)for(const y of m.years){
       assert.equal(new URL(url).protocol,'https:')
       assert(!url.includes('{')&&!url.includes('undefined'),url)
     }
+    if(s.heights>1){
+      assert.equal(s.heights,3)
+      for(let row=1;row<s.heights;row++)for(let col=0;col<s.count;col++){
+        const url=s.url(col,row)
+        assert(!urls.has(url)&&!url.includes('{'))
+        assert.equal(new URL(url).hostname,'content2.kawasaki.com')
+        urls.add(url)
+      }
+      assert.equal(urls.size,s.count*s.heights)
+    }
     frames.add(s.url(0))
   }
 }
+const kawasaki=rotation('garage1507y2026',2026,'Candy Lime Green')
+assert.equal(kawasaki.heights,3)
+assert.match(kawasaki.url(19,2),/2_19\.jpg$/)
 assert.equal(rotation('mt09',2024,paint[0].name).count,36)
 assert.equal(rotation('gsx8s',2025,finishes('gsx8s',2025)[0].name).count,20)
 assert.ok(rotation('garage7490y2014',2015,'Deep Armor').url(35).includes('036.jpg'))

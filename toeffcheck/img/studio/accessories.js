@@ -661,9 +661,10 @@ export function equip(bike, items = []) {
       case 'frameSlider': {
         const front=slot==='frontSlider', rear=slot==='rearSlider';
         const x=front?1430:rear?0:969, y=front?300:rear?315:495;
-        const z=front?133:rear?157:184;
         const r=({grind:26,gsg:25,sw:24,r19:35,street:31,tracer:36})[v]||30;
         for(const d of sides){
+          // Axle end faces in the refined MT-09 export, in millimetres.
+          const z=rear?(d>0?147.1:150.5):front?(d<0?124.3:133):184;
           const at=k=>[x,y,(k+z)*d];
           const l=front||rear?47:112;
           rod(metal,at(-18),at(l-26),r*.54,r*.66);

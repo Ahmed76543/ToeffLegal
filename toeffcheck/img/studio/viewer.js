@@ -1,4 +1,5 @@
 import * as T from './lib/three.module.min.js'
+import {paintBike} from './finish.js'
 import {GLTFLoader} from './lib/GLTFLoader.js'
 // Radiance RGBE, equirectangular 1K scanlines from Studio Small 09 (Poly Haven, CC0).
 // Decode the one supported local format directly into a half-float texture.
@@ -45,8 +46,6 @@ const surfaces={
 }
 function detail(node){
   const m=node.material
-  if(m.name==='graphite'){m.clearcoat=.68;m.clearcoatRoughness=.12}
-  if(m.name==='rim'||m.name==='stripe')m.color.multiplyScalar(.83)
   if(m.name==='lcd'||m.name==='lens')m.roughness=.16
   node.castShadow=true;node.receiveShadow=true
   if(!node.geometry.hasAttribute('color'))return
@@ -149,7 +148,6 @@ function contact(scene) {
     g.addColorStop(0,'rgba(0,0,0,'+opacity+')');g.addColorStop(.39,'rgba(0,0,0,'+opacity*.66+')');g.addColorStop(1,'rgba(0,0,0,0)')
     c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
   }
-  shade(195,91,13,4,.72)
   shade(251,120,244,98,.19);shade(250,128,202,58,.27)
   for(const x of [142,370]){
     shade(x,128,54,25,.49);shade(x,128,29,17,1);shade(x,128,18,9,1)
@@ -163,7 +161,16 @@ export async function createViewer(view,choose,turn){
   const canvas=document.createElement('canvas')
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'})
   if(!context)throw Error('WebGL 2')
-  const gltf=new GLTFLoader().loadAsync(new URL('./mt09.glb',import.meta.url).href)
+  const files={mobile:'mt09-mobile.glb',high:'mt09.glb',ultra:'mt09-ultra.glb'}
+  const compact=navigator.connection?.saveData||matchMedia('(max-width: 760px)').matches
+  let level=compact?'mobile':'high',pending=false,paint='Midnight Cyan',fitted=[]
+  async function loadBike(key){
+    const asset=await new GLTFLoader().loadAsync(new URL(files[key],import.meta.url).href)
+    const root=asset.scene
+    root.traverse(node=>{if(node.isMesh)detail(node)})
+    return root
+  }
+  const gltf=loadBike(level)
   const environment=studioMap().catch(()=>null)
   const renderer=new T.WebGLRenderer({canvas,context,antialias:true,alpha:true})
   renderer.toneMapping=T.NeutralToneMapping
@@ -174,7 +181,7 @@ export async function createViewer(view,choose,turn){
   renderer.shadowMap.needsUpdate=true
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(20,1,.04,22)
   const pmrem=new T.PMREMGenerator(renderer)
-  const [hdr,asset]=await Promise.all([environment,gltf])
+  const [hdr,initialBike]=await Promise.all([environment,gltf])
   if(hdr){
     scene.environment=pmrem.fromEquirectangular(hdr).texture
     scene.environmentRotation.y=.58
@@ -207,8 +214,25 @@ export async function createViewer(view,choose,turn){
   scene.add(new T.HemisphereLight(0xf2f6ff,0xe9dfd6,.31))
   light(0xf4fbff,1.25,1.3,-3.8,.78)
   contact(scene)
-  const bike=asset.scene
-  bike.traverse(node=>{if(node.isMesh)detail(node)})
+  let bike=initialBike
+  paintBike(bike,paint)
+  function release(root){
+    equip(root,[])
+    const textures=new Set(),materials=new Set()
+    root.traverse(node=>{
+      if(!node.isMesh)return
+      node.geometry.dispose()
+      materials.add(node.material)
+    })
+    for(const material of materials){
+      for(const x of Object.values(material))if(x?.isTexture)textures.add(x)
+      material.dispose()
+    }
+    for(const texture of textures){
+      texture.dispose()
+      texture.image?.close?.()
+    }
+  }
   scene.add(bike)
   view.prepend(canvas)
   const markers=view.querySelector('#markers')
@@ -301,7 +325,32 @@ export async function createViewer(view,choose,turn){
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){angle+=(e.key==='ArrowRight'?-1:1)*.42;turn();invalidate();e.preventDefault()}
   })
   return {
+    get level(){return level},
+    setPaint(name){
+      if(!name||name===paint)return
+      paintBike(bike,name)
+      paint=name
+      invalidate()
+    },
+    async quality(key){
+      if(pending||key===level||!Object.hasOwn(files,key))return
+      pending=true
+      try{
+        const next=await loadBike(key)
+        paintBike(next,paint)
+        equip(next,fitted)
+        scene.remove(bike)
+        const old=bike
+        bike=next
+        scene.add(bike)
+        level=key
+        renderer.shadowMap.needsUpdate=true
+        invalidate()
+        release(old)
+      }finally{pending=false}
+    },
     update(items){
+      fitted=items
       exhaustSide=items.some(item=>item.slot==='exhaust')
       equip(bike,items)
       renderer.shadowMap.needsUpdate=true

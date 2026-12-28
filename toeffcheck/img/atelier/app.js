@@ -209,7 +209,7 @@ function spots(positions){
 $('#spots').innerHTML=spots({bremse:[22,77],lenker:[60,29],sitzbank:[79,41],auspuff:[49,78]})
 let pictures=[]
 const rail=$('#rail'),alt=$('#alternative')
-function setupPhotos(angle='',position=0){
+function setupPhotos(angle='',position=0,keep3D=false,height=0){
   const id=M().id,choices=finishes(id,year)
   activeFinish=choices.find(v=>v.name===paintName)||choices[0]
   paintName=activeFinish?.name||''
@@ -230,8 +230,13 @@ function setupPhotos(angle='',position=0){
       el.setAttribute('aria-label',el.title)
     }
   }
+  if(keep3D){
+    frame=selected
+    vm?.setPaint(paintName)
+    return
+  }
   photo(selected,false)
-  if(position)spinTo(position)
+  if(position)spinTo(position,height)
   else if(spin&&!navigator.connection?.saveData){
     const initial=pictures[selected]
     // Warm up only the first frame after the main photo has had priority.
@@ -250,7 +255,7 @@ function changePaint(index){
   if(!choice||choice.name===paintName)return
   const pos=spinFrame,angle=pictures[frame]?.angle
   paintName=choice.name
-  setupPhotos(angle,pos)
+  setupPhotos(angle,pos,is3D,turn?.height)
   bayPhoto();fleet.sync();remember();cue('move')
   $('#finishes [aria-pressed=true]')?.focus({preventScroll:true})
 }
@@ -261,7 +266,38 @@ function stopBlur(){
   clearTimeout(sharpenTimer)
   alt.style.removeProperty('filter')
 }
-function spinTo(position){
+const spinTools=$('#spinTools')
+const spinPlay=document.createElement('button'),spinHeight=document.createElement('button')
+spinPlay.id='spinPlay'
+spinHeight.id='spinHeight'
+spinHeight.setAttribute('aria-label','Kamerahöhe wechseln')
+spinHeight.title='Kamerahöhe wechseln'
+spinTools.querySelector('span').replaceWith(spinPlay)
+spinTools.append(spinHeight)
+let playTimer,spinPlaying=false
+function autoplay(on){
+  clearTimeout(playTimer)
+  spinPlaying=on
+  spinPlay.setAttribute('aria-pressed',String(on))
+  spinPlay.title=on?'Drehung anhalten':'Automatisch drehen'
+  spinPlay.setAttribute('aria-label',spinPlay.title)
+  spinPlay.innerHTML=on?'<svg viewBox="0 0 20 20"><path d="M5 3h4v14H5zm7 0h4v14h-4z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>'
+  if(on)spinTo(spinFrame+1)
+}
+autoplay(false)
+spinPlay.onclick=()=>autoplay(!spinPlaying)
+spinHeight.onclick=()=>{
+  if(!turn)return
+  const next=(turn.height+1)%turn.series.heights
+  const position=spinFrame
+  stopSpin()
+  spinTo(position,next)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)autoplay(false)})
+new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting&&spinPlaying)autoplay(false)
+}).observe(alt)
+function spinTo(position,height=0){
   if(is3D)return
   const series=turn?.series||rotation(M().id,year,paintName)
   if(!series)return
@@ -271,7 +307,9 @@ function spinTo(position){
   const index=wrap(position-1)
   spinFrame=index+1
   if(!turn){
-    turn={series,images:new Map()}
+    turn={series,images:new Map(),height:height%series.heights}
+    spinHeight.hidden=series.heights===1
+    spinHeight.textContent='↕ '+(turn.height+1)+'/'+series.heights
     $('#spin').setAttribute('aria-pressed','true')
     $('#spinTools').hidden=false
     rail.hidden=true
@@ -284,7 +322,13 @@ function spinTo(position){
   function show(img,i){
     if(turn!==session||i!==spinFrame-1)return
     img.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)
-    alt.replaceChildren(img)
+    if(alt.firstChild!==img)alt.replaceChildren(img)
+    if(spinPlaying){
+      clearTimeout(playTimer)
+      playTimer=setTimeout(()=>{
+        if(spinPlaying&&turn===session)spinTo(spinFrame+1)
+      },Math.round(5200/count))
+    }
     $('#source').textContent=(!ref?'Referenz':ref===year?ref:'Referenz '+ref)+'  ·  '+author+'  ·  '+Math.round(i*360/count)+'°'
   }
   function request(i,current){
@@ -299,6 +343,7 @@ function spinTo(position){
     img.referrerPolicy='no-referrer'
     img.fetchPriority=current?'high':'low'
     img.decoding='async'
+    img.dataset.make=author
     img.alt=`${M().b} ${modelName(M())} · ${paintName} · 360°`
     img.draggable=false
     img.onload=()=>show(img,i)
@@ -307,7 +352,7 @@ function spinTo(position){
       cache.delete(i)
       if(i===spinFrame-1){photo(frame,false);say('Drehansicht momentan nicht verfügbar.')}
     }
-    img.src=url(i)
+    img.src=url(i,session.height)
   }
   const distance=i=>Math.min(wrap(i-index),wrap(index-i))
   for(const [i,img] of cache)if(distance(i)>4){
@@ -322,6 +367,7 @@ function spinTo(position){
   }
 }
 function stopSpin(){
+  autoplay(false)
   cancelAnimationFrame(paintTick)
   paintTick=0;drag=null;stopBlur()
   if(turn)for(const img of turn.images.values()){
@@ -334,6 +380,7 @@ function stopSpin(){
 }
 alt.addEventListener('pointerdown',e=>{
   if(!spinFrame||!e.isPrimary||e.button!==0)return
+  autoplay(false)
   drag={x:e.clientX,n:spinFrame,last:e.clientX,time:e.timeStamp,step:Math.max(7,alt.offsetWidth/turn.series.count)}
   alt.setPointerCapture(e.pointerId)
 })
@@ -360,6 +407,7 @@ alt.addEventListener('lostpointercapture',()=>{
 $('#spin').addEventListener('keydown',e=>{
   if(!spinFrame||!['ArrowLeft','ArrowRight'].includes(e.key))return
   e.preventDefault();e.stopPropagation()
+  autoplay(false)
   spinTo(spinFrame+(e.key==='ArrowLeft'?-1:1))
 })
 function remember(){
@@ -493,6 +541,8 @@ async function model(i=null){
   try{
     vm=await viewer()
     if(!is3D||token!==req||trial!=null)return
+    vm.setPaint(paintName)
+    showQuality()
     vm.pins(pins);syncModel()
     pose(true)
   }catch{request3D=null;if(mt()){photo();say('3D konnte nicht geladen werden. Das Originalfoto ist verfügbar.')}}
@@ -653,6 +703,7 @@ function showTrial(){
   const m=mapping(trial)
   const base=indices.filter(j=>m.slot!==mapping(j)?.slot)
   const before=held(trial)?base:indices
+  vm.setPaint(paintName)
   vm.pins(false)
   vm.update((prior?before:[...base,trial]).map(mapping).filter(Boolean))
   vm.show(0,near?m:null,true)
@@ -692,6 +743,33 @@ async function tryOn(i,stepping=false){
   }catch{
     request3D=null
     if(token===trialId){leaveTrial();say('3D ist auf diesem Gerät nicht verfügbar.')}
+  }
+}
+const qualityLevels={mobile:['Mobil','3,4 MB','Schneller laden'],high:['Hoch','8,3 MB','Standard am Desktop'],ultra:['Ultra','21 MB','Für Nahaufnahmen']}
+const quality=document.createElement('button')
+quality.id='quality'
+quality.setAttribute('aria-label','3D-Qualität auswählen')
+quality.title='3D-Qualität auswählen'
+quality.disabled=true
+$('#orbitTools').append(quality)
+function showQuality(){
+  quality.disabled=false
+  quality.textContent={mobile:'SD',high:'HD',ultra:'UHD'}[vm.level]
+  quality.title='3D-Qualität · '+qualityLevels[vm.level][0]
+}
+quality.onclick=()=>{
+  draw('3D-Qualität',`<div class="levelList"><p>Deine Lackierung, Anbauteile und der Blickwinkel bleiben erhalten.</p>
+    ${Object.entries(qualityLevels).map(([key,[name,size,info]])=>`<button class="entry" data-level="${key}" aria-pressed="${key===vm.level}"><span><b>${name}</b><small>${info} · ${size}</small></span>${icon(key===vm.level?'check':'arrow')}</button>`).join('')}</div>`)
+  $('.levelList').onclick=async e=>{
+    const key=e.target.closest('[data-level]')?.dataset.level
+    if(!key)return
+    close()
+    if(key===vm.level)return
+    quality.disabled=true
+    quality.textContent='…'
+    try{await vm.quality(key)}
+    catch{say('Die neue Detailstufe konnte nicht geladen werden. Die aktuelle Ansicht bleibt erhalten.')}
+    finally{showQuality()}
   }
 }
 function viewer(){
@@ -1089,7 +1167,7 @@ async function search(ai=false,initial=''){
         hits.innerHTML=html+'<p>Artikel werden gesucht …</p>'
         const terms=raw.split(/\s+/).map(normalize)
         const [{rows,byItem},extra]=await Promise.all([catalog(),original.lookup(raw)])
-        html=extra+html
+        html=html+extra
         const matches=rows.filter(r=>terms.every(t=>r.title.includes(t))).sort((a,b)=>Number(b.m.id===M().id)-Number(a.m.id===M().id))
         const seen=new Set()
         for(const row of matches){
@@ -1123,7 +1201,7 @@ function showGroups(expanded){
 const actions={
   original:()=>original.open(),
   fleet:fleet.overview,park:fleet.park,saveBike:()=>fleet.saveNew(),
-  spin:()=>spinFrame?photo(frame):spinTo(1),spinLeft:()=>spinTo(spinFrame-1),spinRight:()=>spinTo(spinFrame+1),
+  spin:()=>spinFrame?photo(frame):spinTo(1),spinLeft:()=>{autoplay(false);spinTo(spinFrame-1)},spinRight:()=>{autoplay(false);spinTo(spinFrame+1)},
   toggleGroups:b=>showGroups(b.getAttribute('aria-expanded')!=='true'),
   previousPart:()=>stepVariant(-1),nextPart:()=>stepVariant(1),
   before:()=>{prior=true;showTrial()},after:()=>{prior=false;showTrial()},
@@ -1147,7 +1225,7 @@ const actions={
   copy:()=>share(true),share:()=>share(false),
   empty:()=>{if(confirm('Alle gemerkten Teile entfernen?')){P.saved=[];badges();render();saved()}},
   credit:()=>draw('Bild und Ton',`<h3>Studioansichten</h3>
-    <p>${esc(vehicles[M().id].model)} · ${[...new Set([vehicles[M().id].url,activeFinish?.source,...shots(M().id).map(v=>v.page).filter(Boolean)])].filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${u.includes('triumphmotorcycles')?'Triumph':u.includes('globalsuzuki')?'Suzuki':u.includes('honda.co.jp')?'Honda Japan':u.includes('totalmotorcycle.com')?'Total Motorcycle':u.includes('motorcyclistonline.com')?'Motorcyclist':u.includes('honda.co.uk')?'Honda':u.includes('yamaha-motor.eu')?'Yamaha':'1000PS '+u.slice(-4)} ↗</a>`).join(' · ')}</p>
+    <p>${esc(vehicles[M().id].model)} · ${[...new Set([vehicles[M().id].url,activeFinish?.source,...shots(M().id).map(v=>v.page).filter(Boolean)])].filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${u.includes('kawasaki-global')?'Kawasaki AU':u.includes('triumphmotorcycles')?'Triumph':u.includes('globalsuzuki')?'Suzuki':u.includes('honda.co.jp')?'Honda Japan':u.includes('totalmotorcycle.com')?'Total Motorcycle':u.includes('motorcyclistonline.com')?'Motorcyclist':u.includes('honda.co.uk')?'Honda':u.includes('yamaha-motor.eu')?'Yamaha':'1000PS '+u.slice(-4)} ↗</a>`).join(' · ')}</p>
     <p>Die Modellgalerien zeigen unterschiedliche Blickwinkel und Farbvarianten. Die angezeigte Jahreszahl am Bild bezeichnet die Aufnahme für dieses Modelljahr. Farbpunkte und Farbnamen können vom Lack und der Werksbezeichnung abweichen. Die Aufnahmen stammen aus den verlinkten Modellkatalogen. Rechte bei den jeweiligen Rechteinhabern.</p>
     <h3>Weitere Fotos im Projekt</h3>${shotCredits}
     <p>Fotos über Wikimedia Commons. Die Originaldateien bleiben unverändert. Je nach Bildschirm siehst du Ausschnitte. Farbe und Ausstattung können abweichen.</p>
