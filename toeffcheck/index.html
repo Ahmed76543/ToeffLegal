@@ -385,7 +385,7 @@ const M=()=>MODELS.find(x=>x.id===st.model);
 function status(p){if(p.s)return{ok:{k:'ok',t:'Eintragungsfrei'},warn:{k:'warn',t:'Eintragungspflichtig'},no:{k:'no',t:'Keine Strassenzulassung'},chk:{k:'chk',t:'Vorabklärung beim StVA'}}[p.s];if(!p.ok.includes(st.model))return{k:'no',t:p.a==='none'?'Nur Rennstrecke':'Nicht für dieses Modell zugelassen'};return p.ein?{k:'warn',t:'Eintragungspflichtig'}:{k:'ok',t:'Eintragungsfrei'}}
 // Shop-Verzeichnis: Land, Versand in die CH (Stand 06.12.2026, laut Shop-Seite)
 const SHOPINFO={
- 'Evotech':{l:'GB'},
+ 'Evotech':{l:'GB'},'WRS':{l:'IT'},
  'Galaxus':{l:'CH',vs:'Gratis ab CHF 50'},
  'Sportszone':{l:'CH',vs:'Gratis ab CHF 50, sonst CHF 13.90',lz:'meist 1 Werktag (ab Lager Sursee)',d:1},
  'POLO CH':{l:'CH',vs:'CHF 9.90, gratis ab CHF 199'},

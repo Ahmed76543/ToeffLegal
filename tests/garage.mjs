@@ -33,7 +33,7 @@ for(const m of bikes){
   if(m.linked)assert(list.length,id)
   for(const p of list){
     assert(!/>true<|>false<|undefined|NaN/.test(impact(id,p)),id)
-    if(m.linked){
+    if(m.linked&&!p.years){
       linked++
       assert(p.s==='chk'&&p.fit[0]===id&&links[p.url][2].includes(id),id)
     }
@@ -118,3 +118,48 @@ for(const [id,[,total]] of Object.entries(catalogues)){
   assignments+=total
 }
 console.log({assignments,distinct:numbers.size})
+
+// Supplier articles carry explicit fitment years. OEM records and workshop
+// supplies never affect tuning counts or the 500+ selector.
+const {coverage,counts}=await import('../toeffcheck/img/atelier/tuning/index.js')
+const {isTuning,fitText}=await import('../toeffcheck/img/atelier/tuning/parts.js')
+const skus=new Set(),tuningPhotos=new Set(),tuningModels=new Set(),large=[]
+let fitments=0
+assert.equal(fitText([2021,2022,2024]),'2021–2022, 2024')
+for(const b of bikes){
+  const {id,years}=b
+  const list=await window.passform.load(id)
+  const add=list.filter(p=>p.years)
+  assert.equal(!!coverage[id],!!add.length,id)
+  for(const p of add){
+    assert(p.years.length&&p.years.every(y=>years.includes(y)))
+    assert.equal(p.s,'chk')
+    assert.equal(p.a,'unk')
+    assert(isTuning(p)&&p.sku&&p.v>0)
+    assert.equal(new URL(p.img).origin,'https://static1.wrs.it')
+    assert.equal(new URL(p.url).origin,'https://www.wrs.it')
+    assert(!['auspuff','licht','blinker','staender','gepaeck'].includes(p.c))
+    assert(!/\b(?:ECU|SLS|DECAT|DE-CAT|EXCLUDER|ELIMINATOR)\b/i.test(p.sourceTitle))
+    skus.add(p.br+'|'+p.sku)
+    tuningPhotos.add(p.img)
+    tuningModels.add(b.b+' '+modelName(b))
+  }
+  for(const y of years){
+    const rows=await window.passform.load(id,y)
+    const current=rows.filter(p=>p.years)
+    assert.deepEqual(current,add.filter(p=>p.years.includes(y)))
+    const keys=current.map(p=>p.br+'|'+p.sku)
+    assert.equal(new Set(keys).size,keys.length,id+' '+y)
+    fitments+=keys.length
+    const n=rows.filter(isTuning).length
+    assert.equal(counts[id]?.[y]||0,n,id+' '+y)
+    if(n>=500)large.push({id,y,n})
+  }
+}
+assert(!isTuning({c:'gepaeck',img:'https://example.org/photo.jpg'}))
+assert(!isTuning({c:'hebel',img:'https://example.org/placeholder.jpg'}))
+assert(!isTuning({c:'hebel',a:'OEM',img:'https://example.org/photo.jpg'}))
+assert.equal(rotation('garage12308y2024',2025,'Kamet White').count,36)
+assert(!rotation('cb1000hornet',2025,'Schwarz'))
+assert(rotation('garage12713y2025',2025,'Schwarz'))
+console.log({suppliersSKUs:skus.size,images:tuningPhotos.size,models:tuningModels.size,fitments,large,mt09:counts.mt09})

@@ -5,6 +5,7 @@ import {vehicles} from './vehicle-data.js'
 import {viewsByBike} from './studio-views.js'
 import {dashboard,technical,impact,buildImpact,powerLabel} from './performance.js'
 import {photoUrl} from './supplier.js'
+import {isTuning,fitLabel} from './tuning/parts.js'
 import {equipment} from '../studio/fit.js'
 import {cue,setSound,flyby,stopEngine} from '../studio/audio.js'
 
@@ -198,7 +199,7 @@ async function select(id,jump=false,config={}){
     cue('bike')
   }
   try{
-    const items=m.profileOnly?[]:await P.load(id)
+    const items=m.profileOnly?[]:await P.load(id,year)
     if(req!==current)return
     P.parts=items;badges();render();syncModel();$('#parkBike').disabled=false
   }catch(e){if(req===current)$('#groups').innerHTML='<p>Teile konnten nicht geladen werden.</p>'+button('retry','Erneut laden')}
@@ -235,9 +236,19 @@ function setupPhotos(angle='',position=0,keep3D=false,height=0){
     vm?.setPaint(paintName)
     return
   }
+  if(position&&spin&&turn){
+    // Leave the previous colour on screen until the same angle is ready.
+    const next=1+Math.round((position-1)*spin.count/turn.series.count)
+    const resume=spinPlaying
+    stopSpin()
+    frame=selected
+    for(const b of rail.children)b.setAttribute('aria-pressed',Number(b.dataset.frame)===selected)
+    spinTo(next,height)
+    if(resume)autoplay(true,false)
+    return
+  }
   photo(selected,false)
-  if(position)spinTo(position,height)
-  else if(spin&&!navigator.connection?.saveData){
+  if(spin&&!navigator.connection?.saveData){
     const initial=pictures[selected]
     // Warm up only the first frame after the main photo has had priority.
     setTimeout(()=>{
@@ -275,14 +286,14 @@ spinHeight.title='Kamerahöhe wechseln'
 spinTools.querySelector('span').replaceWith(spinPlay)
 spinTools.append(spinHeight)
 let playTimer,spinPlaying=false
-function autoplay(on){
+function autoplay(on,advance=true){
   clearTimeout(playTimer)
   spinPlaying=on
   spinPlay.setAttribute('aria-pressed',String(on))
   spinPlay.title=on?'Drehung anhalten':'Automatisch drehen'
   spinPlay.setAttribute('aria-label',spinPlay.title)
   spinPlay.innerHTML=on?'<svg viewBox="0 0 20 20"><path d="M5 3h4v14H5zm7 0h4v14h-4z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>'
-  if(on)spinTo(spinFrame+1)
+  if(on&&advance)spinTo(spinFrame+1)
 }
 autoplay(false)
 spinPlay.onclick=()=>autoplay(!spinPlaying)
@@ -363,7 +374,7 @@ function spinTo(position,height=0){
   request(index,true)
   if(!navigator.connection?.saveData&&(!drag||distance(previous)<3)){
     const dir=wrap(index-previous)>count/2?-1:1
-    for(const d of [dir,-dir,2*dir])request(wrap(index+d),false)
+    for(const d of spinPlaying?[dir,2*dir,3*dir,4*dir,-dir]:[dir,-dir,2*dir])request(wrap(index+d),false)
   }
 }
 function stopSpin(){
@@ -809,12 +820,26 @@ function resultsTop(){
 }
 
 
-const includesGroup=p=>!group||getGroup(p.c)?.id===group
+const unavailablePhotos=new Set()
+const withPicture=p=>isTuning(p)&&!unavailablePhotos.has(photoUrl(p))
+let refreshPhotos
+document.addEventListener('error',e=>{
+  const img=e.target
+  if(!img.matches?.('#products .asset img')||!img.dataset.src||unavailablePhotos.has(img.dataset.src))return
+  unavailablePhotos.add(img.dataset.src)
+  if(group==='tuning'){
+    clearTimeout(refreshPhotos)
+    refreshPhotos=setTimeout(()=>{if(group==='tuning')render()},160)
+  }
+},true)
+const includesGroup=p=>!group||(group==='tuning'?withPicture(p):getGroup(p.c)?.id===group)
 function render(){
   const all=P.parts.map((_,i)=>row(i)).filter(({p})=>!P.NOCAT[st.model]?.includes(p.c))
   original.refresh(q)
-  $('#discover').dataset.act=M().profileOnly&&original.count()?'original':M().profileOnly?'park':'parts'
-  $('#discover span').textContent=original.count()?(all.length+original.count())+' Teile ansehen':M().profileOnly?(fleet.get()?'Umbauten verwalten':'Motorrad speichern'):all.length?all.length+(all.length===1?' Teil ansehen':' Teile ansehen'):'Teile entdecken'
+  if(group==='tuning')$('#originals').hidden=true
+  const tuned=all.filter(({p})=>withPicture(p))
+  $('#discover').dataset.act=tuned.length?'tuning':all.length?'parts':original.count()?'original':'park'
+  $('#discover span').textContent=tuned.length?tuned.length+(tuned.length===1?' Tuningteil':' Tuningteile')+' ansehen':all.length?'Zubehör ansehen':original.count()?'Originalteile ansehen':fleet.get()?'Umbauten verwalten':'Motorrad speichern'
   const available=GROUPS.filter(g=>all.some(x=>g.c.includes(x.p.c)))
   const count=Object.entries(filters).filter(([,v])=>v&&v!=='all').length
 
@@ -826,10 +851,11 @@ function render(){
   const tab=(id,label,n)=>choice('group',id,esc(label)+' <span>'+n+'</span>',group===id)
   const selectedGroup=available.find(g=>g.id===group)
   const nav=$('#groups'),left=nav.scrollLeft
-  nav.innerHTML=tab('',original.count()?'Zubehör':'Alle Teile',all.length)+available.map(g=>tab(g.id,g.n,all.filter(x=>g.c.includes(x.p.c)).length)).join('')
+  nav.innerHTML=tab('','Alle Teile',all.length)+(tuned.length||group==='tuning'?tab('tuning','Tuning mit Foto',tuned.length):'')+available.map(g=>tab(g.id,g.n,all.filter(x=>g.c.includes(x.p.c)).length)).join('')
   nav.scrollLeft=left
-  const cats=selectedGroup?.c.filter(counts)||[]
-  $('#category').innerHTML=cats.length>1?choice('cat','','Alle',!category)+cats.map(k=>choice('cat',k,names[k]+' <small>'+counts(k)+'</small>',k===category)).join(''):''
+  const tuningCounts=id=>tuned.filter(x=>x.p.c===id).length
+  const cats=group==='tuning'?CATS.map(c=>c.id).filter(tuningCounts):selectedGroup?.c.filter(counts)||[]
+  $('#category').innerHTML=cats.length>1?choice('cat','','Alle',!category)+cats.map(k=>choice('cat',k,names[k]+' <small>'+(group==='tuning'?tuningCounts(k):counts(k))+'</small>',k===category)).join(''):''
   const terms=q.trim().split(/\s+/).map(normalize)
   const rows=all.filter(({p,i,price})=>{
     if(!includesGroup(p)||category&&p.c!==category)return false
@@ -837,36 +863,41 @@ function render(){
     if(filters.status&&filters.status!=='all'&&(filters.status==='allowed'?['no','chk'].includes(flag):flag!==filters.status))return false
     if(filters.brand&&p.br!==filters.brand||filters.max&&price>Number(filters.max))return false
     if(filters.visible&&!mapping(i)?.visible)return false
-    return terms.every(t=>normalize([p.br,p.n,p.t,names[p.c]].join(' ')).includes(t))
+    return terms.every(t=>normalize([p.br,p.n,p.t,p.sourceTitle,names[p.c]].join(' ')).includes(t))
   })
   const deliver=p=>P.fastest(prices(p))?.d||9999
   if(sort==='default'){
     // Interleave categories instead of showing the first supplier's whole range.
     const seen=new Map()
+    if(group==='tuning')rows.sort((a,b)=>Number(!!b.p.sku)-Number(!!a.p.sku))
     for(const item of rows){
       const c=item.p.c
       item.rank=(seen.get(c)||0)+(mapping(item.i)?.uncertain?10000:0)
       seen.set(c,item.rank%10000+1)
     }
     // Curated opening selection. Follow the item names across catalogue rebuilds.
-    const picks=mt()?['Racing Line Titan (Komplettanlage)','Bullet 1000 DF','Lenkerendenspiegel Sport','Bremsscheibe hinten (AH3805)','Tankrucksack Tanklock XS319','Tail Tidy','DSX-10 Komplett-Auspuffanlage','Zentralständer Power-Evo','Sinter-Bremsbeläge vorne FA252HH (AC8637)','Atto RB hm (Rück- und Bremslicht)','Kupplungsscheiben-Kit Aramid komplett','Bremshebel und Kupplungshebel kurz / lang mit ABE']:[]
-    const rank=r=>{const pick=picks.indexOf(r.p.n);return pick<0?r.rank+picks.length:pick}
+    const picks=mt()&&group!=='tuning'?['Racing Line Titan (Komplettanlage)','Bullet 1000 DF','Lenkerendenspiegel Sport','Bremsscheibe hinten (AH3805)','Tankrucksack Tanklock XS319','Tail Tidy','DSX-10 Komplett-Auspuffanlage','Zentralständer Power-Evo','Sinter-Bremsbeläge vorne FA252HH (AC8637)','Atto RB hm (Rück- und Bremslicht)','Kupplungsscheiben-Kit Aramid komplett','Bremshebel und Kupplungshebel kurz / lang mit ABE']:[]
+    const rank=r=>{
+      if(group==='tuning')return r.rank*2+Number(!r.p.sku)
+      const pick=picks.indexOf(r.p.n)
+      return pick<0?r.rank+picks.length:pick
+    }
     rows.sort((a,b)=>rank(a)-rank(b))
   }else rows.sort((a,b)=>sort==='up'?a.price-b.price:sort==='down'?b.price-a.price:sort==='az'?a.p.n.localeCompare(b.p.n,'de'):sort==='fast'?deliver(a.p)-deliver(b.p):Number(!!mapping(a.i)?.uncertain)-Number(!!mapping(b.i)?.uncertain))
   results=rows.map(r=>r.i)
   benchInfo()
-  const caption=category?names[category]:selectedGroup?.n||(original.count()?'Zubehör':'Alle Teile')
+  const caption=category?names[category]:group==='tuning'?'Tuning mit Foto':selectedGroup?.n||'Alle Teile'
   $('#showing').innerHTML=esc(q.trim()?'Suchergebnisse':caption)+' <span>'+rows.length+'</span>'
   $('#rule').innerHTML=category?`<details><summary>${icon('info')} Schweizer Regel für ${esc(names[category])} ${icon('down')}</summary>${rule(category)}</details>`:''
   $('#products').dataset.layout=layout
   $('#products').innerHTML=rows.slice(0,limit).map(({i})=>tile(i)).join('')||`<div class="empty"><h3>Keine Treffer</h3><p>Wähle eine andere Kategorie oder setze die Filter zurück.</p>${button('clear','Alle Teile anzeigen','blk')}</div>`
-  if(M().profileOnly)$('#products').innerHTML=`<div class="empty"><h3>Teile für ${esc(modelName(M()))} · ${year}</h3><p>Für dieses Baujahr haben wir noch kein bestätigtes Zubehör. Eigene Umbauten kannst du in deiner Garage eintragen.</p>${button('park','Mein Motorrad')+button('search','Alle Teile durchsuchen')}</div>`
+  if(!all.length)$('#products').innerHTML=`<div class="empty"><h3>Teile für ${esc(modelName(M()))} · ${year}</h3><p>Für dieses Baujahr haben wir noch kein bestätigtes Zubehör. Eigene Umbauten kannst du in deiner Garage eintragen.</p>${button('park','Mein Motorrad')+button('search','Alle Teile durchsuchen')}</div>`
   $('#more').hidden=rows.length<=limit
   $('#more').firstChild.textContent='Weitere '+Math.min(12,rows.length-limit)+' Teile laden '
 }
 function rule(c){
   const [text,ref]=RULES[c]
-  return `<p>${esc(text)}</p><small>${esc(ref)} · Angaben ohne Gewähr</small>${SEO[st.model]&&P.parts.some(p=>p.c===c)?`<a href="${SEO[st.model]}/${c==='kennzeichen'?'kennzeichenhalter':c}.html">Mehr zu ${esc(M().s)} ↗</a>`:''}`
+  return `<p>${esc(text)}</p><small>${esc(ref)} · Angaben ohne Gewähr</small>${SEO[st.model]&&P.parts.some(p=>p.c===c&&!p.years)?`<a href="${SEO[st.model]}/${c==='kennzeichen'?'kennzeichenhalter':c}.html">Mehr zu ${esc(M().s)} ↗</a>`:''}`
 }
 function filter(){
   const opts=(o,v)=>Object.entries(o).map(([k,n])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`).join('')
@@ -928,7 +959,7 @@ function bindGallery(){
 function details(i,back=null){
   const p=part(i)
   if(!p)return
-  const pr=prices(p),fast=P.fastest(pr),m=mapping(i),how=P.howto(p)
+  const pr=prices(p),fast=P.fastest(pr),m=mapping(i),how=p.years?'':P.howto(p)
   const offers=pr.map((a,j)=>`<div class="offer"><div><b>${esc(a.n)}</b><small>${esc([a.l,a.lz,a.vs].filter(Boolean).join(' · '))}</small>${a.note?`<small>${esc(a.note)}</small>`:''}
     ${pr.length>1&&j===0?'<em>Günstigstes Angebot</em>':fast===a&&pr.length>1?'<em>Schnellste Lieferung</em>':''}</div>
     <strong>${a.l&&a.l!=='CH'&&!a.z?'≈ ':''}${chf(a.t)}<small>${a.cur&&a.cur!=='CHF'?esc(a.o):''}</small></strong>
@@ -940,14 +971,15 @@ function details(i,back=null){
     <div class="inline"><strong>${pr.length>1?'ab ':''}${money(p)}</strong>${compareToggle(i)}</div>
     ${m?`<div class="fit-info">${icon(m.visible?'cube':'info')}<span><b>${m.uncertain?'Passform offen':m.visible?'Vereinfachte 3D-Vorschau':'Von aussen nicht sichtbar'}</b> ${esc(m.note)}</span></div>`:''}
     <section id="compatible"><h4>Kompatible Motorräder</h4><p>Modellzuordnungen werden geladen …</p></section>
-    <section class="effectDetail"><div class="effectHead"><b>Motorleistung</b><small>Serie · ${String(vehicles[M().id].ps).replace('.',',')} PS</small></div>
+    <section class="effectDetail"><div class="effectHead"><b>Motorleistung</b><small>${vehicles[M().id].ps?'Serie · '+String(vehicles[M().id].ps).replace('.',',')+' PS':'Serienwert offen'}</small></div>
       ${impact(M().id,p)}
     </section>
+    ${p.sourceTitle?`<details><summary>Artikel beim Anbieter ${icon('down')}</summary><p>${esc(p.sourceTitle)}</p></details>`:''}
     ${p.info?`<p>${esc(p.info)}</p>`:''}
     <h4>${pr.length>1?'Preisvergleich':'Angebot'}</h4>${offers}
     <small>Preisstand ${esc(p.pd||'06.12.2026')}. Ohne Versand. Geschätzte Auslandspreise enthalten laut Katalog 8,1 % MWST und rund CHF 20 für Verzollung. Lieferumfang vor dem Kauf prüfen.</small>
     <details><summary>Passform und Montage ${icon('down')}</summary>
-    ${facts([['Modell',M().b+' '+M().n],['Nachweis',P.AZ[p.a]],['Katalogstatus',status(p).t]])}
+    ${facts([['Modell',fitLabel(M(),p)],['Nachweis',P.AZ[p.a]],['Katalogstatus',status(p).t]])}
     <ol>${P.checks(i).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${how?`<a href="${esc(how)}">Einbauanleitung ↗</a>`:''}
     ${rule(p.c)}</details>
     <details><summary>Weitere Shops ${icon('down')}</summary>${P.CMP.map(([n,u])=>`<a target="_blank" rel="noopener nofollow" href="${esc(u+encodeURIComponent(P.qstr(p,M())))}">${esc(n)} ↗</a>`).join(' ')}</details>
@@ -1002,14 +1034,18 @@ function basket(){
     <strong>${money(part(i))}</strong>
     ${mapping(i)?button('focus-'+i,mapping(i).visible?'Am Bike ansehen':'Einbauort ansehen','text-btn'):''}</div>
     ${mini('remove-'+i,'bin','Entfernen')}</div>`).join('')+
-    buildImpact(M().id,indices.map(part))+button('specs','Fahrzeugdaten · '+vehicles[M().id].ps.toLocaleString('de-DE')+' PS '+icon('arrow'),'text-btn')+
+    buildImpact(M().id,indices.map(part))+button('specs','Fahrzeugdaten · '+(vehicles[M().id].ps?vehicles[M().id].ps.toLocaleString('de-DE')+' PS ':'')+icon('arrow'),'text-btn')+
     problems.map(v=>`<p class="warning">${v}</p>`).join('')+
     `<div class="inline total"><b>Geschätzte Summe</b><strong>${chf(total)}</strong></div><small>Günstigste Angebote ohne Versand. Zum Kauf öffnest du den Artikel und wählst einen Shop.</small>`:'<p>Für dieses Modell ist noch kein Teil im Warenkorb.</p>'),button('parts','Zum Katalog')+(mt()&&indices.length?button('whole','Umbau ansehen '+icon('cube'),'blk'):''),'basket')
 }
 
 async function openKey(k,back){
   const id=k.split('~')[0]
-  if(id!==M().id)await select(id,true)
+  if(id!==M().id||!P.parts.some(p=>pkey(id,p)===k)){
+    const item=(await P.load(id).catch(()=>[])).find(p=>pkey(id,p)===k)
+    if(!item){say('Dieser Artikel ist nicht verfügbar.');return}
+    await select(id,true,{year:item.years?.at(-1)})
+  }
   const i=P.parts.findIndex(p=>pkey(id,p)===k)
   if(i>=0)details(i,back)
   else say('Der Artikel ist im aktuellen Katalog nicht mehr verfügbar.')
@@ -1072,7 +1108,9 @@ async function readLink(){
   const ids=[...new Set(keys.map(k=>k.split('~')[0]))].filter(id=>MODELS.some(m=>m.id===id))
   if(!ids.length)return
   if(match[1]==='vg'){
-    await select(ids[0])
+    const shared=(await P.load(ids[0])).filter(p=>keys.includes(pkey(ids[0],p))&&p.years)
+    const common=shared[0]?.years.filter(y=>shared.every(p=>p.years.includes(y)))
+    await select(ids[0],false,{year:common?.at(-1)})
     vg=P.parts.map((_,i)=>i).filter(i=>keys.includes(key(i)));render();compare()
   }else{
     const rows=P.saved.slice()
@@ -1085,6 +1123,7 @@ async function readLink(){
 }
 // Match supplier items, keeping the shop's actual variant in the URL.
 function articleId(p){
+  if(p.sku)return [p.shop,p.br,p.sku].join('|')
   if(!p.url)return ''
   try{
     const url=new URL(p.url)
@@ -1105,11 +1144,11 @@ async function catalog(){
         try{entries=await P.load(m.id)}catch{incomplete=true;continue}
         for(const p of entries){
           const item=articleId(p),k=pkey(m.id,p)
-          const row={m,p,k,item,title:normalize([m.b,m.n,p.br,p.n,p.t,names[p.c]].join(' '))}
+          const row={m,p,k,item,title:normalize([fitLabel(m,p),p.years?.join(' '),p.br,p.n,p.t,p.sourceTitle,names[p.c]].join(' '))}
           rows.push(row)
           if(!item||!p.fit?.includes(m.id))continue
           if(!byItem.has(item))byItem.set(item,new Map())
-          byItem.get(item).set(m.id,row)
+          byItem.get(item).set(p.years?k:m.id,row)
         }
       }
     }
@@ -1126,16 +1165,16 @@ async function compatibility(p){
   const {byItem,incomplete}=await catalog()
   if(!region?.isConnected)return
   const list=[...byItem.get(articleId(p))?.values()||[]].sort((a,b)=>Number(b.m.id===currentId)-Number(a.m.id===currentId)||a.m.n.localeCompare(b.m.n))
-  const links=list.map(({m,k})=>{
-    const active=m.id===currentId
+  const links=list.map(({m,k,p:item})=>{
+    const active=m.id===currentId&&(!item.years||item.years.includes(year))
     const unsure=equipment.get(k)?.uncertain
     return `<button class="fitBike" data-match="${esc(k)}" ${active?'disabled':''}>
-      ${icon(unsure?'info':'cycle')}<span>${esc(m.b+' '+m.n)}
+      ${icon(unsure?'info':'cycle')}<span>${esc(fitLabel(m,item))}
       <small>${unsure?'Passform offen':active?'Aktuelle Modellreihe':'Im Katalog zugeordnet'}</small></span>${active?'':icon('arrow')}</button>`
   }).join('')
   region.innerHTML=`<h4>Kompatible Motorräder ${list.length?'· '+list.length:''}</h4>
     ${links||'<p>Keine eindeutige Artikelzuordnung vorhanden.</p>'}
-    <small>${incomplete?'Katalog teilweise geladen. ':''}Die Liste zeigt Modellreihen zum selben Shopartikel. Baujahr, Ausführung und Freigabe beim Anbieter prüfen.</small>`
+    <small>${incomplete?'Katalog teilweise geladen. ':''}Die Liste zeigt Zuordnungen derselben Artikelnummer oder Produktseite. Baujahr, Ausführung und Freigabe beim Anbieter prüfen.</small>`
 }
 
 async function search(ai=false,initial=''){
@@ -1168,7 +1207,8 @@ async function search(ai=false,initial=''){
         const terms=raw.split(/\s+/).map(normalize)
         const [{rows,byItem},extra]=await Promise.all([catalog(),original.lookup(raw)])
         html=html+extra
-        const matches=rows.filter(r=>terms.every(t=>r.title.includes(t))).sort((a,b)=>Number(b.m.id===M().id)-Number(a.m.id===M().id))
+        const rank=r=>r.m.id===M().id?(!r.p.years||r.p.years.includes(year)?2:1):0
+        const matches=rows.filter(r=>terms.every(t=>r.title.includes(t))).sort((a,b)=>rank(b)-rank(a))
         const seen=new Set()
         for(const row of matches){
           const key=row.item||row.k
@@ -1179,7 +1219,7 @@ async function search(ai=false,initial=''){
         }
       }
       if(id!==seq||!hits.isConnected)return
-      hits.innerHTML=html+found.map(({p,m,count})=>`<button class="entry" data-key="${esc(pkey(m.id,p))}">${paint(p)}<span><small>${count>1?count+' Modellreihen · ':''}${esc(m.b+' '+m.n)}</small><b>${esc(P.pname(p))}</b></span><strong>${money(p)}</strong></button>`).join('')||'<p>Kein eindeutiger Treffer. Probiere einen anderen Suchbegriff.</p>'
+      hits.innerHTML=html+found.map(({p,m,count})=>`<button class="entry" data-key="${esc(pkey(m.id,p))}">${paint(p)}<span><small>${count>1?count+' Modellreihen · ':''}${esc(fitLabel(m,p))}</small><b>${esc(P.pname(p))}</b></span><strong>${money(p)}</strong></button>`).join('')||'<p>Kein eindeutiger Treffer. Probiere einen anderen Suchbegriff.</p>'
     }catch{hits.textContent='Die Suche ist momentan nicht verfügbar.'}
   }
   input.oninput=()=>{clearTimeout(timeout);timeout=setTimeout(results,140)}
@@ -1199,6 +1239,7 @@ function showGroups(expanded){
   control.setAttribute('aria-label',expanded?'Kategorien einklappen':'Alle Kategorien einblenden')
 }
 const actions={
+  tuning:()=>{leaveTrial();group='tuning';category='';resetFilters();render();toCatalog()},
   original:()=>original.open(),
   fleet:fleet.overview,park:fleet.park,saveBike:()=>fleet.saveNew(),
   spin:()=>spinFrame?photo(frame):spinTo(1),spinLeft:()=>{autoplay(false);spinTo(spinFrame-1)},spinRight:()=>{autoplay(false);spinTo(spinFrame+1)},
@@ -1225,7 +1266,7 @@ const actions={
   copy:()=>share(true),share:()=>share(false),
   empty:()=>{if(confirm('Alle gemerkten Teile entfernen?')){P.saved=[];badges();render();saved()}},
   credit:()=>draw('Bild und Ton',`<h3>Studioansichten</h3>
-    <p>${esc(vehicles[M().id].model)} · ${[...new Set([vehicles[M().id].url,activeFinish?.source,...shots(M().id).map(v=>v.page).filter(Boolean)])].filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${u.includes('kawasaki-global')?'Kawasaki AU':u.includes('triumphmotorcycles')?'Triumph':u.includes('globalsuzuki')?'Suzuki':u.includes('honda.co.jp')?'Honda Japan':u.includes('totalmotorcycle.com')?'Total Motorcycle':u.includes('motorcyclistonline.com')?'Motorcyclist':u.includes('honda.co.uk')?'Honda':u.includes('yamaha-motor.eu')?'Yamaha':'1000PS '+u.slice(-4)} ↗</a>`).join(' · ')}</p>
+    <p>${esc(vehicles[M().id].model)} · ${[...new Set([vehicles[M().id].url,activeFinish?.source,...shots(M().id).map(v=>v.page).filter(Boolean)])].filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${u.includes('royalenfield.com')?'Royal Enfield UK':u.includes('kawasaki-global')?'Kawasaki AU':u.includes('triumphmotorcycles')?'Triumph':u.includes('globalsuzuki')?'Suzuki':u.includes('honda.co.jp')?'Honda Japan':u.includes('totalmotorcycle.com')?'Total Motorcycle':u.includes('motorcyclistonline.com')?'Motorcyclist':u.includes('honda.co.uk')?'Honda':u.includes('yamaha-motor.eu')?'Yamaha':'1000PS '+u.slice(-4)} ↗</a>`).join(' · ')}</p>
     <p>Die Modellgalerien zeigen unterschiedliche Blickwinkel und Farbvarianten. Die angezeigte Jahreszahl am Bild bezeichnet die Aufnahme für dieses Modelljahr. Farbpunkte und Farbnamen können vom Lack und der Werksbezeichnung abweichen. Die Aufnahmen stammen aus den verlinkten Modellkatalogen. Rechte bei den jeweiligen Rechteinhabern.</p>
     <h3>Weitere Fotos im Projekt</h3>${shotCredits}
     <p>Fotos über Wikimedia Commons. Die Originaldateien bleiben unverändert. Je nach Bildschirm siehst du Ausschnitte. Farbe und Ausstattung können abweichen.</p>

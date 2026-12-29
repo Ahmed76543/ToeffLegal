@@ -1,11 +1,4 @@
-// The store uses article-specific supplier images only. Failed links remain identifiable.
-export const photoUrl=p=>{
-  try{
-    const url=new URL(p.img)
-    const path=decodeURIComponent(url.href).replace(/[+_. -]/g,'')
-    return url.protocol==='https:'&&!/remix|imagegeneration|chatgpt|midjourney|dalle[23]|aigenerated|placeholder|noimage/i.test(path)?url.href:''
-  }catch{return ''}
-}
+export {photoUrl} from './photo-url.js'
 // Limit requests to the Swiss Motea server even when filters change quickly.
 const pendingPhotos=new Set(),usedPhotos=new Set()
 let nextFetch=0,photoTimer,activePhotos=0
