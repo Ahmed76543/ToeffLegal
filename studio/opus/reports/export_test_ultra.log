@@ -1,0 +1,40 @@
+00:02.344  blend            | Read blend: "C:\Töfflegal\studio\opus\models\MT09_2024_MASTER.blend"
+82 fine parts taken along, 1 left out
+ultra: 41 objects 238672 -> 66332 triangles, 28 s
+C:\Töfflegal\studio\opus\export.py:29: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  s = materials.SPEC[name]; m = bpy.data.materials.new(name+'_web'); m.use_nodes = True; t = m.node_tree; b = next(n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'); i = b.inputs; c = materials.lin(s['color'])+(1,)
+  seen only between hidden corners, kept: 110 faces, 38 s
+  long faces split where they leave another part: +1269 faces
+  hidden pieces of split faces removed 535
+  hidden faces removed 11154, final 55912 triangles in 11 nodes, 54 s
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+01:31:03 | INFO: Starting glTF 2.0 export
+01:31:03 | INFO: Extracting primitive: chassis__alloy
+01:31:03 | INFO: Primitives created: 1
+01:31:03 | INFO: Extracting primitive: chassis__black
+01:31:03 | INFO: Primitives created: 1
+01:31:03 | INFO: Extracting primitive: chassis__core
+01:31:03 | INFO: Primitives created: 1
+01:31:03 | INFO: Extracting primitive: chassis__dark_steel
+01:31:03 | INFO: Primitives created: 1
+01:31:03 | INFO: Extracting primitive: chassis__hose
+01:31:04 | INFO: Primitives created: 1
+01:31:04 | INFO: Extracting primitive: chassis__iron
+01:31:04 | INFO: Primitives created: 1
+01:31:04 | INFO: Extracting primitive: chassis__satin
+01:31:04 | INFO: Primitives created: 1
+01:31:04 | INFO: Extracting primitive: chassis__trim
+01:31:05 | INFO: Primitives created: 1
+01:31:05 | INFO: Extracting primitive: frontWheel__rim
+01:31:05 | INFO: Primitives created: 1
+01:31:05 | INFO: Extracting primitive: frontWheel__rubber
+01:31:05 | INFO: Primitives created: 1
+01:31:05 | INFO: Extracting primitive: frontWheel__sidewall
+01:31:05 | INFO: Primitives created: 1
+01:31:05 | INFO: Finished glTF 2.0 export in 2.3866775035858154 s
+
+   {"file": "MT09_2024_WEB_TEST.glb", "bytes": 2263976, "raw_bytes": 3484536, "draw_calls": 11, "glb_triangles": 55912, "points": 55376, "points_before": 57758, "materials": 11, "textures": 14, "byte_parts": {"position": 443008, "normal": 221504, "uv": 202856, "color": 221504, "index": 335472, "images": 822198}, "extensions": ["EXT_texture_webp", "KHR_materials_clearcoat", "KHR_mesh_quantization", "KHR_texture_transform"], "level": "ultra", "tolerance_mm": 0.14, "triangles": 55912, "nodes": 11, "gzip_bytes": 1667155, "seconds": 57}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

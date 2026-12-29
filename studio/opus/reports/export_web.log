@@ -1,0 +1,8 @@
+00:05.656  blend            | Read blend: "C:\Töfflegal\studio\opus\models\MT09_2024_MASTER.blend"
+42 fine parts taken along, 41 left out
+  gloss bodywork.fender.shell: 69996 -> 9004 -> 9004 triangles, direction error 1.0 -> 1.0 degrees
+  gloss bodywork.tank.body: 110000 -> 1634 -> 2552 triangles, direction error 1.9 -> 1.6 degrees
+  gloss bodywork.tank.fin: 9000 -> 228 -> 358 triangles, direction error 5.7 -> 3.4 degrees
+  gloss bodywork.tank.fin.L: 9000 -> 228 -> 358 triangles, direction error 5.8 -> 3.5 degrees
+  gloss bodywork.tank.wing: 25994 -> 202 -> 394 triangles, direction error 3.3 -> 2.5 degrees
+  gloss bodywork.tank.wing.L: 25994 -> 224 -> 224 triangles, direction error 2.9 -> 2.9 degrees

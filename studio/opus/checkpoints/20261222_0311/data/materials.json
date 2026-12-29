@@ -1,0 +1,463 @@
+{
+ "color_space": "sRGB hex",
+ "materials": {
+  "graphite": {
+   "color": "48484b",
+   "metal": 0.75,
+   "rough": 0.36,
+   "coat": 1.0,
+   "coat_rough": 0.03,
+   "flake": 1,
+   "flop": [
+    1.25,
+    0.5,
+    0.52
+   ],
+   "use": "dark grey metallic body paint (tank, cowl, fender, tail panels); cool, faintly violet",
+   "used": true
+  },
+  "ink": {
+   "color": "08080a",
+   "metal": 0.0,
+   "rough": 0.35,
+   "coat": 1.0,
+   "coat_rough": 0.03,
+   "use": "gloss black paint / piano black",
+   "used": true
+  },
+  "rim": {
+   "color": "00bab2",
+   "metal": 0.0,
+   "rough": 0.38,
+   "spec": 0.3,
+   "coat": 0.0,
+   "coat_rough": 0.15,
+   "peel": 1,
+   "use": "cyan wheel paint (saturated albedo: AgX and the clear coat lighten it to the reference tone)",
+   "used": true
+  },
+  "stripe": {
+   "color": "00bfb8",
+   "metal": 0.0,
+   "rough": 0.3,
+   "spec": 0.35,
+   "coat": 0.15,
+   "coat_rough": 0.08,
+   "use": "cyan decal",
+   "used": true
+  },
+  "print": {
+   "color": "8d9098",
+   "metal": 0.3,
+   "rough": 0.45,
+   "use": "grey printed lettering",
+   "used": true
+  },
+  "white": {
+   "color": "dfe2e4",
+   "metal": 0.0,
+   "rough": 0.45,
+   "use": "white printed lettering",
+   "used": true
+  },
+  "frame": {
+   "color": "34343b",
+   "metal": 0.15,
+   "rough": 0.42,
+   "coat": 0.35,
+   "coat_rough": 0.28,
+   "grain": [
+    "fine",
+    24,
+    0.01
+   ],
+   "use": "satin anthracite paint: main frame, subframe, swingarm",
+   "used": true
+  },
+  "trim": {
+   "color": "121214",
+   "rough": 0.58,
+   "ao": 3,
+   "grain": [
+    "plastic",
+    22,
+    0.045
+   ],
+   "use": "grained black plastic",
+   "used": true
+  },
+  "satin": {
+   "color": "0f0f11",
+   "rough": 0.38,
+   "grain": [
+    "fine",
+    30,
+    0.01
+   ],
+   "use": "smooth satin black plastic",
+   "used": true
+  },
+  "black": {
+   "color": "070708",
+   "rough": 0.5,
+   "use": "plain black, hidden parts",
+   "used": true
+  },
+  "casting": {
+   "color": "1c1c20",
+   "metal": 0.55,
+   "rough": 0.46,
+   "coat": 0.15,
+   "coat_rough": 0.35,
+   "ao": 4,
+   "grain": [
+    "cast",
+    30,
+    0.05
+   ],
+   "use": "painted engine castings",
+   "used": true
+  },
+  "cover": {
+   "color": "131316",
+   "metal": 0.45,
+   "rough": 0.36,
+   "coat": 0.25,
+   "coat_rough": 0.25,
+   "ao": 3,
+   "grain": [
+    "cast",
+    34,
+    0.025
+   ],
+   "use": "painted engine covers",
+   "used": true
+  },
+  "iron": {
+   "color": "2a2a2e",
+   "metal": 0.8,
+   "rough": 0.5,
+   "grain": [
+    "cast",
+    26,
+    0.04
+   ],
+   "use": "dark bare metal",
+   "used": true
+  },
+  "alloy": {
+   "color": "a9abae",
+   "metal": 1,
+   "rough": 0.42,
+   "grain": [
+    "cast",
+    26,
+    0.03
+   ],
+   "use": "bare cast or forged aluminium",
+   "used": true
+  },
+  "machined": {
+   "color": "c6c8ca",
+   "metal": 1,
+   "rough": 0.22,
+   "grain": [
+    "brushed",
+    30,
+    0.004
+   ],
+   "use": "machined aluminium",
+   "used": true
+  },
+  "anodised": {
+   "color": "0d0d0f",
+   "metal": 0.0,
+   "rough": 0.3,
+   "use": "black anodised aluminium: dielectric oxide layer, F0 0.04 (calibrated, colourcal) (fork, bar, clamps)",
+   "used": true
+  },
+  "steel": {
+   "color": "b9bab8",
+   "metal": 1,
+   "rough": 0.3,
+   "use": "zinc-plated screws",
+   "used": true
+  },
+  "dark_steel": {
+   "color": "2b2c2e",
+   "metal": 1,
+   "rough": 0.38,
+   "use": "black oxide screws",
+   "used": true
+  },
+  "chrome": {
+   "color": "e3e6e8",
+   "metal": 1,
+   "rough": 0.05,
+   "use": "hard chrome stanchions, polished levers",
+   "used": true
+  },
+  "disc": {
+   "color": "aeb0b2",
+   "metal": 1,
+   "rough": 0.33,
+   "shader": "disc",
+   "aniso": 0.7,
+   "grain": [
+    "fine",
+    20,
+    0.004
+   ],
+   "use": "brake disc friction ring (circular grinding in Cycles; textures/disc_* = axis at the image corner, 320 mm tile)",
+   "used": true
+  },
+  "chain": {
+   "color": "8f9092",
+   "metal": 1,
+   "rough": 0.36,
+   "use": "chain plates, sprocket",
+   "used": true
+  },
+  "gold": {
+   "color": "b08a3a",
+   "metal": 1,
+   "rough": 0.28,
+   "use": "gold anodised fork preload adjusters, shock adjuster",
+   "used": true
+  },
+  "stainless": {
+   "color": "a8a49e",
+   "metal": 1,
+   "rough": 0.3,
+   "grain": [
+    "brushed",
+    40,
+    0.006
+   ],
+   "use": "brushed stainless collector and silencer",
+   "used": true
+  },
+  "bronze": {
+   "color": "8c7358",
+   "metal": 1,
+   "rough": 0.24,
+   "grain": [
+    "brushed",
+    40,
+    0.003
+   ],
+   "heat": 0.6,
+   "use": "heat-tinted header tubes (temper colour gradient along the pipe in Cycles)",
+   "used": true
+  },
+  "weld": {
+   "color": "7d6d5c",
+   "metal": 1,
+   "rough": 0.42,
+   "use": "weld seams",
+   "used": true
+  },
+  "rubber": {
+   "color": "1c1c1e",
+   "rough": 0.62,
+   "sheen": 0.18,
+   "shader": "tyre",
+   "grain": [
+    "rubber",
+    18,
+    0.02
+   ],
+   "use": "tyre carcass, new: silky mould skin",
+   "used": true
+  },
+  "tread": {
+   "color": "0b0b0c",
+   "rough": 0.8,
+   "use": "tread grooves",
+   "used": false
+  },
+  "sidewall": {
+   "color": "29292b",
+   "rough": 0.4,
+   "sheen": 0.25,
+   "spec": 0.55,
+   "shader": "tyre",
+   "grain": [
+    "rubber",
+    12,
+    0.008
+   ],
+   "rvar": 0.3,
+   "use": "raised tyre lettering: fresh moulded rubber, lighter and glossier than the carcass",
+   "used": true
+  },
+  "hose": {
+   "color": "111112",
+   "rough": 0.55,
+   "grain": [
+    "rubber",
+    14,
+    0.015
+   ],
+   "use": "hoses, cables, grommets",
+   "used": true
+  },
+  "grip": {
+   "color": "161617",
+   "rough": 0.72,
+   "grain": [
+    "rubber",
+    12,
+    0.03
+   ],
+   "use": "handlebar grips",
+   "used": true
+  },
+  "saddle": {
+   "color": "151516",
+   "rough": 0.62,
+   "sheen": 0.12,
+   "grain": [
+    "leather",
+    28,
+    0.09
+   ],
+   "use": "seat cover",
+   "used": true
+  },
+  "stitch": {
+   "color": "2a2a2c",
+   "rough": 0.7,
+   "use": "seat seams",
+   "used": true
+  },
+  "lens": {
+   "color": "ffffff",
+   "rough": 0.02,
+   "transmission": 1.0,
+   "ior": 1.49,
+   "use": "clear polycarbonate lens",
+   "used": true
+  },
+  "smoke": {
+   "color": "3a3d42",
+   "rough": 0.03,
+   "transmission": 0.9,
+   "ior": 1.49,
+   "use": "smoked lens",
+   "used": false
+  },
+  "stop": {
+   "color": "c4060d",
+   "rough": 0.08,
+   "transmission": 0.65,
+   "ior": 1.49,
+   "use": "red lens",
+   "used": true
+  },
+  "amber": {
+   "color": "e8680c",
+   "rough": 0.18,
+   "coat": 0.8,
+   "coat_rough": 0.05,
+   "shader": "reflector",
+   "grain": [
+    "prism",
+    6,
+    0.3
+   ],
+   "use": "amber side reflector",
+   "used": true
+  },
+  "reflex": {
+   "color": "b30810",
+   "rough": 0.18,
+   "coat": 0.8,
+   "coat_rough": 0.05,
+   "grain": [
+    "prism",
+    6,
+    0.3
+   ],
+   "use": "red rear reflector",
+   "used": true
+  },
+  "reflector": {
+   "color": "f0f2f4",
+   "metal": 1,
+   "rough": 0.08,
+   "use": "vacuum-metallised reflector",
+   "used": true
+  },
+  "led": {
+   "color": "f4f8ff",
+   "rough": 0.3,
+   "emit": 2.0,
+   "use": "white LED / light guide",
+   "used": true
+  },
+  "led_red": {
+   "color": "ff1a14",
+   "rough": 0.3,
+   "emit": 1.5,
+   "use": "red LED",
+   "used": true
+  },
+  "led_amber": {
+   "color": "ffa02a",
+   "rough": 0.35,
+   "emit": 0.15,
+   "use": "amber LED, off",
+   "used": true
+  },
+  "mirror": {
+   "color": "f2f4f5",
+   "metal": 1,
+   "rough": 0.01,
+   "use": "mirror glass",
+   "used": true
+  },
+  "lcd": {
+   "color": "050608",
+   "rough": 0.08,
+   "coat": 1.0,
+   "coat_rough": 0.02,
+   "use": "display cover glass",
+   "used": true
+  },
+  "oil": {
+   "color": "3a1c08",
+   "rough": 0.06,
+   "transmission": 0.35,
+   "ior": 1.48,
+   "use": "brake fluid reservoir, smoked amber",
+   "used": true
+  },
+  "core": {
+   "color": "0c0c0d",
+   "metal": 0.6,
+   "rough": 0.5,
+   "use": "radiator core",
+   "used": true
+  },
+  "carbon": {
+   "color": "1a1b1e",
+   "rough": 0.22,
+   "coat": 1.0,
+   "coat_rough": 0.03,
+   "grain": [
+    "carbon",
+    16,
+    0.05
+   ],
+   "use": "2/2 twill carbon under clear coat (accessories)",
+   "used": false
+  },
+  "red": {
+   "color": "b5121a",
+   "rough": 0.4,
+   "use": "red switch, warning parts",
+   "used": true
+  }
+ }
+}

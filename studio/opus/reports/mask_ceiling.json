@@ -1,0 +1,6 @@
+{
+ "iou_ceiling": 0.9844,
+ "edge_floor_mm": 1.4,
+ "pixel_mm": 2.95,
+ "frames": 36
+}

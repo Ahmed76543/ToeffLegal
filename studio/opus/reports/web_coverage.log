@@ -1,0 +1,13 @@
+1079876 visible points, x -1069 to 1015, y 2 to 1298, z -435 to 436 mm
+MT09_2024_WEB_MOBILE.glb: 99.34 % of the visible points covered, 6 parts missing or bent, 5 left out on purpose
+   7448 px  99 %  cooling.radiator.core_web (black)
+    524 px  83 %  tail.rider_seat.damper_R (rubber)
+    516 px  82 %  tail.rider_seat.damper_L (rubber)
+    184 px  96 %  cockpit.ignition_key (black)
+    108 px  28 %  cockpit.reservoir_bracket (zinc)
+     48 px  57 %  cockpit.switch_right_screw.0 (dark_steel)
+MT09_2024_WEB.glb: 99.40 % of the visible points covered, 1 parts missing or bent, 5 left out on purpose
+   7368 px  98 %  cooling.radiator.core_web (black)
+MT09_2024_WEB_ULTRA.glb: 99.35 % of the visible points covered, 2 parts missing or bent, 1 left out on purpose
+   7196 px  95 %  cooling.radiator.core_web (black)
+   1608 px  37 %  wheels.front.bandL (sidewall)

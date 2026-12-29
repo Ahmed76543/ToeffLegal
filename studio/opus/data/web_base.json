@@ -1,0 +1,764 @@
+{
+ "midnight_cyan": {
+  "alloy": {
+   "baseColorFactor": [
+    0.3967552185058594,
+    0.40724021196365356,
+    0.423267662525177,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.8399999737739563,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "anodised": {
+   "baseColorFactor": [
+    0.02955683507025242,
+    0.02955683507025242,
+    0.03189603239297867,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.2800000011920929,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "black": {
+   "baseColorFactor": [
+    0.0423114113509655,
+    0.0423114113509655,
+    0.04373503103852272,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.5,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "casting": {
+   "baseColorFactor": [
+    0.05951123684644699,
+    0.05951123684644699,
+    0.06301001459360123,
+    1
+   ],
+   "metallicFactor": 0.25,
+   "roughnessFactor": 0.9200000166893005,
+   "clearcoatFactor": 0.15000000596046448,
+   "clearcoatRoughnessFactor": 0.3499999940395355
+  },
+  "core": {
+   "baseColorFactor": [
+    0.37123769521713257,
+    0.3762621283531189,
+    0.38642942905426025,
+    1
+   ],
+   "metallicFactor": 0.15000000596046448,
+   "roughnessFactor": 0.5,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "cover": {
+   "baseColorFactor": [
+    0.03189603239297867,
+    0.03189603239297867,
+    0.03433980792760849,
+    1
+   ],
+   "metallicFactor": 0.20000000298023224,
+   "roughnessFactor": 0.7200000286102295,
+   "clearcoatFactor": 0.25,
+   "clearcoatRoughnessFactor": 0.25
+  },
+  "dark_steel": {
+   "baseColorFactor": [
+    0.15592646598815918,
+    0.15896083414554596,
+    0.16826939582824707,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.3799999952316284,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "frame": {
+   "baseColorFactor": [
+    0.02955683507025242,
+    0.02955683507025242,
+    0.03189603239297867,
+    1
+   ],
+   "metallicFactor": 0.15000000596046448,
+   "roughnessFactor": 0.8399999737739563,
+   "clearcoatFactor": 0.3499999940395355,
+   "clearcoatRoughnessFactor": 0.2800000011920929
+  },
+  "hose": {
+   "baseColorFactor": [
+    0.03433980792760849,
+    0.03433980792760849,
+    0.03560131415724754,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 1,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "iron": {
+   "baseColorFactor": [
+    0.023153366521000862,
+    0.023153366521000862,
+    0.027320891618728638,
+    1
+   ],
+   "metallicFactor": 0.800000011920929,
+   "roughnessFactor": 1,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "oil": {
+   "baseColorFactor": [
+    0.0423114113509655,
+    0.011612244881689548,
+    0.002428215928375721,
+    0.8799999952316284
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.05999999865889549,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "plastic": {
+   "baseColorFactor": [
+    0.011612244881689548,
+    0.011612244881689548,
+    0.012286487966775894,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 1,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "satin": {
+   "baseColorFactor": [
+    0.023153366521000862,
+    0.023153366521000862,
+    0.024157632142305374,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.6600000262260437,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "steel": {
+   "baseColorFactor": [
+    0.14995978772640228,
+    0.15292614698410034,
+    0.15292614698410034,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.3499999940395355,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "trim": {
+   "baseColorFactor": [
+    0.045186202973127365,
+    0.045186202973127365,
+    0.04666508734226227,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 1,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "zinc": {
+   "baseColorFactor": [
+    0.4564110338687897,
+    0.46207699179649353,
+    0.4677838087081909,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.30000001192092896,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "lcd": {
+   "baseColorFactor": [
+    0.002428215928375721,
+    0.0027317428030073643,
+    0.0030352699104696512,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.44999998807907104,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "print": {
+   "baseColorFactor": [
+    0.26635560393333435,
+    0.2788942754268646,
+    0.31398871541023254,
+    1
+   ],
+   "metallicFactor": 0.30000001192092896,
+   "roughnessFactor": 0.44999998807907104,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "red": {
+   "baseColorFactor": [
+    0.46207699179649353,
+    0.006048833020031452,
+    0.01032982300966978,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.4000000059604645,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "titan": {
+   "baseColorFactor": [
+    0.18447498977184296,
+    0.18782077729701996,
+    0.19806931912899017,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.7200000286102295,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "machined": {
+   "baseColorFactor": [
+    0.5647115111351013,
+    0.577580451965332,
+    0.5906188488006592,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.4399999976158142,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "silver": {
+   "baseColorFactor": [
+    0.68668532371521,
+    0.6795424818992615,
+    0.6307571530342102,
+    1
+   ],
+   "metallicFactor": 0.3499999940395355,
+   "roughnessFactor": 0.8399999737739563,
+   "clearcoatFactor": 0.20000000298023224,
+   "clearcoatRoughnessFactor": 0.30000001192092896
+  },
+  "amber": {
+   "baseColorFactor": [
+    0.8549926280975342,
+    0.2961382567882538,
+    0.05126945674419403,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.36000001430511475,
+   "clearcoatFactor": 0.800000011920929,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "chrome": {
+   "baseColorFactor": [
+    0.4564110338687897,
+    0.4677838087081909,
+    0.4793201684951782,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.05000000074505806,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "rim": {
+   "baseColorFactor": [
+    0.0033465358428657055,
+    0.4677838087081909,
+    0.4793201684951782,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.3799999952316284,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.15000000596046448
+  },
+  "rubber": {
+   "baseColorFactor": [
+    0.03688944876194,
+    0.03688944876194,
+    0.0382043719291687,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 1,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "sidewall": {
+   "baseColorFactor": [
+    0.0423114113509655,
+    0.0423114113509655,
+    0.04373503103852272,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.800000011920929,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "cowl": {
+   "baseColorFactor": [
+    0.10461648553609848,
+    0.10461648553609848,
+    0.11953842639923096,
+    1
+   ],
+   "metallicFactor": 0.8999999761581421,
+   "roughnessFactor": 0.3100000023841858,
+   "clearcoatFactor": 1,
+   "clearcoatRoughnessFactor": 0.019999999552965164
+  },
+  "led": {
+   "baseColorFactor": [
+    0.7605245113372803,
+    0.7912979125976562,
+    0.8227857351303101,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.2199999988079071,
+   "clearcoatFactor": 0.800000011920929,
+   "clearcoatRoughnessFactor": 0.03999999910593033
+  },
+  "lens": {
+   "baseColorFactor": [
+    1,
+    1,
+    1,
+    0.20000000298023224
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.019999999552965164,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "optic": {
+   "baseColorFactor": [
+    0.7379103899002075,
+    0.7681511640548706,
+    0.8069522380828857,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.30000001192092896,
+   "clearcoatFactor": 0.6000000238418579,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "ink": {
+   "baseColorFactor": [
+    0.002428215928375721,
+    0.002428215928375721,
+    0.0030352699104696512,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.3499999940395355,
+   "clearcoatFactor": 1,
+   "clearcoatRoughnessFactor": 0
+  },
+  "chain": {
+   "baseColorFactor": [
+    0.2917706370353699,
+    0.2961382567882538,
+    0.3049873113632202,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.36000001430511475,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "bronze": {
+   "baseColorFactor": [
+    0.4793201684951782,
+    0.41788506507873535,
+    0.3277781009674072,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.7200000286102295,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "stainless": {
+   "baseColorFactor": [
+    0.32314321398735046,
+    0.30946892499923706,
+    0.28314873576164246,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.47999998927116394,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "weld": {
+   "baseColorFactor": [
+    0.2622506618499756,
+    0.20863686501979828,
+    0.15292614698410034,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.4000000059604645,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "disc": {
+   "baseColorFactor": [
+    0.6307571530342102,
+    0.637596845626831,
+    0.6444796919822693,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.800000011920929,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "fairing": {
+   "baseColorFactor": [
+    0.002428215928375721,
+    0.002428215928375721,
+    0.0030352699104696512,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.3499999940395355,
+   "clearcoatFactor": 1,
+   "clearcoatRoughnessFactor": 0
+  },
+  "lettering": {
+   "baseColorFactor": [
+    0.7379103899002075,
+    0.7605245113372803,
+    0.7758222222328186,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.44999998807907104,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "reflector": {
+   "baseColorFactor": [
+    0.6444796919822693,
+    0.6653872728347778,
+    0.68668532371521,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.25999999046325684,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "grip": {
+   "baseColorFactor": [
+    0.03433980792760849,
+    0.03433980792760849,
+    0.03433980792760849,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 1,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "smoke": {
+   "baseColorFactor": [
+    0.0423114113509655,
+    0.04666508734226227,
+    0.05448027700185776,
+    0.7200000286102295
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.029999999329447746,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "mirror": {
+   "baseColorFactor": [
+    0.8879231214523315,
+    0.9046611785888672,
+    0.9130986332893372,
+    1
+   ],
+   "metallicFactor": 1,
+   "roughnessFactor": 0.009999999776482582,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "saddle": {
+   "baseColorFactor": [
+    0.03189603239297867,
+    0.03189603239297867,
+    0.03310476616024971,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 1,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "reflex": {
+   "baseColorFactor": [
+    0.4793201684951782,
+    0.0030352699104696512,
+    0.0036765073891729116,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8399999737739563,
+   "clearcoatFactor": 0.3499999940395355,
+   "clearcoatRoughnessFactor": 0.11999999731779099
+  },
+  "stop": {
+   "baseColorFactor": [
+    0.8227857351303101,
+    0.02955683507025242,
+    0.039546236395835876,
+    0.8799999952316284
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.05000000074505806,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "graphite": {
+   "baseColorFactor": [
+    0.09305896610021591,
+    0.09305896610021591,
+    0.10702310502529144,
+    1
+   ],
+   "metallicFactor": 0.8999999761581421,
+   "roughnessFactor": 0.28999999165534973,
+   "clearcoatFactor": 1,
+   "clearcoatRoughnessFactor": 0.019999999552965164
+  },
+  "model_print": {
+   "baseColorFactor": [
+    0.2746773064136505,
+    0.28314873576164246,
+    0.3613067865371704,
+    1
+   ],
+   "metallicFactor": 0.20000000298023224,
+   "roughnessFactor": 0.4000000059604645,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05000000074505806
+  },
+  "stripe": {
+   "baseColorFactor": [
+    0.0033465358428657055,
+    0.44520118832588196,
+    0.4677838087081909,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.30000001192092896,
+   "clearcoatFactor": 0.15000000596046448,
+   "clearcoatRoughnessFactor": 0.07999999821186066
+  }
+ },
+ "icon_blue": {
+  "cowl": {
+   "baseColorFactor": [
+    0.0762,
+    0.0823,
+    0.1384,
+    1
+   ],
+   "metallicFactor": 0.25,
+   "roughnessFactor": 0.48,
+   "clearcoatFactor": 0.15,
+   "clearcoatRoughnessFactor": 0.35
+  },
+  "fairing": {
+   "baseColorFactor": [
+    0.0595,
+    0.0648,
+    0.117,
+    1
+   ],
+   "metallicFactor": 0.25,
+   "roughnessFactor": 0.48,
+   "clearcoatFactor": 0.15,
+   "clearcoatRoughnessFactor": 0.35
+  },
+  "graphite": {
+   "baseColorFactor": [
+    0.0194,
+    0.0423,
+    0.5395,
+    1
+   ],
+   "metallicFactor": 0.8,
+   "roughnessFactor": 0.29,
+   "clearcoatFactor": 1.0,
+   "clearcoatRoughnessFactor": 0.02
+  },
+  "lettering": {
+   "baseColorFactor": [
+    0.0242,
+    0.0595,
+    0.5776,
+    1
+   ],
+   "metallicFactor": 0.0,
+   "roughnessFactor": 0.45,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05
+  },
+  "model_print": {
+   "baseColorFactor": [
+    0.0369,
+    0.4397,
+    1.0,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.4,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05
+  },
+  "rim": {
+   "baseColorFactor": [
+    0.0091,
+    0.0091,
+    0.3325,
+    1
+   ],
+   "metallicFactor": 0.0,
+   "roughnessFactor": 0.38,
+   "clearcoatFactor": 0.0,
+   "clearcoatRoughnessFactor": 0.15
+  },
+  "stripe": {
+   "baseColorFactor": [
+    0.0369,
+    0.4397,
+    1.0,
+    1
+   ],
+   "metallicFactor": 0.0,
+   "roughnessFactor": 0.3,
+   "clearcoatFactor": 0.15,
+   "clearcoatRoughnessFactor": 0.08
+  }
+ },
+ "tech_black": {
+  "cowl": {
+   "baseColorFactor": [
+    0.0176,
+    0.0176,
+    0.0185,
+    1
+   ],
+   "metallicFactor": 0.9,
+   "roughnessFactor": 0.31,
+   "clearcoatFactor": 0.55,
+   "clearcoatRoughnessFactor": 0.14
+  },
+  "fairing": {
+   "baseColorFactor": [
+    0.006,
+    0.006,
+    0.0065,
+    1
+   ],
+   "metallicFactor": 0.0,
+   "roughnessFactor": 0.35,
+   "clearcoatFactor": 0.8,
+   "clearcoatRoughnessFactor": 0.12
+  },
+  "graphite": {
+   "baseColorFactor": [
+    0.0203,
+    0.0203,
+    0.0212,
+    1
+   ],
+   "metallicFactor": 0.9,
+   "roughnessFactor": 0.29,
+   "clearcoatFactor": 0.55,
+   "clearcoatRoughnessFactor": 0.14
+  },
+  "lettering": {
+   "baseColorFactor": [
+    0.7379,
+    0.7605,
+    0.7758,
+    1
+   ],
+   "metallicFactor": 0.0,
+   "roughnessFactor": 0.45,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05
+  },
+  "model_print": {
+   "baseColorFactor": [
+    0.2016,
+    0.2016,
+    0.2086,
+    1
+   ],
+   "metallicFactor": 0.2,
+   "roughnessFactor": 0.4,
+   "clearcoatFactor": 0,
+   "clearcoatRoughnessFactor": 0.05
+  },
+  "rim": {
+   "baseColorFactor": [
+    0.0144,
+    0.0144,
+    0.0152,
+    1
+   ],
+   "metallicFactor": 0.0,
+   "roughnessFactor": 0.38,
+   "clearcoatFactor": 0.0,
+   "clearcoatRoughnessFactor": 0.15
+  },
+  "stripe": {
+   "baseColorFactor": [
+    0.1248,
+    0.1248,
+    0.1274,
+    1
+   ],
+   "metallicFactor": 0.0,
+   "roughnessFactor": 0.3,
+   "clearcoatFactor": 0.15,
+   "clearcoatRoughnessFactor": 0.08
+  }
+ }
+}

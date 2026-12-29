@@ -1,0 +1,44 @@
+00:02.469  blend            | Read blend: "C:\Töfflegal\studio\opus\models\MT09_2024_MASTER.blend"
+00:04.344  blend            | Read blend: "C:\Töfflegal\studio\opus\models\MT09_2024_MASTER.blend"
+C:\Töfflegal\studio\opus\src\gbuffer.py:13: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); out = t.nodes.new('ShaderNodeOutputMaterial'); em = t.nodes.new('ShaderNodeEmission'); t.links.new(em.outputs[0], out.inputs['Surface']); build(t, em.inputs['Color']); return m
+00:07.375  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:08.531  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:09.672  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:10.813  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:11.953  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:13.125  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:14.266  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:15.406  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:16.500  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:17.610  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:18.719  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:19.860  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:20.953  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:22.016  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:23.094  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:24.156  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:25.250  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:26.375  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:27.500  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:28.625  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:29.735  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:30.860  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:31.985  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:33.125  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:34.250  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:35.360  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:36.485  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:37.610  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:38.703  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:39.781  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:40.844  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:41.906  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:42.969  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:44.047  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:45.110  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+00:46.266  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\gbuf\tmp26248.exr'
+gbuffer 36 frames 1073 parts 42 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

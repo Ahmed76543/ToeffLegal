@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>MT-09: Vergleich im Viewer</title><style>html,body{margin:0;background:#f4f4f2}body{display:grid;grid-template-columns:repeat(2,620px)}iframe,div{width:620px;height:560px;border:0;overflow:hidden;position:relative}b{position:absolute;left:8px;top:6px;font:13px sans-serif;z-index:2}img{height:100%}</style>
+<body><script>
+// several models side by side in the real viewer: compare.html?m=A.glb,B.glb&turn=0[&ref=ref.jpg]
+const q=new URLSearchParams(location.search);if(q.get('ref'))document.body.insertAdjacentHTML('beforeend',`<div><b>Foto</b><img src="${q.get('ref')}"></div>`)
+for(const m of q.get('m').split(','))document.body.insertAdjacentHTML('beforeend',`<iframe src="bench.html?glb=${m}&still=1&turn=${q.get('turn')||0}"></iframe>`)
+</script>

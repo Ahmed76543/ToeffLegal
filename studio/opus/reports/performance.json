@@ -1,0 +1,93 @@
+{
+ "export": {
+  "web": {
+   "file": "MT09_2024_WEB.glb",
+   "bytes": 8311968,
+   "raw_bytes": 15639764,
+   "draw_calls": 203,
+   "glb_triangles": 273159,
+   "materials": 49,
+   "textures": 42,
+   "byte_parts": {
+    "position": 2665760,
+    "normal": 1332880,
+    "uv": 675652,
+    "color": 1332880,
+    "index": 1638954,
+    "images": 445562
+   },
+   "extensions": [
+    "EXT_texture_webp",
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization",
+    "KHR_texture_transform"
+   ],
+   "level": "web",
+   "tolerance_mm": 0.38,
+   "triangles": 273159,
+   "nodes": 203,
+   "gzip_bytes": 4280919,
+   "seconds": 1115
+  },
+  "mobile": {
+   "file": "MT09_2024_WEB_MOBILE.glb",
+   "bytes": 3424688,
+   "raw_bytes": 7437408,
+   "draw_calls": 202,
+   "glb_triangles": 89939,
+   "points": 136624,
+   "points_before": 163426,
+   "materials": 48,
+   "textures": 40,
+   "byte_parts": {
+    "position": 1092992,
+    "normal": 546496,
+    "uv": 344240,
+    "color": 546496,
+    "index": 539634,
+    "images": 137002
+   },
+   "extensions": [
+    "EXT_texture_webp",
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization",
+    "KHR_texture_transform"
+   ],
+   "level": "mobile",
+   "tolerance_mm": 1.1,
+   "triangles": 89939,
+   "nodes": 202,
+   "gzip_bytes": 1821431,
+   "seconds": 1412
+  },
+  "ultra": {
+   "file": "MT09_2024_WEB_ULTRA.glb",
+   "bytes": 20996144,
+   "raw_bytes": 39085728,
+   "draw_calls": 212,
+   "glb_triangles": 731156,
+   "materials": 51,
+   "textures": 42,
+   "byte_parts": {
+    "position": 6640872,
+    "normal": 3320436,
+    "uv": 1839788,
+    "color": 3320436,
+    "index": 4386936,
+    "images": 1257126
+   },
+   "extensions": [
+    "EXT_texture_webp",
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization",
+    "KHR_texture_transform"
+   ],
+   "level": "ultra",
+   "tolerance_mm": 0.14,
+   "triangles": 731156,
+   "nodes": 212,
+   "gzip_bytes": 11175882,
+   "seconds": 1351
+  }
+ }
+}

@@ -1,0 +1,6890 @@
+{
+ "units": "position_mm: bike frame in mm (x forward, y up, z rider right, origin on the ground midway between the axles). position_web_m: the same in metres = glTF/three.js frame of MT09_2024_WEB.glb. position_accessories_mm: frame of toeffcheck/img/studio/accessories.js (origin below the rear axle). rotation_quat_xyzw: local +Y = axis, local +X = forward.",
+ "mounts": [
+  {
+   "id": "belly_pan_left",
+   "slot": "bellyPan",
+   "module": "engine",
+   "part": "engine.oil_pan",
+   "position_mm": [
+    41.1,
+    252.8,
+    -151.9
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "pan rail bolt, frame 23",
+   "part_exists": true,
+   "position_web_m": [
+    0.0411,
+    0.2528,
+    -0.1519
+   ],
+   "position_accessories_mm": [
+    756.1,
+    252.8,
+    -151.9
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "belly_pan_right",
+   "slot": "bellyPan",
+   "module": "engine",
+   "part": "engine.oil_pan",
+   "position_mm": [
+    32.5,
+    250.9,
+    128.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "pan rail bolt, frame 5",
+   "part_exists": true,
+   "position_web_m": [
+    0.0325,
+    0.2509,
+    0.128
+   ],
+   "position_accessories_mm": [
+    747.5,
+    250.9,
+    128.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "chain_front_sprocket",
+   "slot": "chain",
+   "module": "suspension",
+   "part": "suspension.chain.sprocket_front",
+   "position_mm": [
+    -93.52,
+    396.0,
+    -113.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "16T 525",
+   "note": "y from the upper run (Bild 23), x from the 108-link loop (taut), +-8 mm",
+   "part_exists": true,
+   "position_web_m": [
+    -0.09352,
+    0.396,
+    -0.113
+   ],
+   "position_accessories_mm": [
+    621.48,
+    396.0,
+    -113.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "chain_rear_sprocket",
+   "slot": "chain",
+   "module": "wheels",
+   "part": "wheels.rear.sprocket_carrier",
+   "position_mm": [
+    -715.0,
+    315.0,
+    -113.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "rear sprocket centre = rear axle; chain line z -113 from the stereo cloud (sprocket at r 70..95), +-3 mm",
+   "part_exists": true,
+   "position_web_m": [
+    -0.715,
+    0.315,
+    -0.113
+   ],
+   "position_accessories_mm": [
+    0.0,
+    315.0,
+    -113.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "chain_rear_sprocket_face",
+   "slot": "chain",
+   "module": "suspension",
+   "part": "suspension.chain.sprocket_rear",
+   "position_mm": [
+    -715.0,
+    315.0,
+    -116.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "45T 525, 5x M10 on r 66",
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    -0.715,
+    0.315,
+    -0.1165
+   ],
+   "position_accessories_mm": [
+    0.0,
+    315.0,
+    -116.5
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "chain_sprocket_studs",
+   "slot": "chain",
+   "module": "wheels",
+   "part": "wheels.rear.sprocket_carrier",
+   "position_mm": [
+    -655.08,
+    334.47,
+    -108.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10 x5",
+   "note": "first stud; stud circle r 63 and angle ESTIMATED (hidden behind sprocket)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.65508,
+    0.33447,
+    -0.108
+   ],
+   "position_accessories_mm": [
+    59.92,
+    334.47,
+    -108.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_sprocket",
+   "slot": "chain",
+   "module": "engine",
+   "part": "engine.sprocket_cover",
+   "position_mm": [
+    -93.5,
+    396.0,
+    -113.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "countershaft",
+   "note": "front sprocket centre on the countershaft (suspension.chain.sprocket_front); cover window disc centre (-94.4, 397)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.0935,
+    0.396,
+    -0.113
+   ],
+   "position_accessories_mm": [
+    621.5,
+    396.0,
+    -113.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "frame_rear_upper_bolt_l",
+   "slot": "crashBar",
+   "module": "chassis",
+   "part": "chassis.frame_L",
+   "position_mm": [
+    -168.0,
+    518.0,
+    -172.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M12x1.25",
+   "note": "upper rear engine mount; thread size estimated",
+   "part_exists": true,
+   "position_web_m": [
+    -0.168,
+    0.518,
+    -0.172
+   ],
+   "position_accessories_mm": [
+    547.0,
+    518.0,
+    -172.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "frame_rear_upper_bolt_r",
+   "slot": "crashBar",
+   "module": "chassis",
+   "part": "chassis.frame_R",
+   "position_mm": [
+    -168.0,
+    518.0,
+    172.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M12x1.25",
+   "note": "upper rear engine mount; thread size estimated",
+   "part_exists": true,
+   "position_web_m": [
+    -0.168,
+    0.518,
+    0.172
+   ],
+   "position_accessories_mm": [
+    547.0,
+    518.0,
+    172.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "daylight_left",
+   "slot": "dayLight",
+   "module": "lighting",
+   "part": "lighting.drl_lens.left",
+   "position_mm": [
+    595.23,
+    811.0,
+    -72.0
+   ],
+   "axis": [
+    0.6964,
+    0.2284,
+    -0.6803
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": null,
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    0.59523,
+    0.811,
+    -0.072
+   ],
+   "position_accessories_mm": [
+    1310.23,
+    811.0,
+    -72.0
+   ],
+   "rotation_quat_xyzw": [
+    0.17689,
+    0.68462,
+    -0.59541,
+    0.38143
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "daylight_right",
+   "slot": "dayLight",
+   "module": "lighting",
+   "part": "lighting.drl_lens.right",
+   "position_mm": [
+    595.23,
+    811.0,
+    72.0
+   ],
+   "axis": [
+    0.6964,
+    0.2284,
+    0.6803
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": null,
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    0.59523,
+    0.811,
+    0.072
+   ],
+   "position_accessories_mm": [
+    1310.23,
+    811.0,
+    72.0
+   ],
+   "rotation_quat_xyzw": [
+    0.17689,
+    0.68462,
+    0.59541,
+    -0.38143
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "oil_drain_plug",
+   "slot": "drainPlug",
+   "module": "engine",
+   "part": "engine.oil_pan",
+   "position_mm": [
+    85.0,
+    147.0,
+    -43.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M14x1.5",
+   "note": "sump bottom y 147-150 (cloud), x/z from the FIA front photo, est. ±8 mm",
+   "part_exists": true,
+   "position_web_m": [
+    0.085,
+    0.147,
+    -0.043
+   ],
+   "position_accessories_mm": [
+    800.0,
+    147.0,
+    -43.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "alternator_cover_centre",
+   "slot": "engineCover",
+   "module": "engine",
+   "part": "engine.alternator_cover",
+   "position_mm": [
+    49.1,
+    391.7,
+    -245.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "cap centre, frame 23 pick 951,738",
+   "part_exists": true,
+   "position_web_m": [
+    0.0491,
+    0.3917,
+    -0.245
+   ],
+   "position_accessories_mm": [
+    764.1,
+    391.7,
+    -245.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "clutch_cover_centre",
+   "slot": "engineCover",
+   "module": "engine",
+   "part": "engine.clutch_cover",
+   "position_mm": [
+    -64.8,
+    454.3,
+    253.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "insert disc centre, frame 5 pick 970,695",
+   "part_exists": true,
+   "position_web_m": [
+    -0.0648,
+    0.4543,
+    0.2535
+   ],
+   "position_accessories_mm": [
+    650.2,
+    454.3,
+    253.5
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "engine_guard_left",
+   "slot": "engineGuard",
+   "module": "engine",
+   "part": "engine.oil_pan",
+   "position_mm": [
+    -5.5,
+    253.7,
+    -144.1
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "rear pan rail bolt, frame 23",
+   "part_exists": true,
+   "position_web_m": [
+    -0.0055,
+    0.2537,
+    -0.1441
+   ],
+   "position_accessories_mm": [
+    709.5,
+    253.7,
+    -144.1
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "engine_guard_right",
+   "slot": "engineGuard",
+   "module": "engine",
+   "part": "engine.oil_pan",
+   "position_mm": [
+    -72.7,
+    254.9,
+    123.1
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "rear pan rail bolt, frame 5",
+   "part_exists": true,
+   "position_web_m": [
+    -0.0727,
+    0.2549,
+    0.1231
+   ],
+   "position_accessories_mm": [
+    642.3,
+    254.9,
+    123.1
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "exhaust_hanger",
+   "slot": "exhaust",
+   "module": "exhaust",
+   "part": "exhaust.hanger_tab",
+   "position_mm": [
+    -123.8,
+    254.5,
+    134.6
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8",
+   "note": "silencer hanger bolt through the lower right footrest bracket (tri 5/2 rms .6 px)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.1238,
+    0.2545,
+    0.1346
+   ],
+   "position_accessories_mm": [
+    591.2,
+    254.5,
+    134.6
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "exhaust_link_joint",
+   "slot": "exhaust",
+   "module": "exhaust",
+   "part": "exhaust.downpipe",
+   "position_mm": [
+    148.0,
+    203.0,
+    18.0
+   ],
+   "axis": [
+    -0.7943,
+    0.0019,
+    0.6075
+   ],
+   "forward": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "size": "OD 64",
+   "note": "weld ring downpipe -> catalyst/silencer; tube OD 64 mm, axis points rearward (tri 5/2 + cloud)",
+   "part_exists": true,
+   "position_web_m": [
+    0.148,
+    0.203,
+    0.018
+   ],
+   "position_accessories_mm": [
+    863.0,
+    203.0,
+    18.0
+   ],
+   "rotation_quat_xyzw": [
+    0.22655,
+    0.22698,
+    0.66912,
+    0.6704
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "exhaust_outlet_L",
+   "slot": "exhaust",
+   "module": "exhaust",
+   "part": "exhaust.tailpipe.L",
+   "position_mm": [
+    -292.8,
+    153.7,
+    -49.0
+   ],
+   "axis": [
+    -0.27,
+    -0.9001,
+    -0.342
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "OD 34",
+   "note": "tailpipe mouth centre, axis = gas flow (tri rms .2 px)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.2928,
+    0.1537,
+    -0.049
+   ],
+   "position_accessories_mm": [
+    422.2,
+    153.7,
+    -49.0
+   ],
+   "rotation_quat_xyzw": [
+    0.97439,
+    -0.13403,
+    -0.0246,
+    -0.17888
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "exhaust_outlet_R",
+   "slot": "exhaust",
+   "module": "exhaust",
+   "part": "exhaust.tailpipe",
+   "position_mm": [
+    -288.7,
+    153.7,
+    46.8
+   ],
+   "axis": [
+    -0.27,
+    -0.9001,
+    0.342
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "OD 34",
+   "note": "tailpipe mouth centre, axis = gas flow (tri rms .2 px)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.2887,
+    0.1537,
+    0.0468
+   ],
+   "position_accessories_mm": [
+    426.3,
+    153.7,
+    46.8
+   ],
+   "rotation_quat_xyzw": [
+    0.97439,
+    -0.13403,
+    0.0246,
+    0.17888
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "exhaust_port_1",
+   "slot": "exhaust",
+   "module": "exhaust",
+   "part": "exhaust.header_1.flange",
+   "position_mm": [
+    245.5,
+    518.0,
+    87.0
+   ],
+   "axis": [
+    0.6391,
+    -0.7691,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "2x M8 stud",
+   "note": "flange face centre, axis = gas flow; GESCHÄTZT ±10 mm (Kopf verdeckt, interfaces_engine.txt)",
+   "part_exists": true,
+   "position_web_m": [
+    0.2455,
+    0.518,
+    0.087
+   ],
+   "position_accessories_mm": [
+    960.5,
+    518.0,
+    87.0
+   ],
+   "rotation_quat_xyzw": [
+    0.66504,
+    0.24025,
+    0.66504,
+    -0.24025
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "exhaust_port_2",
+   "slot": "exhaust",
+   "module": "exhaust",
+   "part": "exhaust.header_2.flange",
+   "position_mm": [
+    245.5,
+    518.0,
+    0.0
+   ],
+   "axis": [
+    0.6391,
+    -0.7691,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "2x M8 stud",
+   "note": "flange face centre, axis = gas flow; GESCHÄTZT ±10 mm (Kopf verdeckt, interfaces_engine.txt)",
+   "part_exists": true,
+   "position_web_m": [
+    0.2455,
+    0.518,
+    0.0
+   ],
+   "position_accessories_mm": [
+    960.5,
+    518.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.66504,
+    0.24025,
+    0.66504,
+    -0.24025
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "exhaust_port_3",
+   "slot": "exhaust",
+   "module": "exhaust",
+   "part": "exhaust.header_3.flange",
+   "position_mm": [
+    245.5,
+    518.0,
+    -87.0
+   ],
+   "axis": [
+    0.6391,
+    -0.7691,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "2x M8 stud",
+   "note": "flange face centre, axis = gas flow; GESCHÄTZT ±10 mm (Kopf verdeckt, interfaces_engine.txt)",
+   "part_exists": true,
+   "position_web_m": [
+    0.2455,
+    0.518,
+    -0.087
+   ],
+   "position_accessories_mm": [
+    960.5,
+    518.0,
+    -87.0
+   ],
+   "rotation_quat_xyzw": [
+    0.66504,
+    0.24025,
+    0.66504,
+    -0.24025
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "fork_seal_left",
+   "slot": "forkSeal",
+   "module": "suspension",
+   "part": "suspension.fork.dust_seal_L",
+   "position_mm": [
+    622.29,
+    497.0,
+    -105.2
+   ],
+   "axis": [
+    -0.4175,
+    0.9087,
+    0.0
+   ],
+   "forward": [
+    0.9087,
+    0.4175,
+    0.0
+   ],
+   "size": "41 mm stanchion",
+   "note": "lower edge of the outer tube / dust seal (Bild 5/23, y 497), axis = fork axis",
+   "part_exists": true,
+   "position_web_m": [
+    0.62229,
+    0.497,
+    -0.1052
+   ],
+   "position_accessories_mm": [
+    1337.29,
+    497.0,
+    -105.2
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.21368,
+    0.9769
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "fork_seal_right",
+   "slot": "forkSeal",
+   "module": "suspension",
+   "part": "suspension.fork.dust_seal_R",
+   "position_mm": [
+    622.29,
+    497.0,
+    105.2
+   ],
+   "axis": [
+    -0.4175,
+    0.9087,
+    0.0
+   ],
+   "forward": [
+    0.9087,
+    0.4175,
+    0.0
+   ],
+   "size": "41 mm stanchion",
+   "note": "lower edge of the outer tube / dust seal (Bild 5/23, y 497), axis = fork axis",
+   "part_exists": true,
+   "position_web_m": [
+    0.62229,
+    0.497,
+    0.1052
+   ],
+   "position_accessories_mm": [
+    1337.29,
+    497.0,
+    105.2
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.21368,
+    0.9769
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "engine_bracket_bolt_l0",
+   "slot": "frameSlider",
+   "module": "chassis",
+   "part": "chassis.engine_bracket_L",
+   "position_mm": [
+    73.0,
+    637.0,
+    -156.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8 (estimated)",
+   "note": "head plate bolt, outer face of the plate",
+   "part_exists": true,
+   "position_web_m": [
+    0.073,
+    0.637,
+    -0.156
+   ],
+   "position_accessories_mm": [
+    788.0,
+    637.0,
+    -156.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "engine_bracket_bolt_l1",
+   "slot": "frameSlider",
+   "module": "chassis",
+   "part": "chassis.engine_bracket_L",
+   "position_mm": [
+    112.0,
+    637.0,
+    -156.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8 (estimated)",
+   "note": "head plate bolt, outer face of the plate",
+   "part_exists": true,
+   "position_web_m": [
+    0.112,
+    0.637,
+    -0.156
+   ],
+   "position_accessories_mm": [
+    827.0,
+    637.0,
+    -156.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "engine_bracket_bolt_l2",
+   "slot": "frameSlider",
+   "module": "chassis",
+   "part": "chassis.engine_bracket_L",
+   "position_mm": [
+    130.0,
+    663.0,
+    -156.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8 (estimated)",
+   "note": "head plate bolt, outer face of the plate",
+   "part_exists": true,
+   "position_web_m": [
+    0.13,
+    0.663,
+    -0.156
+   ],
+   "position_accessories_mm": [
+    845.0,
+    663.0,
+    -156.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "engine_bracket_bolt_r0",
+   "slot": "frameSlider",
+   "module": "chassis",
+   "part": "chassis.engine_bracket_R",
+   "position_mm": [
+    73.0,
+    637.0,
+    170.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8 (estimated)",
+   "note": "head plate bolt, outer face of the plate",
+   "part_exists": true,
+   "position_web_m": [
+    0.073,
+    0.637,
+    0.17
+   ],
+   "position_accessories_mm": [
+    788.0,
+    637.0,
+    170.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "engine_bracket_bolt_r1",
+   "slot": "frameSlider",
+   "module": "chassis",
+   "part": "chassis.engine_bracket_R",
+   "position_mm": [
+    112.0,
+    637.0,
+    170.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8 (estimated)",
+   "note": "head plate bolt, outer face of the plate",
+   "part_exists": true,
+   "position_web_m": [
+    0.112,
+    0.637,
+    0.17
+   ],
+   "position_accessories_mm": [
+    827.0,
+    637.0,
+    170.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "engine_bracket_bolt_r2",
+   "slot": "frameSlider",
+   "module": "chassis",
+   "part": "chassis.engine_bracket_R",
+   "position_mm": [
+    130.0,
+    663.0,
+    170.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8 (estimated)",
+   "note": "head plate bolt, outer face of the plate",
+   "part_exists": true,
+   "position_web_m": [
+    0.13,
+    0.663,
+    0.17
+   ],
+   "position_accessories_mm": [
+    845.0,
+    663.0,
+    170.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "frame_arm_bolt_l",
+   "slot": "frameSlider",
+   "module": "chassis",
+   "part": "chassis.frame_L",
+   "position_mm": [
+    267.5,
+    529.0,
+    -210.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M12x1.25",
+   "note": "front engine mount at the down-arm; also crashBar",
+   "part_exists": true,
+   "position_web_m": [
+    0.2675,
+    0.529,
+    -0.21
+   ],
+   "position_accessories_mm": [
+    982.5,
+    529.0,
+    -210.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "frame_arm_bolt_r",
+   "slot": "frameSlider",
+   "module": "chassis",
+   "part": "chassis.frame_R",
+   "position_mm": [
+    266.0,
+    515.0,
+    222.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M12x1.25",
+   "note": "front engine mount at the down-arm; also crashBar",
+   "part_exists": true,
+   "position_web_m": [
+    0.266,
+    0.515,
+    0.222
+   ],
+   "position_accessories_mm": [
+    981.0,
+    515.0,
+    222.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "pivot_l",
+   "slot": "frameSlider",
+   "module": "chassis",
+   "part": "chassis.frame_L",
+   "position_mm": [
+    -188.5,
+    396.5,
+    -172.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "swingarm pivot shaft end",
+   "part_exists": true,
+   "position_web_m": [
+    -0.1885,
+    0.3965,
+    -0.172
+   ],
+   "position_accessories_mm": [
+    526.5,
+    396.5,
+    -172.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "pivot_r",
+   "slot": "frameSlider",
+   "module": "chassis",
+   "part": "chassis.frame_R",
+   "position_mm": [
+    -188.5,
+    396.5,
+    172.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "swingarm pivot shaft end",
+   "part_exists": true,
+   "position_web_m": [
+    -0.1885,
+    0.3965,
+    0.172
+   ],
+   "position_accessories_mm": [
+    526.5,
+    396.5,
+    172.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_caliper_L_ear_lower",
+   "slot": "frontCaliper",
+   "module": "brakes",
+   "part": "brakes.front_caliperL.body",
+   "position_mm": [
+    603.63,
+    269.79,
+    -88.0
+   ],
+   "axis": [
+    0.9833,
+    -0.1822,
+    -0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M10 radial, 100 mm (estimated)",
+   "note": "caliper ear mount face; the fork lug must end here (lug bore along axis, z +-76..100)",
+   "part_exists": true,
+   "position_web_m": [
+    0.60363,
+    0.26979,
+    -0.088
+   ],
+   "position_accessories_mm": [
+    1318.63,
+    269.79,
+    -88.0
+   ],
+   "rotation_quat_xyzw": [
+    0.54364,
+    0.45216,
+    -0.54364,
+    0.45216
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_caliper_L_ear_upper",
+   "slot": "frontCaliper",
+   "module": "brakes",
+   "part": "brakes.front_caliperL.body",
+   "position_mm": [
+    621.85,
+    368.12,
+    -88.0
+   ],
+   "axis": [
+    0.9833,
+    -0.1822,
+    -0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M10 radial, 100 mm (estimated)",
+   "note": "caliper ear mount face; the fork lug must end here (lug bore along axis, z +-76..100)",
+   "part_exists": true,
+   "position_web_m": [
+    0.62185,
+    0.36812,
+    -0.088
+   ],
+   "position_accessories_mm": [
+    1336.85,
+    368.12,
+    -88.0
+   ],
+   "rotation_quat_xyzw": [
+    0.54364,
+    0.45216,
+    -0.54364,
+    0.45216
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_caliper_R_ear_lower",
+   "slot": "frontCaliper",
+   "module": "brakes",
+   "part": "brakes.front_caliperR.body",
+   "position_mm": [
+    603.63,
+    269.79,
+    88.0
+   ],
+   "axis": [
+    0.9833,
+    -0.1822,
+    -0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M10 radial, 100 mm (estimated)",
+   "note": "caliper ear mount face; the fork lug must end here (lug bore along axis, z +-76..100)",
+   "part_exists": true,
+   "position_web_m": [
+    0.60363,
+    0.26979,
+    0.088
+   ],
+   "position_accessories_mm": [
+    1318.63,
+    269.79,
+    88.0
+   ],
+   "rotation_quat_xyzw": [
+    0.54364,
+    0.45216,
+    0.54364,
+    -0.45216
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_caliper_R_ear_upper",
+   "slot": "frontCaliper",
+   "module": "brakes",
+   "part": "brakes.front_caliperR.body",
+   "position_mm": [
+    621.85,
+    368.12,
+    88.0
+   ],
+   "axis": [
+    0.9833,
+    -0.1822,
+    -0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M10 radial, 100 mm (estimated)",
+   "note": "caliper ear mount face; the fork lug must end here (lug bore along axis, z +-76..100)",
+   "part_exists": true,
+   "position_web_m": [
+    0.62185,
+    0.36812,
+    0.088
+   ],
+   "position_accessories_mm": [
+    1336.85,
+    368.12,
+    88.0
+   ],
+   "rotation_quat_xyzw": [
+    0.54364,
+    0.45216,
+    0.54364,
+    -0.45216
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_caliper_lug_lower_left",
+   "slot": "frontCaliper",
+   "module": "suspension",
+   "part": "suspension.fork.foot.L",
+   "position_mm": [
+    603.6,
+    269.8,
+    -88.0
+   ],
+   "axis": [
+    0.9833,
+    -0.1821,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M10, radial 100 mm",
+   "note": "caliper contact face (brakes.py); bore 20 mm along axis towards the leg",
+   "part_exists": true,
+   "position_web_m": [
+    0.6036,
+    0.2698,
+    -0.088
+   ],
+   "position_accessories_mm": [
+    1318.6,
+    269.8,
+    -88.0
+   ],
+   "rotation_quat_xyzw": [
+    0.54362,
+    0.45219,
+    -0.54362,
+    0.45219
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_caliper_lug_lower_right",
+   "slot": "frontCaliper",
+   "module": "suspension",
+   "part": "suspension.fork.foot",
+   "position_mm": [
+    603.6,
+    269.8,
+    88.0
+   ],
+   "axis": [
+    0.9833,
+    -0.1821,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M10, radial 100 mm",
+   "note": "caliper contact face (brakes.py); bore 20 mm along axis towards the leg",
+   "part_exists": true,
+   "position_web_m": [
+    0.6036,
+    0.2698,
+    0.088
+   ],
+   "position_accessories_mm": [
+    1318.6,
+    269.8,
+    88.0
+   ],
+   "rotation_quat_xyzw": [
+    0.54362,
+    0.45219,
+    0.54362,
+    -0.45219
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_caliper_lug_upper_left",
+   "slot": "frontCaliper",
+   "module": "suspension",
+   "part": "suspension.fork.foot.L",
+   "position_mm": [
+    621.9,
+    368.1,
+    -88.0
+   ],
+   "axis": [
+    0.9833,
+    -0.1821,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M10, radial 100 mm",
+   "note": "caliper contact face (brakes.py); bore 20 mm along axis towards the leg",
+   "part_exists": true,
+   "position_web_m": [
+    0.6219,
+    0.3681,
+    -0.088
+   ],
+   "position_accessories_mm": [
+    1336.9,
+    368.1,
+    -88.0
+   ],
+   "rotation_quat_xyzw": [
+    0.54362,
+    0.45219,
+    -0.54362,
+    0.45219
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_caliper_lug_upper_right",
+   "slot": "frontCaliper",
+   "module": "suspension",
+   "part": "suspension.fork.foot",
+   "position_mm": [
+    621.9,
+    368.1,
+    88.0
+   ],
+   "axis": [
+    0.9833,
+    -0.1821,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M10, radial 100 mm",
+   "note": "caliper contact face (brakes.py); bore 20 mm along axis towards the leg",
+   "part_exists": true,
+   "position_web_m": [
+    0.6219,
+    0.3681,
+    0.088
+   ],
+   "position_accessories_mm": [
+    1336.9,
+    368.1,
+    88.0
+   ],
+   "rotation_quat_xyzw": [
+    0.54362,
+    0.45219,
+    0.54362,
+    -0.45219
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_disc_L_boltcircle",
+   "slot": "frontDisc",
+   "module": "brakes",
+   "part": "brakes.front_discL.carrier",
+   "position_mm": [
+    715.0,
+    369.0,
+    -60.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8 x5 on PCD 138",
+   "note": "first bolt; PCD and angle from Bild 5 rectified, hub face z estimated",
+   "part_exists": true,
+   "position_web_m": [
+    0.715,
+    0.369,
+    -0.0605
+   ],
+   "position_accessories_mm": [
+    1430.0,
+    369.0,
+    -60.5
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_disc_L_centre",
+   "slot": "frontDisc",
+   "module": "brakes",
+   "part": "brakes.front_discL.ring",
+   "position_mm": [
+    715.0,
+    300.0,
+    -62.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "disc mid-plane; outer face z=-65.0 (stereo cloud), 298 mm, 5 bolts on r 69 (Bild 5)",
+   "part_exists": true,
+   "position_web_m": [
+    0.715,
+    0.3,
+    -0.0625
+   ],
+   "position_accessories_mm": [
+    1430.0,
+    300.0,
+    -62.5
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_disc_R_boltcircle",
+   "slot": "frontDisc",
+   "module": "brakes",
+   "part": "brakes.front_discR.carrier",
+   "position_mm": [
+    715.0,
+    369.0,
+    60.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8 x5 on PCD 138",
+   "note": "first bolt; PCD and angle from Bild 5 rectified, hub face z estimated",
+   "part_exists": true,
+   "position_web_m": [
+    0.715,
+    0.369,
+    0.0605
+   ],
+   "position_accessories_mm": [
+    1430.0,
+    369.0,
+    60.5
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_disc_R_centre",
+   "slot": "frontDisc",
+   "module": "brakes",
+   "part": "brakes.front_discR.ring",
+   "position_mm": [
+    715.0,
+    300.0,
+    62.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "disc mid-plane; outer face z=+65.0 (stereo cloud), 298 mm, 5 bolts on r 69 (Bild 5)",
+   "part_exists": true,
+   "position_web_m": [
+    0.715,
+    0.3,
+    0.0625
+   ],
+   "position_accessories_mm": [
+    1430.0,
+    300.0,
+    62.5
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "fork_fender_boss_lower_left",
+   "slot": "frontFender",
+   "module": "suspension",
+   "part": "suspension.fork.foot.L",
+   "position_mm": [
+    708.3,
+    423.3,
+    -119.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "boss face on the foot ear; bolt head picked at z +-124.7 (Bild 5/23)",
+   "part_exists": true,
+   "position_web_m": [
+    0.7083,
+    0.4233,
+    -0.119
+   ],
+   "position_accessories_mm": [
+    1423.3,
+    423.3,
+    -119.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "fork_fender_boss_lower_right",
+   "slot": "frontFender",
+   "module": "suspension",
+   "part": "suspension.fork.foot",
+   "position_mm": [
+    708.3,
+    423.3,
+    119.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "boss face on the foot ear; bolt head picked at z +-124.7 (Bild 5/23)",
+   "part_exists": true,
+   "position_web_m": [
+    0.7083,
+    0.4233,
+    0.119
+   ],
+   "position_accessories_mm": [
+    1423.3,
+    423.3,
+    119.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "fork_fender_boss_upper_left",
+   "slot": "frontFender",
+   "module": "suspension",
+   "part": "suspension.fork.foot.L",
+   "position_mm": [
+    689.2,
+    474.5,
+    -119.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "boss face on the foot ear; bolt head picked at z +-124.7 (Bild 5/23)",
+   "part_exists": true,
+   "position_web_m": [
+    0.6892,
+    0.4745,
+    -0.119
+   ],
+   "position_accessories_mm": [
+    1404.2,
+    474.5,
+    -119.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "fork_fender_boss_upper_right",
+   "slot": "frontFender",
+   "module": "suspension",
+   "part": "suspension.fork.foot",
+   "position_mm": [
+    689.2,
+    474.5,
+    119.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "boss face on the foot ear; bolt head picked at z +-124.7 (Bild 5/23)",
+   "part_exists": true,
+   "position_web_m": [
+    0.6892,
+    0.4745,
+    0.119
+   ],
+   "position_accessories_mm": [
+    1404.2,
+    474.5,
+    119.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_fender_bolt0_left",
+   "slot": "frontFender",
+   "module": "bodywork",
+   "part": "bodywork.fender.stay.L",
+   "position_mm": [
+    689.2,
+    474.5,
+    -120.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "inner stay face on the fork-foot boss (boss z +-119, blend of the forging); bolt head picked z +-124.7 (Bild 5/23), modelled head top +-126.9 in a counterbore",
+   "part_exists": true,
+   "position_web_m": [
+    0.6892,
+    0.4745,
+    -0.1205
+   ],
+   "position_accessories_mm": [
+    1404.2,
+    474.5,
+    -120.5
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_fender_bolt0_right",
+   "slot": "frontFender",
+   "module": "bodywork",
+   "part": "bodywork.fender.stay",
+   "position_mm": [
+    689.2,
+    474.5,
+    120.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "inner stay face on the fork-foot boss (boss z +-119, blend of the forging); bolt head picked z +-124.7 (Bild 5/23), modelled head top +-126.9 in a counterbore",
+   "part_exists": true,
+   "position_web_m": [
+    0.6892,
+    0.4745,
+    0.1205
+   ],
+   "position_accessories_mm": [
+    1404.2,
+    474.5,
+    120.5
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_fender_bolt1_left",
+   "slot": "frontFender",
+   "module": "bodywork",
+   "part": "bodywork.fender.stay.L",
+   "position_mm": [
+    708.3,
+    423.3,
+    -120.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "inner stay face on the fork-foot boss (boss z +-119, blend of the forging); bolt head picked z +-124.7 (Bild 5/23), modelled head top +-126.9 in a counterbore",
+   "part_exists": true,
+   "position_web_m": [
+    0.7083,
+    0.4233,
+    -0.1205
+   ],
+   "position_accessories_mm": [
+    1423.3,
+    423.3,
+    -120.5
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_fender_bolt1_right",
+   "slot": "frontFender",
+   "module": "bodywork",
+   "part": "bodywork.fender.stay",
+   "position_mm": [
+    708.3,
+    423.3,
+    120.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "inner stay face on the fork-foot boss (boss z +-119, blend of the forging); bolt head picked z +-124.7 (Bild 5/23), modelled head top +-126.9 in a counterbore",
+   "part_exists": true,
+   "position_web_m": [
+    0.7083,
+    0.4233,
+    0.1205
+   ],
+   "position_accessories_mm": [
+    1423.3,
+    423.3,
+    120.5
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_signal_left",
+   "slot": "frontSignal",
+   "module": "lighting",
+   "part": "lighting.signal_stalk.left",
+   "position_mm": [
+    412.1,
+    719.3,
+    -200.5
+   ],
+   "axis": [
+    -0.0217,
+    -0.0081,
+    0.9997
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10",
+   "note": "Stielende an der Kuehlerverkleidung trianguliert (29/32); Gewinde geschaetzt",
+   "part_exists": true,
+   "position_web_m": [
+    0.4121,
+    0.7193,
+    -0.2005
+   ],
+   "position_accessories_mm": [
+    1127.1,
+    719.3,
+    -200.5
+   ],
+   "rotation_quat_xyzw": [
+    0.70992,
+    -0.0077,
+    0.00764,
+    0.70419
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_signal_right",
+   "slot": "frontSignal",
+   "module": "lighting",
+   "part": "lighting.signal_stalk.right",
+   "position_mm": [
+    412.1,
+    719.3,
+    200.5
+   ],
+   "axis": [
+    -0.0217,
+    -0.0081,
+    -0.9997
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10",
+   "note": "Stielende an der Kuehlerverkleidung trianguliert (29/32); Gewinde geschaetzt",
+   "part_exists": true,
+   "position_web_m": [
+    0.4121,
+    0.7193,
+    0.2005
+   ],
+   "position_accessories_mm": [
+    1127.1,
+    719.3,
+    200.5
+   ],
+   "rotation_quat_xyzw": [
+    -0.70992,
+    0.0077,
+    0.00764,
+    0.70419
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_axle_head",
+   "slot": "frontSlider",
+   "module": "wheels",
+   "part": "wheels.front.axle_head",
+   "position_mm": [
+    715.0,
+    300.0,
+    124.3
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "axle 25 mm, hex socket 17 mm",
+   "note": "head face picked z 124.3, head seated on the foot boss face z 121",
+   "part_exists": true,
+   "position_web_m": [
+    0.715,
+    0.3,
+    0.1243
+   ],
+   "position_accessories_mm": [
+    1430.0,
+    300.0,
+    124.3
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_axle_left",
+   "slot": "frontSlider",
+   "module": "suspension",
+   "part": "suspension.fork.foot.L",
+   "position_mm": [
+    715.0,
+    300.0,
+    -121.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "axle 25 mm, hex socket right",
+   "note": "outer face of the foot boss; axle ends picked z +124.3 / -130.4 (Bild 5/23)",
+   "part_exists": true,
+   "position_web_m": [
+    0.715,
+    0.3,
+    -0.121
+   ],
+   "position_accessories_mm": [
+    1430.0,
+    300.0,
+    -121.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_axle_right",
+   "slot": "frontSlider",
+   "module": "suspension",
+   "part": "suspension.fork.foot",
+   "position_mm": [
+    715.0,
+    300.0,
+    121.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "axle 25 mm, hex socket right",
+   "note": "outer face of the foot boss; axle ends picked z +124.3 / -130.4 (Bild 5/23)",
+   "part_exists": true,
+   "position_web_m": [
+    0.715,
+    0.3,
+    0.121
+   ],
+   "position_accessories_mm": [
+    1430.0,
+    300.0,
+    121.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "front_axle",
+   "slot": "frontWheel",
+   "module": "calibration",
+   "part": null,
+   "position_mm": [
+    715,
+    300,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "size": null,
+   "note": "axle centre from the calibrated 360-degree frames (+-0.5 mm)",
+   "part_exists": null,
+   "position_web_m": [
+    0.715,
+    0.3,
+    0.0
+   ],
+   "position_accessories_mm": [
+    1430.0,
+    300.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "grip_end_left",
+   "slot": "grip",
+   "module": "cockpit",
+   "part": "cockpit.grip.left",
+   "position_mm": [
+    245.07,
+    1055.7,
+    -373.25
+   ],
+   "axis": [
+    -0.2712,
+    0.0,
+    -0.9625
+   ],
+   "forward": [
+    0.9625,
+    0.0,
+    -0.2712
+   ],
+   "size": null,
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    0.24507,
+    1.0557,
+    -0.37325
+   ],
+   "position_accessories_mm": [
+    960.07,
+    1055.7,
+    -373.25
+   ],
+   "rotation_quat_xyzw": [
+    -0.70045,
+    0.0968,
+    0.0968,
+    0.70045
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "grip_end_right",
+   "slot": "grip",
+   "module": "cockpit",
+   "part": "cockpit.grip.right",
+   "position_mm": [
+    244.92,
+    1055.7,
+    373.8
+   ],
+   "axis": [
+    -0.2712,
+    0.0,
+    0.9625
+   ],
+   "forward": [
+    0.9625,
+    0.0,
+    0.2712
+   ],
+   "size": null,
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    0.24492,
+    1.0557,
+    0.3738
+   ],
+   "position_accessories_mm": [
+    959.92,
+    1055.7,
+    373.8
+   ],
+   "rotation_quat_xyzw": [
+    0.70045,
+    -0.0968,
+    0.0968,
+    0.70045
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "grip_start_left",
+   "slot": "grip",
+   "module": "cockpit",
+   "part": "cockpit.grip.left",
+   "position_mm": [
+    272.19,
+    1055.7,
+    -277.0
+   ],
+   "axis": [
+    -0.2712,
+    0.0,
+    -0.9625
+   ],
+   "forward": [
+    0.9625,
+    0.0,
+    -0.2712
+   ],
+   "size": null,
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    0.27219,
+    1.0557,
+    -0.277
+   ],
+   "position_accessories_mm": [
+    987.19,
+    1055.7,
+    -277.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70045,
+    0.0968,
+    0.0968,
+    0.70045
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "grip_start_right",
+   "slot": "grip",
+   "module": "cockpit",
+   "part": "cockpit.grip.right",
+   "position_mm": [
+    275.29,
+    1055.7,
+    266.0
+   ],
+   "axis": [
+    -0.2712,
+    0.0,
+    0.9625
+   ],
+   "forward": [
+    0.9625,
+    0.0,
+    0.2712
+   ],
+   "size": null,
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    0.27529,
+    1.0557,
+    0.266
+   ],
+   "position_accessories_mm": [
+    990.29,
+    1055.7,
+    266.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70045,
+    -0.0968,
+    0.0968,
+    0.70045
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "bar_end_thread_left",
+   "slot": "handGuard",
+   "module": "cockpit",
+   "part": "cockpit.bar_end.left",
+   "position_mm": [
+    235.0,
+    1055.7,
+    -409.0
+   ],
+   "axis": [
+    -0.2712,
+    0.0,
+    -0.9625
+   ],
+   "forward": [
+    0.9625,
+    0.0,
+    -0.2712
+   ],
+   "size": "M6",
+   "note": "Gewinde geschaetzt, Position gemessen",
+   "part_exists": true,
+   "position_web_m": [
+    0.235,
+    1.0557,
+    -0.409
+   ],
+   "position_accessories_mm": [
+    950.0,
+    1055.7,
+    -409.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70045,
+    0.0968,
+    0.0968,
+    0.70045
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "bar_end_thread_right",
+   "slot": "handGuard",
+   "module": "cockpit",
+   "part": "cockpit.bar_end.right",
+   "position_mm": [
+    235.0,
+    1055.7,
+    409.0
+   ],
+   "axis": [
+    -0.2712,
+    0.0,
+    0.9625
+   ],
+   "forward": [
+    0.9625,
+    0.0,
+    0.2712
+   ],
+   "size": "M6",
+   "note": "Gewinde geschaetzt, Position gemessen",
+   "part_exists": true,
+   "position_web_m": [
+    0.235,
+    1.0557,
+    0.409
+   ],
+   "position_accessories_mm": [
+    950.0,
+    1055.7,
+    409.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70045,
+    -0.0968,
+    0.0968,
+    0.70045
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "handlebar_clamp_centre",
+   "slot": "handlebar",
+   "module": "cockpit",
+   "part": "cockpit.handlebar",
+   "position_mm": [
+    369.0,
+    1007.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "26.6 mm (gemessen 26-27 mm)",
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    0.369,
+    1.007,
+    0.0
+   ],
+   "position_accessories_mm": [
+    1084.0,
+    1007.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "handlebar_end_left",
+   "slot": "handlebar",
+   "module": "cockpit",
+   "part": "cockpit.handlebar",
+   "position_mm": [
+    235.0,
+    1055.7,
+    -409.0
+   ],
+   "axis": [
+    -0.2712,
+    0.0,
+    -0.9625
+   ],
+   "forward": [
+    0.9625,
+    0.0,
+    -0.2712
+   ],
+   "size": "22.2 mm",
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    0.235,
+    1.0557,
+    -0.409
+   ],
+   "position_accessories_mm": [
+    950.0,
+    1055.7,
+    -409.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70045,
+    0.0968,
+    0.0968,
+    0.70045
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "handlebar_end_right",
+   "slot": "handlebar",
+   "module": "cockpit",
+   "part": "cockpit.handlebar",
+   "position_mm": [
+    235.0,
+    1055.7,
+    409.0
+   ],
+   "axis": [
+    -0.2712,
+    0.0,
+    0.9625
+   ],
+   "forward": [
+    0.9625,
+    0.0,
+    0.2712
+   ],
+   "size": "22.2 mm",
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    0.235,
+    1.0557,
+    0.409
+   ],
+   "position_accessories_mm": [
+    950.0,
+    1055.7,
+    409.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70045,
+    -0.0968,
+    0.0968,
+    0.70045
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "lever_pivot_left",
+   "slot": "levers",
+   "module": "cockpit",
+   "part": "cockpit.lever.left",
+   "position_mm": [
+    388.0,
+    1034.0,
+    -224.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "forward": [
+    0.9625,
+    0.0,
+    -0.2712
+   ],
+   "size": null,
+   "note": "Drehpunkt aus Hebelverlauf (Bild 5/14/32) abgeleitet, +-5 mm",
+   "part_exists": true,
+   "position_web_m": [
+    0.388,
+    1.034,
+    -0.224
+   ],
+   "position_accessories_mm": [
+    1103.0,
+    1034.0,
+    -224.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.13689,
+    0.0,
+    0.99059
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "lever_pivot_right",
+   "slot": "levers",
+   "module": "cockpit",
+   "part": "cockpit.lever.right",
+   "position_mm": [
+    392.0,
+    1032.0,
+    222.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "forward": [
+    0.9625,
+    0.0,
+    0.2712
+   ],
+   "size": null,
+   "note": "Drehpunkt aus Hebelverlauf (Bild 5/14/32) abgeleitet, +-5 mm",
+   "part_exists": true,
+   "position_web_m": [
+    0.392,
+    1.032,
+    0.222
+   ],
+   "position_accessories_mm": [
+    1107.0,
+    1032.0,
+    222.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    -0.13689,
+    0.0,
+    0.99059
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "link_relay_pivot",
+   "slot": "lowering",
+   "module": "suspension",
+   "part": "suspension.link.relay_arm",
+   "position_mm": [
+    -370.0,
+    452.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10",
+   "note": "linkage pivot, estimated (hidden in all frames)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.37,
+    0.452,
+    0.0
+   ],
+   "position_accessories_mm": [
+    345.0,
+    452.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "link_tie_rod_frame",
+   "slot": "lowering",
+   "module": "suspension",
+   "part": "suspension.link.frame_lug",
+   "position_mm": [
+    -262.0,
+    503.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10",
+   "note": "linkage pivot, estimated (hidden in all frames)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.262,
+    0.503,
+    0.0
+   ],
+   "position_accessories_mm": [
+    453.0,
+    503.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "link_tie_rod_relay",
+   "slot": "lowering",
+   "module": "suspension",
+   "part": "suspension.link.relay_arm",
+   "position_mm": [
+    -346.0,
+    486.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10",
+   "note": "linkage pivot, estimated (hidden in all frames)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.346,
+    0.486,
+    0.0
+   ],
+   "position_accessories_mm": [
+    369.0,
+    486.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "shock_eye_front",
+   "slot": "lowering",
+   "module": "suspension",
+   "part": "suspension.shock.body",
+   "position_mm": [
+    -140.0,
+    633.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    0.88,
+    0.4749,
+    0.0
+   ],
+   "size": "M10",
+   "note": "eye estimated on the measured shock axis (stereo cloud, 28.6 deg)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.14,
+    0.633,
+    0.0
+   ],
+   "position_accessories_mm": [
+    575.0,
+    633.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.68557,
+    0.17318,
+    0.17318,
+    0.68557
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "shock_eye_rear",
+   "slot": "lowering",
+   "module": "suspension",
+   "part": "suspension.shock.body",
+   "position_mm": [
+    -405.0,
+    490.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    0.88,
+    0.4749,
+    0.0
+   ],
+   "size": "M10",
+   "note": "eye estimated on the measured shock axis (stereo cloud, 28.6 deg)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.405,
+    0.49,
+    0.0
+   ],
+   "position_accessories_mm": [
+    310.0,
+    490.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.68557,
+    0.17318,
+    0.17318,
+    0.68557
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "swingarm_pivot",
+   "slot": "lowering",
+   "module": "suspension",
+   "part": "suspension.swingarm.body",
+   "position_mm": [
+    -188.5,
+    396.5,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "pivot shaft",
+   "note": "= chassis PIVOT, nut face z 160.7 (pick Bild 5)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.1885,
+    0.3965,
+    0.0
+   ],
+   "position_accessories_mm": [
+    526.5,
+    396.5,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "mirror_thread_left",
+   "slot": "mirror",
+   "module": "cockpit",
+   "part": "cockpit.mirror_boss.left",
+   "position_mm": [
+    299.0,
+    1078.0,
+    -171.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10x1.25",
+   "note": "Rechtsgewinde",
+   "part_exists": true,
+   "position_web_m": [
+    0.299,
+    1.078,
+    -0.171
+   ],
+   "position_accessories_mm": [
+    1014.0,
+    1078.0,
+    -171.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "mirror_thread_right",
+   "slot": "mirror",
+   "module": "cockpit",
+   "part": "cockpit.mirror_boss.right",
+   "position_mm": [
+    299.0,
+    1078.0,
+    171.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10x1.25",
+   "note": "rechts Linksgewinde (Yamaha-ueblich, nicht gemessen)",
+   "part_exists": true,
+   "position_web_m": [
+    0.299,
+    1.078,
+    0.171
+   ],
+   "position_accessories_mm": [
+    1014.0,
+    1078.0,
+    171.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "passenger_bracket_bolt_l",
+   "slot": "passengerPegs",
+   "module": "chassis",
+   "part": "chassis.pass_bracket_L",
+   "position_mm": [
+    -418.0,
+    645.0,
+    -145.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8x1.25",
+   "note": "position estimated from R_rear",
+   "part_exists": true,
+   "position_web_m": [
+    -0.418,
+    0.645,
+    -0.145
+   ],
+   "position_accessories_mm": [
+    297.0,
+    645.0,
+    -145.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "passenger_bracket_bolt_r",
+   "slot": "passengerPegs",
+   "module": "chassis",
+   "part": "chassis.pass_bracket_R",
+   "position_mm": [
+    -418.0,
+    645.0,
+    145.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8x1.25",
+   "note": "position estimated from R_rear",
+   "part_exists": true,
+   "position_web_m": [
+    -0.418,
+    0.645,
+    0.145
+   ],
+   "position_accessories_mm": [
+    297.0,
+    645.0,
+    145.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "passenger_peg_pivot_l",
+   "slot": "passengerPegs",
+   "module": "chassis",
+   "part": "chassis.pass_peg_L",
+   "position_mm": [
+    -464.0,
+    529.0,
+    -214.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": null,
+   "note": "folding axis, peg shown folded up",
+   "part_exists": true,
+   "position_web_m": [
+    -0.464,
+    0.529,
+    -0.214
+   ],
+   "position_accessories_mm": [
+    251.0,
+    529.0,
+    -214.0
+   ],
+   "rotation_quat_xyzw": [
+    0.5,
+    0.5,
+    -0.5,
+    0.5
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "passenger_peg_pivot_r",
+   "slot": "passengerPegs",
+   "module": "chassis",
+   "part": "chassis.pass_peg_R",
+   "position_mm": [
+    -464.0,
+    529.0,
+    214.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": null,
+   "note": "folding axis, peg shown folded up",
+   "part_exists": true,
+   "position_web_m": [
+    -0.464,
+    0.529,
+    0.214
+   ],
+   "position_accessories_mm": [
+    251.0,
+    529.0,
+    214.0
+   ],
+   "rotation_quat_xyzw": [
+    0.5,
+    0.5,
+    0.5,
+    -0.5
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "plate_center",
+   "slot": "plate",
+   "module": "tail",
+   "part": "tail.splash_flap",
+   "position_mm": [
+    -1051.69,
+    629.71,
+    0.0
+   ],
+   "axis": [
+    -0.9524,
+    0.3048,
+    -0.0
+   ],
+   "forward": [
+    0.3048,
+    0.9524,
+    -0.0
+   ],
+   "size": null,
+   "note": "centre of a 180x140 plate leaning on the flap below the slotted bar (est.)",
+   "part_exists": true,
+   "position_web_m": [
+    -1.05169,
+    0.62971,
+    0.0
+   ],
+   "position_accessories_mm": [
+    -336.69,
+    629.71,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.0,
+    0.0,
+    0.58957,
+    0.80771
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "plate_holder_bolt0_left",
+   "slot": "plate",
+   "module": "tail",
+   "part": "tail.holder",
+   "position_mm": [
+    -668.0,
+    793.3,
+    -26.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "estimated: holder stay screwed up into the under-tray (stay measured in the cloud, screws hidden)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.668,
+    0.7933,
+    -0.026
+   ],
+   "position_accessories_mm": [
+    47.0,
+    793.3,
+    -26.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "plate_holder_bolt0_right",
+   "slot": "plate",
+   "module": "tail",
+   "part": "tail.holder",
+   "position_mm": [
+    -668.0,
+    793.3,
+    26.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "estimated: holder stay screwed up into the under-tray (stay measured in the cloud, screws hidden)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.668,
+    0.7933,
+    0.026
+   ],
+   "position_accessories_mm": [
+    47.0,
+    793.3,
+    26.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "plate_holder_bolt1_left",
+   "slot": "plate",
+   "module": "tail",
+   "part": "tail.holder",
+   "position_mm": [
+    -735.0,
+    793.2,
+    -30.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "estimated: holder stay screwed up into the under-tray (stay measured in the cloud, screws hidden)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.735,
+    0.7932,
+    -0.03
+   ],
+   "position_accessories_mm": [
+    -20.0,
+    793.2,
+    -30.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "plate_holder_bolt1_right",
+   "slot": "plate",
+   "module": "tail",
+   "part": "tail.holder",
+   "position_mm": [
+    -735.0,
+    793.2,
+    30.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "estimated: holder stay screwed up into the under-tray (stay measured in the cloud, screws hidden)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.735,
+    0.7932,
+    0.03
+   ],
+   "position_accessories_mm": [
+    -20.0,
+    793.2,
+    30.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "plate_slot_inner_left",
+   "slot": "plate",
+   "module": "tail",
+   "part": "tail.plate_bar",
+   "position_mm": [
+    -1023.5,
+    694.2,
+    -44.6
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "slot centre tri 11/14",
+   "part_exists": true,
+   "position_web_m": [
+    -1.0235,
+    0.6942,
+    -0.0446
+   ],
+   "position_accessories_mm": [
+    -308.5,
+    694.2,
+    -44.6
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.70711,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "plate_slot_inner_right",
+   "slot": "plate",
+   "module": "tail",
+   "part": "tail.plate_bar",
+   "position_mm": [
+    -1023.5,
+    694.2,
+    44.6
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "slot centre tri 11/14",
+   "part_exists": true,
+   "position_web_m": [
+    -1.0235,
+    0.6942,
+    0.0446
+   ],
+   "position_accessories_mm": [
+    -308.5,
+    694.2,
+    44.6
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.70711,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "plate_slot_outer_left",
+   "slot": "plate",
+   "module": "tail",
+   "part": "tail.plate_bar",
+   "position_mm": [
+    -1023.5,
+    694.2,
+    -60.7
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "slot centre tri 11/14",
+   "part_exists": true,
+   "position_web_m": [
+    -1.0235,
+    0.6942,
+    -0.0607
+   ],
+   "position_accessories_mm": [
+    -308.5,
+    694.2,
+    -60.7
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.70711,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "plate_slot_outer_right",
+   "slot": "plate",
+   "module": "tail",
+   "part": "tail.plate_bar",
+   "position_mm": [
+    -1023.5,
+    694.2,
+    60.7
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "slot centre tri 11/14",
+   "part_exists": true,
+   "position_web_m": [
+    -1.0235,
+    0.6942,
+    0.0607
+   ],
+   "position_accessories_mm": [
+    -308.5,
+    694.2,
+    60.7
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.70711,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "radiator_front_centre",
+   "slot": "radiatorGuard",
+   "module": "cooling",
+   "part": "cooling.radiator.core_web",
+   "position_mm": [
+    395.0,
+    552.5,
+    -8.5
+   ],
+   "axis": [
+    0.974,
+    -0.2265,
+    0.0
+   ],
+   "forward": [
+    0.2265,
+    0.974,
+    0.0
+   ],
+   "size": null,
+   "note": "centre of the finned front face; face 357 x 221 mm, inclined 13 deg top forward",
+   "part_exists": true,
+   "position_web_m": [
+    0.395,
+    0.5525,
+    -0.0085
+   ],
+   "position_accessories_mm": [
+    1110.0,
+    552.5,
+    -8.5
+   ],
+   "rotation_quat_xyzw": [
+    0.7831,
+    0.62189,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "radiator_mount_L",
+   "slot": "radiatorGuard",
+   "module": "cooling",
+   "part": "cooling.radiator.lug_L",
+   "position_mm": [
+    350.73,
+    653.52,
+    -200.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    0.974,
+    -0.2265,
+    0.0
+   ],
+   "size": "M6",
+   "note": "upper radiator mount (rubber), GESCHÄTZT ±10 mm: tank edge measured, lug hidden behind the shroud",
+   "part_exists": true,
+   "position_web_m": [
+    0.35073,
+    0.65352,
+    -0.2
+   ],
+   "position_accessories_mm": [
+    1065.73,
+    653.52,
+    -200.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.7025,
+    0.08061,
+    -0.08061,
+    0.7025
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "radiator_mount_R",
+   "slot": "radiatorGuard",
+   "module": "cooling",
+   "part": "cooling.radiator.lug_R",
+   "position_mm": [
+    350.73,
+    653.52,
+    183.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    0.974,
+    -0.2265,
+    0.0
+   ],
+   "size": "M6",
+   "note": "upper radiator mount (rubber), GESCHÄTZT ±10 mm: tank edge measured, lug hidden behind the shroud",
+   "part_exists": true,
+   "position_web_m": [
+    0.35073,
+    0.65352,
+    0.183
+   ],
+   "position_accessories_mm": [
+    1065.73,
+    653.52,
+    183.0
+   ],
+   "rotation_quat_xyzw": [
+    0.7025,
+    -0.08061,
+    -0.08061,
+    0.7025
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_axle",
+   "slot": "rearDisc",
+   "module": "calibration",
+   "part": null,
+   "position_mm": [
+    -715,
+    315,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "forward": [
+    1,
+    0,
+    0
+   ],
+   "size": null,
+   "note": "axle centre from the calibrated 360-degree frames (+-0.5 mm); lowering pivot of accessories.js",
+   "part_exists": null,
+   "position_web_m": [
+    -0.715,
+    0.315,
+    0.0
+   ],
+   "position_accessories_mm": [
+    0.0,
+    315.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_disc_boltcircle",
+   "slot": "rearDisc",
+   "module": "brakes",
+   "part": "brakes.rear_disc.ring",
+   "position_mm": [
+    -660.25,
+    361.76,
+    79.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8 x5 on PCD 144",
+   "note": "first bolt; PCD and angles from Bild 5 rectified",
+   "part_exists": true,
+   "position_web_m": [
+    -0.66025,
+    0.36176,
+    0.079
+   ],
+   "position_accessories_mm": [
+    54.75,
+    361.76,
+    79.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_disc_centre",
+   "slot": "rearDisc",
+   "module": "brakes",
+   "part": "brakes.rear_disc.ring",
+   "position_mm": [
+    -715.0,
+    315.0,
+    81.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "disc mid-plane (outer face z 84, stereo cloud), 245 mm",
+   "part_exists": true,
+   "position_web_m": [
+    -0.715,
+    0.315,
+    0.0815
+   ],
+   "position_accessories_mm": [
+    0.0,
+    315.0,
+    81.5
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_fender_front_tab_left",
+   "slot": "rearFender",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -430.0,
+    651.8,
+    -55.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "tri frames 11/17",
+   "part_exists": true,
+   "position_web_m": [
+    -0.43,
+    0.6518,
+    -0.055
+   ],
+   "position_accessories_mm": [
+    285.0,
+    651.8,
+    -55.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_fender_front_tab_right",
+   "slot": "rearFender",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -430.0,
+    651.8,
+    55.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "tri frames 11/13",
+   "part_exists": true,
+   "position_web_m": [
+    -0.43,
+    0.6518,
+    0.055
+   ],
+   "position_accessories_mm": [
+    285.0,
+    651.8,
+    55.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_fender_screw_e1_left",
+   "slot": "rearFender",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -646.0,
+    794.4,
+    -35.7
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "mirrored",
+   "part_exists": true,
+   "position_web_m": [
+    -0.646,
+    0.7944,
+    -0.0357
+   ],
+   "position_accessories_mm": [
+    69.0,
+    794.4,
+    -35.7
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_fender_screw_e1_right",
+   "slot": "rearFender",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -646.0,
+    794.4,
+    35.7
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "tri frames 8/11/13",
+   "part_exists": true,
+   "position_web_m": [
+    -0.646,
+    0.7944,
+    0.0357
+   ],
+   "position_accessories_mm": [
+    69.0,
+    794.4,
+    35.7
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_fender_screw_e2_left",
+   "slot": "rearFender",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -548.7,
+    735.2,
+    -88.2
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "mirrored",
+   "part_exists": true,
+   "position_web_m": [
+    -0.5487,
+    0.7352,
+    -0.0882
+   ],
+   "position_accessories_mm": [
+    166.3,
+    735.2,
+    -88.2
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_fender_screw_e2_right",
+   "slot": "rearFender",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -548.7,
+    735.2,
+    88.2
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "tri frames 8/11/13",
+   "part_exists": true,
+   "position_web_m": [
+    -0.5487,
+    0.7352,
+    0.0882
+   ],
+   "position_accessories_mm": [
+    166.3,
+    735.2,
+    88.2
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_fender_screw_e3_left",
+   "slot": "rearFender",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -494.4,
+    699.5,
+    -121.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "mirrored",
+   "part_exists": true,
+   "position_web_m": [
+    -0.4944,
+    0.6995,
+    -0.121
+   ],
+   "position_accessories_mm": [
+    220.6,
+    699.5,
+    -121.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_fender_screw_e3_right",
+   "slot": "rearFender",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -494.4,
+    699.5,
+    121.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "tri frames 8/11/13",
+   "part_exists": true,
+   "position_web_m": [
+    -0.4944,
+    0.6995,
+    0.121
+   ],
+   "position_accessories_mm": [
+    220.6,
+    699.5,
+    121.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_fender_screw_e4_left",
+   "slot": "rearFender",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -470.4,
+    680.0,
+    -96.3
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "mirrored",
+   "part_exists": true,
+   "position_web_m": [
+    -0.4704,
+    0.68,
+    -0.0963
+   ],
+   "position_accessories_mm": [
+    244.6,
+    680.0,
+    -96.3
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_fender_screw_e4_right",
+   "slot": "rearFender",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -470.4,
+    680.0,
+    96.3
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "tri frames 8/11/13",
+   "part_exists": true,
+   "position_web_m": [
+    -0.4704,
+    0.68,
+    0.0963
+   ],
+   "position_accessories_mm": [
+    244.6,
+    680.0,
+    96.3
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "tail_cover_screw_left",
+   "slot": "rearRack",
+   "module": "tail",
+   "part": "tail.cover",
+   "position_mm": [
+    -757.3,
+    847.9,
+    -59.8
+   ],
+   "axis": [
+    -0.5498,
+    -0.2999,
+    -0.7796
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M5",
+   "note": "cover screw below the tail light (tri rms 0.9); rack brackets need subframe points from chassis",
+   "part_exists": true,
+   "position_web_m": [
+    -0.7573,
+    0.8479,
+    -0.0598
+   ],
+   "position_accessories_mm": [
+    -42.3,
+    847.9,
+    -59.8
+   ],
+   "rotation_quat_xyzw": [
+    -0.78966,
+    0.23656,
+    0.16246,
+    0.5423
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "tail_cover_screw_right",
+   "slot": "rearRack",
+   "module": "tail",
+   "part": "tail.cover",
+   "position_mm": [
+    -757.3,
+    847.9,
+    59.8
+   ],
+   "axis": [
+    -0.5498,
+    -0.2999,
+    0.7796
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M5",
+   "note": "cover screw below the tail light (tri rms 0.9); rack brackets need subframe points from chassis",
+   "part_exists": true,
+   "position_web_m": [
+    -0.7573,
+    0.8479,
+    0.0598
+   ],
+   "position_accessories_mm": [
+    -42.3,
+    847.9,
+    59.8
+   ],
+   "rotation_quat_xyzw": [
+    0.78966,
+    -0.23656,
+    0.16246,
+    0.5423
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_signal_left",
+   "slot": "rearSignal",
+   "module": "tail",
+   "part": "tail.signal_l.stalk",
+   "position_mm": [
+    -952.9,
+    772.0,
+    -57.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10 (est.)",
+   "note": "stalk base on the plate holder wing; lens centre tri rms 1.1 px",
+   "part_exists": true,
+   "position_web_m": [
+    -0.9529,
+    0.772,
+    -0.0575
+   ],
+   "position_accessories_mm": [
+    -237.9,
+    772.0,
+    -57.5
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_signal_right",
+   "slot": "rearSignal",
+   "module": "tail",
+   "part": "tail.signal_r.stalk",
+   "position_mm": [
+    -952.9,
+    772.0,
+    57.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10 (est.)",
+   "note": "stalk base on the plate holder wing; lens centre tri rms 1.1 px",
+   "part_exists": true,
+   "position_web_m": [
+    -0.9529,
+    0.772,
+    0.0575
+   ],
+   "position_accessories_mm": [
+    -237.9,
+    772.0,
+    57.5
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_axle_end_left",
+   "slot": "rearSlider",
+   "module": "wheels",
+   "part": "wheels.rear.axle_head",
+   "position_mm": [
+    -715.0,
+    315.0,
+    -150.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "outer face of the hex axle head left, z -150.5; head seated on the chain adjuster face z -140.5 (suspension), head height 10 mm estimated",
+   "part_exists": true,
+   "position_web_m": [
+    -0.715,
+    0.315,
+    -0.1505
+   ],
+   "position_accessories_mm": [
+    0.0,
+    315.0,
+    -150.5
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rear_axle_end_right",
+   "slot": "rearSlider",
+   "module": "wheels",
+   "part": "wheels.rear.axle_nut",
+   "position_mm": [
+    -715.0,
+    315.0,
+    147.1
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "outer face of the zinc flange nut right (nut seen in Bild 5), z 147.1; threaded end to z 153.2. Nut sits on a washer on the chain adjuster face z 130.5 (suspension); nut height and thread estimated",
+   "part_exists": true,
+   "position_web_m": [
+    -0.715,
+    0.315,
+    0.1471
+   ],
+   "position_accessories_mm": [
+    0.0,
+    315.0,
+    147.1
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "reservoir_cap_centre",
+   "slot": "reservoir",
+   "module": "cockpit",
+   "part": "cockpit.reservoir_cap",
+   "position_mm": [
+    337.6,
+    1144.8,
+    134.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    0.3376,
+    1.1448,
+    0.134
+   ],
+   "position_accessories_mm": [
+    1052.6,
+    1144.8,
+    134.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rider_peg_bracket_bolt_lower_l",
+   "slot": "riderPegs",
+   "module": "chassis",
+   "part": "chassis.peg_bracket_L",
+   "position_mm": [
+    -215.0,
+    318.0,
+    -175.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8x1.25",
+   "note": "thread size estimated; mount face = frame plate",
+   "part_exists": true,
+   "position_web_m": [
+    -0.215,
+    0.318,
+    -0.175
+   ],
+   "position_accessories_mm": [
+    500.0,
+    318.0,
+    -175.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rider_peg_bracket_bolt_lower_r",
+   "slot": "riderPegs",
+   "module": "chassis",
+   "part": "chassis.peg_bracket_R",
+   "position_mm": [
+    -215.0,
+    318.0,
+    175.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8x1.25",
+   "note": "thread size estimated; mount face = frame plate",
+   "part_exists": true,
+   "position_web_m": [
+    -0.215,
+    0.318,
+    0.175
+   ],
+   "position_accessories_mm": [
+    500.0,
+    318.0,
+    175.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rider_peg_bracket_bolt_upper_l",
+   "slot": "riderPegs",
+   "module": "chassis",
+   "part": "chassis.peg_bracket_L",
+   "position_mm": [
+    -234.0,
+    386.0,
+    -175.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8x1.25",
+   "note": "thread size estimated; mount face = frame plate",
+   "part_exists": true,
+   "position_web_m": [
+    -0.234,
+    0.386,
+    -0.175
+   ],
+   "position_accessories_mm": [
+    481.0,
+    386.0,
+    -175.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rider_peg_bracket_bolt_upper_r",
+   "slot": "riderPegs",
+   "module": "chassis",
+   "part": "chassis.peg_bracket_R",
+   "position_mm": [
+    -234.0,
+    386.0,
+    175.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M8x1.25",
+   "note": "thread size estimated; mount face = frame plate",
+   "part_exists": true,
+   "position_web_m": [
+    -0.234,
+    0.386,
+    0.175
+   ],
+   "position_accessories_mm": [
+    481.0,
+    386.0,
+    175.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rider_peg_pivot_l",
+   "slot": "riderPegs",
+   "module": "chassis",
+   "part": "chassis.rider_peg_L",
+   "position_mm": [
+    -300.0,
+    340.0,
+    -186.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": null,
+   "note": "peg folding axis",
+   "part_exists": true,
+   "position_web_m": [
+    -0.3,
+    0.34,
+    -0.186
+   ],
+   "position_accessories_mm": [
+    415.0,
+    340.0,
+    -186.0
+   ],
+   "rotation_quat_xyzw": [
+    0.5,
+    0.5,
+    -0.5,
+    0.5
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rider_peg_pivot_r",
+   "slot": "riderPegs",
+   "module": "chassis",
+   "part": "chassis.rider_peg_R",
+   "position_mm": [
+    -300.0,
+    340.0,
+    186.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": null,
+   "note": "peg folding axis",
+   "part_exists": true,
+   "position_web_m": [
+    -0.3,
+    0.34,
+    0.186
+   ],
+   "position_accessories_mm": [
+    415.0,
+    340.0,
+    186.0
+   ],
+   "rotation_quat_xyzw": [
+    0.5,
+    0.5,
+    0.5,
+    -0.5
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "shift_lever_pivot",
+   "slot": "riderPegs",
+   "module": "chassis",
+   "part": "chassis.shift_lever",
+   "position_mm": [
+    -75.0,
+    278.0,
+    -190.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "lever pivot",
+   "part_exists": true,
+   "position_web_m": [
+    -0.075,
+    0.278,
+    -0.19
+   ],
+   "position_accessories_mm": [
+    640.0,
+    278.0,
+    -190.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "riser_bolt_left_front",
+   "slot": "riser",
+   "module": "cockpit",
+   "part": "cockpit.riser.left",
+   "position_mm": [
+    382.78,
+    1036.6,
+    -50.5
+   ],
+   "axis": [
+    -0.4226,
+    0.9063,
+    0.0
+   ],
+   "forward": [
+    0.9063,
+    0.4226,
+    -0.0
+   ],
+   "size": "M8",
+   "note": "Kopf gemessen (hinten, Bild 10-18), vorne symmetrisch geschaetzt",
+   "part_exists": true,
+   "position_web_m": [
+    0.38278,
+    1.0366,
+    -0.0505
+   ],
+   "position_accessories_mm": [
+    1097.78,
+    1036.6,
+    -50.5
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.21643,
+    0.9763
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "riser_bolt_left_rear",
+   "slot": "riser",
+   "module": "cockpit",
+   "part": "cockpit.riser.left",
+   "position_mm": [
+    337.47,
+    1015.47,
+    -50.5
+   ],
+   "axis": [
+    -0.4226,
+    0.9063,
+    0.0
+   ],
+   "forward": [
+    0.9063,
+    0.4226,
+    -0.0
+   ],
+   "size": "M8",
+   "note": "Kopf gemessen (hinten, Bild 10-18), vorne symmetrisch geschaetzt",
+   "part_exists": true,
+   "position_web_m": [
+    0.33747,
+    1.01547,
+    -0.0505
+   ],
+   "position_accessories_mm": [
+    1052.47,
+    1015.47,
+    -50.5
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.21643,
+    0.9763
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "riser_bolt_right_front",
+   "slot": "riser",
+   "module": "cockpit",
+   "part": "cockpit.riser.right",
+   "position_mm": [
+    382.78,
+    1036.6,
+    50.5
+   ],
+   "axis": [
+    -0.4226,
+    0.9063,
+    0.0
+   ],
+   "forward": [
+    0.9063,
+    0.4226,
+    -0.0
+   ],
+   "size": "M8",
+   "note": "Kopf gemessen (hinten, Bild 10-18), vorne symmetrisch geschaetzt",
+   "part_exists": true,
+   "position_web_m": [
+    0.38278,
+    1.0366,
+    0.0505
+   ],
+   "position_accessories_mm": [
+    1097.78,
+    1036.6,
+    50.5
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.21643,
+    0.9763
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "riser_bolt_right_rear",
+   "slot": "riser",
+   "module": "cockpit",
+   "part": "cockpit.riser.right",
+   "position_mm": [
+    337.47,
+    1015.47,
+    50.5
+   ],
+   "axis": [
+    -0.4226,
+    0.9063,
+    0.0
+   ],
+   "forward": [
+    0.9063,
+    0.4226,
+    -0.0
+   ],
+   "size": "M8",
+   "note": "Kopf gemessen (hinten, Bild 10-18), vorne symmetrisch geschaetzt",
+   "part_exists": true,
+   "position_web_m": [
+    0.33747,
+    1.01547,
+    0.0505
+   ],
+   "position_accessories_mm": [
+    1052.47,
+    1015.47,
+    50.5
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.21643,
+    0.9763
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "riser_left",
+   "slot": "riser",
+   "module": "suspension",
+   "part": "suspension.fork.top_clamp",
+   "position_mm": [
+    392.39,
+    956.13,
+    -50.5
+   ],
+   "axis": [
+    -0.4175,
+    0.9087,
+    0.0
+   ],
+   "forward": [
+    0.9087,
+    0.4175,
+    0.0
+   ],
+   "size": "M10 (estimated)",
+   "note": "top of the riser boss = underside of the cockpit riser (BAR_C 369/1007, z +-50.5)",
+   "part_exists": true,
+   "position_web_m": [
+    0.39239,
+    0.95613,
+    -0.0505
+   ],
+   "position_accessories_mm": [
+    1107.39,
+    956.13,
+    -50.5
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.21368,
+    0.9769
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "riser_right",
+   "slot": "riser",
+   "module": "suspension",
+   "part": "suspension.fork.top_clamp",
+   "position_mm": [
+    392.39,
+    956.13,
+    50.5
+   ],
+   "axis": [
+    -0.4175,
+    0.9087,
+    0.0
+   ],
+   "forward": [
+    0.9087,
+    0.4175,
+    0.0
+   ],
+   "size": "M10 (estimated)",
+   "note": "top of the riser boss = underside of the cockpit riser (BAR_C 369/1007, z +-50.5)",
+   "part_exists": true,
+   "position_web_m": [
+    0.39239,
+    0.95613,
+    0.0505
+   ],
+   "position_accessories_mm": [
+    1107.39,
+    956.13,
+    50.5
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.21368,
+    0.9769
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "screen_mount_left",
+   "slot": "screen",
+   "module": "lighting",
+   "part": "lighting.upper_cover",
+   "position_mm": [
+    536.71,
+    950.93,
+    -44.5
+   ],
+   "axis": [
+    0.5866,
+    0.8059,
+    -0.0797
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M5",
+   "note": "Schraube gemessen (tri 32/1), Gewinde geschaetzt",
+   "part_exists": true,
+   "position_web_m": [
+    0.53671,
+    0.95093,
+    -0.0445
+   ],
+   "position_accessories_mm": [
+    1251.71,
+    950.93,
+    -44.5
+   ],
+   "rotation_quat_xyzw": [
+    -0.04687,
+    -0.01519,
+    -0.30796,
+    0.95012
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "screen_mount_right",
+   "slot": "screen",
+   "module": "lighting",
+   "part": "lighting.upper_cover",
+   "position_mm": [
+    536.71,
+    950.93,
+    44.5
+   ],
+   "axis": [
+    0.5866,
+    0.8059,
+    0.0797
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M5",
+   "note": "Schraube gemessen (tri 32/1), Gewinde geschaetzt",
+   "part_exists": true,
+   "position_web_m": [
+    0.53671,
+    0.95093,
+    0.0445
+   ],
+   "position_accessories_mm": [
+    1251.71,
+    950.93,
+    44.5
+   ],
+   "rotation_quat_xyzw": [
+    0.04687,
+    0.01519,
+    -0.30796,
+    0.95012
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rider_seat_center",
+   "slot": "seat",
+   "module": "tail",
+   "part": "tail.rider_seat",
+   "position_mm": [
+    -310.0,
+    828.18,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "seat crown from silhouette frame 5; seat height 826-828 mm (official 825)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.31,
+    0.82818,
+    0.0
+   ],
+   "position_accessories_mm": [
+    405.0,
+    828.18,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rider_seat_front_hook",
+   "slot": "seat",
+   "module": "tail",
+   "part": "tail.rider_seat",
+   "position_mm": [
+    -150.0,
+    745.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "estimated: tongue under the tank, not visible",
+   "part_exists": true,
+   "position_web_m": [
+    -0.15,
+    0.745,
+    0.0
+   ],
+   "position_accessories_mm": [
+    565.0,
+    745.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    -0.0,
+    -0.70711,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "pillion_seat_center",
+   "slot": "seatCover",
+   "module": "tail",
+   "part": "tail.pillion_seat",
+   "position_mm": [
+    -680.0,
+    939.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "crown from silhouette frame 5",
+   "part_exists": true,
+   "position_web_m": [
+    -0.68,
+    0.939,
+    0.0
+   ],
+   "position_accessories_mm": [
+    35.0,
+    939.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "pillion_seat_lock",
+   "slot": "seatCover",
+   "module": "tail",
+   "part": "tail.pillion_seat.lock",
+   "position_mm": [
+    -497.5,
+    893.7,
+    9.2
+   ],
+   "axis": [
+    0.8714,
+    0.4793,
+    0.1046
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "key cylinder, tri frames 1/2, checked in 3 and 36",
+   "part_exists": true,
+   "position_web_m": [
+    -0.4975,
+    0.8937,
+    0.0092
+   ],
+   "position_accessories_mm": [
+    217.5,
+    893.7,
+    9.2
+   ],
+   "rotation_quat_xyzw": [
+    0.09257,
+    0.05412,
+    -0.50178,
+    0.85832
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "pillion_seat_rear_hook",
+   "slot": "seatCover",
+   "module": "tail",
+   "part": "tail.pillion_seat",
+   "position_mm": [
+    -790.0,
+    918.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "estimated: hook under the seat rear",
+   "part_exists": true,
+   "position_web_m": [
+    -0.79,
+    0.918,
+    0.0
+   ],
+   "position_accessories_mm": [
+    -75.0,
+    918.0,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    -0.0,
+    -0.70711,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "side_bag_strap_left",
+   "slot": "sideBag",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -548.7,
+    735.2,
+    -88.2
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "under-tray rail screw usable as strap / bag anchor (tri), load path est.",
+   "part_exists": true,
+   "position_web_m": [
+    -0.5487,
+    0.7352,
+    -0.0882
+   ],
+   "position_accessories_mm": [
+    166.3,
+    735.2,
+    -88.2
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "side_bag_strap_right",
+   "slot": "sideBag",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -548.7,
+    735.2,
+    88.2
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "under-tray rail screw usable as strap / bag anchor (tri), load path est.",
+   "part_exists": true,
+   "position_web_m": [
+    -0.5487,
+    0.7352,
+    0.0882
+   ],
+   "position_accessories_mm": [
+    166.3,
+    735.2,
+    88.2
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "subframe_strut_bolt_l",
+   "slot": "sideBag",
+   "module": "chassis",
+   "part": "chassis.subframe",
+   "position_mm": [
+    -263.0,
+    524.0,
+    -171.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10x1.25",
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    -0.263,
+    0.524,
+    -0.171
+   ],
+   "position_accessories_mm": [
+    452.0,
+    524.0,
+    -171.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "subframe_strut_bolt_r",
+   "slot": "sideBag",
+   "module": "chassis",
+   "part": "chassis.subframe",
+   "position_mm": [
+    -263.0,
+    524.0,
+    171.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10x1.25",
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    -0.263,
+    0.524,
+    0.171
+   ],
+   "position_accessories_mm": [
+    452.0,
+    524.0,
+    171.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "side_rack_left",
+   "slot": "sideRack",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -494.4,
+    699.5,
+    -121.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "rail screw behind the panel tip (tri); side carriers normally use subframe bosses (chassis)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.4944,
+    0.6995,
+    -0.121
+   ],
+   "position_accessories_mm": [
+    220.6,
+    699.5,
+    -121.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "side_rack_right",
+   "slot": "sideRack",
+   "module": "tail",
+   "part": "tail.under_tray",
+   "position_mm": [
+    -494.4,
+    699.5,
+    121.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M6",
+   "note": "rail screw behind the panel tip (tri); side carriers normally use subframe bosses (chassis)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.4944,
+    0.6995,
+    0.121
+   ],
+   "position_accessories_mm": [
+    220.6,
+    699.5,
+    121.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "subframe_rail_bolt_l",
+   "slot": "sideRack",
+   "module": "chassis",
+   "part": "chassis.subframe",
+   "position_mm": [
+    -114.0,
+    663.0,
+    -110.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10x1.25",
+   "note": "front of upper rail; rear rack points are under the tail cowl (not measurable)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.114,
+    0.663,
+    -0.11
+   ],
+   "position_accessories_mm": [
+    601.0,
+    663.0,
+    -110.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "subframe_rail_bolt_r",
+   "slot": "sideRack",
+   "module": "chassis",
+   "part": "chassis.subframe",
+   "position_mm": [
+    -114.0,
+    663.0,
+    110.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10x1.25",
+   "note": "front of upper rail; rear rack points are under the tail cowl (not measurable)",
+   "part_exists": true,
+   "position_web_m": [
+    -0.114,
+    0.663,
+    0.11
+   ],
+   "position_accessories_mm": [
+    601.0,
+    663.0,
+    110.0
+   ],
+   "rotation_quat_xyzw": [
+    0.70711,
+    0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "wing_left_front_screw",
+   "slot": "sideWing",
+   "module": "bodywork",
+   "part": "bodywork.tank.fin.L",
+   "position_mm": [
+    376.0,
+    832.8,
+    -174.7
+   ],
+   "axis": [
+    0.0995,
+    0.0,
+    -0.995
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M5",
+   "note": "mirror of the right side",
+   "part_exists": true,
+   "position_web_m": [
+    0.376,
+    0.8328,
+    -0.1747
+   ],
+   "position_accessories_mm": [
+    1091.0,
+    832.8,
+    -174.7
+   ],
+   "rotation_quat_xyzw": [
+    -0.70623,
+    -0.03522,
+    -0.03522,
+    0.70623
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "wing_right_front_screw",
+   "slot": "sideWing",
+   "module": "bodywork",
+   "part": "bodywork.tank.fin",
+   "position_mm": [
+    376.0,
+    832.8,
+    174.7
+   ],
+   "axis": [
+    0.0995,
+    0.0,
+    0.995
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M5",
+   "note": "screw on the fin nose, position from frames 5/11 (+-5 mm)",
+   "part_exists": true,
+   "position_web_m": [
+    0.376,
+    0.8328,
+    0.1747
+   ],
+   "position_accessories_mm": [
+    1091.0,
+    832.8,
+    174.7
+   ],
+   "rotation_quat_xyzw": [
+    0.70623,
+    0.03522,
+    -0.03522,
+    0.70623
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "stand_pivot",
+   "slot": "stand",
+   "module": "chassis",
+   "part": "chassis.stand_leg",
+   "position_mm": [
+    -107.0,
+    233.0,
+    -192.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M10x1.25",
+   "note": "",
+   "part_exists": true,
+   "position_web_m": [
+    -0.107,
+    0.233,
+    -0.192
+   ],
+   "position_accessories_mm": [
+    608.0,
+    233.0,
+    -192.0
+   ],
+   "rotation_quat_xyzw": [
+    -0.70711,
+    -0.0,
+    0.0,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "stand_foot",
+   "slot": "standFoot",
+   "module": "chassis",
+   "part": "chassis.stand_foot",
+   "position_mm": [
+    -335.0,
+    252.0,
+    -196.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "folded position",
+   "part_exists": true,
+   "position_web_m": [
+    -0.335,
+    0.252,
+    -0.196
+   ],
+   "position_accessories_mm": [
+    380.0,
+    252.0,
+    -196.0
+   ],
+   "rotation_quat_xyzw": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "tail_light_center",
+   "slot": "tailLight",
+   "module": "tail",
+   "part": "tail.tail_light.lens_clear",
+   "position_mm": [
+    -806.0,
+    876.75,
+    0.0
+   ],
+   "axis": [
+    -0.6549,
+    -0.7557,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "size": null,
+   "note": "lens centre, tri frames 5/8/11/14",
+   "part_exists": true,
+   "position_web_m": [
+    -0.806,
+    0.87675,
+    0.0
+   ],
+   "position_accessories_mm": [
+    -91.0,
+    876.75,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.93694,
+    0.34949
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "tail_light_mount_left",
+   "slot": "tailLight",
+   "module": "tail",
+   "part": "tail.tail_light.housing",
+   "position_mm": [
+    -772.0,
+    900.0,
+    -40.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M5",
+   "note": "estimated: housing screws behind the cover, not visible",
+   "part_exists": true,
+   "position_web_m": [
+    -0.772,
+    0.9,
+    -0.04
+   ],
+   "position_accessories_mm": [
+    -57.0,
+    900.0,
+    -40.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    -0.0,
+    -0.70711,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "tail_light_mount_right",
+   "slot": "tailLight",
+   "module": "tail",
+   "part": "tail.tail_light.housing",
+   "position_mm": [
+    -772.0,
+    900.0,
+    40.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "M5",
+   "note": "estimated: housing screws behind the cover, not visible",
+   "part_exists": true,
+   "position_web_m": [
+    -0.772,
+    0.9,
+    0.04
+   ],
+   "position_accessories_mm": [
+    -57.0,
+    900.0,
+    40.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    -0.0,
+    -0.70711,
+    0.70711
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "tank_top_centre",
+   "slot": "tankBag",
+   "module": "bodywork",
+   "part": "bodywork.tank.body",
+   "position_mm": [
+    -40.0,
+    982.23,
+    0.0
+   ],
+   "axis": [
+    -0.5476,
+    0.8367,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": null,
+   "note": "centre of the painted tank top between cover and MT logo, magnetic/strap tank bag",
+   "part_exists": true,
+   "position_web_m": [
+    -0.04,
+    0.98223,
+    0.0
+   ],
+   "position_accessories_mm": [
+    675.0,
+    982.23,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.28572,
+    0.95831
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "tank_filler_centre",
+   "slot": "tankRing",
+   "module": "bodywork",
+   "part": "bodywork.tank.cap_ring",
+   "position_mm": [
+    70.15,
+    1013.04,
+    0.0
+   ],
+   "axis": [
+    0.0322,
+    0.9995,
+    0.0
+   ],
+   "forward": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": "5x M5 on PCD 124",
+   "note": "cap centre x estimated from cover proportions (+-15 mm); height on the fitted top surface",
+   "part_exists": true,
+   "position_web_m": [
+    0.07015,
+    1.01304,
+    0.0
+   ],
+   "position_accessories_mm": [
+    785.15,
+    1013.04,
+    0.0
+   ],
+   "rotation_quat_xyzw": [
+    0.0,
+    -0.0,
+    -0.0161,
+    0.99987
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+00:02.562  blend            | Read blend: "C:\Töfflegal\studio\opus\models\MT09_2024_MASTER.blend"
+00:04.750  cycles           | WARNING CUEW initialization failed: Error opening the library
+04:26.812  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_midnight_cyan_front_right_white_2560x1440.raw.png'
+08:48.515  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_midnight_cyan_front_left_white_2560x1440.raw.png'
+12:49.375  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_midnight_cyan_side_right_white_2560x1440.raw.png'
+16:51.312  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_midnight_cyan_side_left_white_2560x1440.raw.png'
+24:01.890  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_midnight_cyan_rear_right_white_2560x1440.raw.png'
+28:27.609  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_midnight_cyan_rear_left_white_2560x1440.raw.png'
+RENDERED MT09_2024_midnight_cyan_front_right_white_2560x1440.png 263.4 s on CPU
+RENDERED MT09_2024_midnight_cyan_front_left_white_2560x1440.png 261.5 s on CPU
+RENDERED MT09_2024_midnight_cyan_side_right_white_2560x1440.png 241.2 s on CPU
+RENDERED MT09_2024_midnight_cyan_side_left_white_2560x1440.png 241.6 s on CPU
+RENDERED MT09_2024_midnight_cyan_rear_right_white_2560x1440.png 430.1 s on CPU
+RENDERED MT09_2024_midnight_cyan_rear_left_white_2560x1440.png 265.8 s on CPU
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

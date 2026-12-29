@@ -1,0 +1,32 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>MT-09: Messung im Viewer der Website</title>
+<style>html,body{margin:0;background:#f4f4f2;font:13px/1.4 sans-serif;color:#222}.garage{width:1100px;height:680px;max-width:100vw;position:relative}#view{width:100%;height:100%;position:relative;overflow:hidden}canvas{width:100%;height:100%;display:block}#markers{display:none}pre{margin:8px}</style>
+<div class="garage"><div id="view"><div id="markers"></div></div></div><pre id="out">lädt …</pre>
+<script type="module">
+// Without still=1: ?save=1&run=1&queue=B.glb:1,A.glb:2 stores the measured values in .bench/shots/bench_<run>_<glb>.json and continues.
+// ?still=1&turn=px  shows the bike without measuring, turned by px of dragging (used by compare.html); &save=name stores the picture in .bench/shots/, &views=8 one picture every 45 degrees (name_0 … name_7), &queue=A,B continues with A.glb and B.glb.
+// Loads the unchanged viewer.js of the website with another GLB (?glb=file) and measures load time, draw calls, triangles and frame times while turning the bike.
+const q=new URLSearchParams(location.search),glb=q.get('glb')||'MT09_2024_WEB.glb',f0=window.fetch
+let bytes=0
+window.fetch=async(r,o)=>{const u=typeof r==='string'?r:r.url||String(r);if(!u.endsWith('mt09.glb'))return f0(r,o);const a=await f0(new URL('./models/'+glb,location.href),{cache:'no-store'});bytes=+a.headers.get('content-length');return a}
+let calls=0,tris=0,gl;const g0=HTMLCanvasElement.prototype.getContext
+HTMLCanvasElement.prototype.getContext=function(k,o){const c=g0.call(this,k,q.get('save')?{...o,preserveDrawingBuffer:true}:o);if(k==='webgl2'&&c&&!c.counted){c.counted=true;gl=c;const e=c.drawElements.bind(c),a=c.drawArrays.bind(c);c.drawElements=(m,n,t,p)=>{calls++;tris+=n/3;e(m,n,t,p)};c.drawArrays=(m,s,n)=>{calls++;tris+=n/3;a(m,s,n)}}return c}
+const frame=()=>new Promise(requestAnimationFrame),view=document.querySelector('#view'),garage=document.querySelector('.garage'),out=document.querySelector('#out');view.setPointerCapture=()=>{}
+const t0=performance.now(),{createViewer}=await import('./img/studio/viewer.js');const viewer=await createViewer(view,()=>{},()=>{});const t1=performance.now()
+while(!garage.classList.contains('ready')&&performance.now()-t0<60000)await frame()
+const px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);const t2=performance.now();for(let i=0;i<60;i++)await frame()
+const at=(t,x)=>view.dispatchEvent(new PointerEvent(t,{pointerId:1,button:0,buttons:1,clientX:x,clientY:300,bubbles:true}))
+if(q.get('still')){
+  const wait=async n=>{for(let i=0;i<n;i++)await frame()},drag=async n=>{if(n){at('pointerdown',200);at('pointermove',200+n);view.dispatchEvent(new Event('lostpointercapture'))}await wait(150)}
+  const shot=async n=>{const b=await new Promise(r=>view.querySelector('canvas').toBlob(r));await f0('/shots/'+n+'.png',{method:'PUT',body:b})},N=+q.get('views')||1,s=q.get('save')
+  out.textContent='';await drag(+q.get('turn')||0)
+  for(let k=0;k<N;k++){if(k)await drag(view.clientWidth/5.5*2*Math.PI/N);if(s)await shot(N>1?s+'_'+k:s)}
+  const w=(q.get('queue')||'').split(',').filter(Boolean);if(w.length){const n=w.shift();q.set('glb',n+'.glb');q.set('save',n);q.set('queue',w.join(','));location.search=q}
+  window.result={still:true};out.textContent=w.length?'':'fertig';throw 0
+}
+at('pointerdown',200);const D=[],C=[],P=[];let last=0
+for(let i=0;i<240;i++){calls=0;tris=0;at('pointermove',200+i*3);const t=await frame();await 0;if(last)D.push(t-last);last=t;if(calls){C.push(calls);P.push(tris)}}
+at('lostpointercapture',0);view.dispatchEvent(new Event('lostpointercapture'));const S=a=>[...a].sort((x,y)=>x-y),m=S(D),n=gl.getExtension('WEBGL_debug_renderer_info')
+window.result={glb,mb:+(bytes/1e6).toFixed(2),load_and_parse_ms:Math.round(t1-t0),first_picture_ms:Math.round(t2-t0),draw_calls:S(C)[C.length>>1],triangles:Math.round(S(P)[P.length>>1]),frame_ms_median:+m[m.length>>1].toFixed(1),frame_ms_p95:+m[Math.floor(m.length*.95)].toFixed(1),frames:D.length,hidden:document.hidden,view:view.clientWidth+'x'+view.clientHeight,gpu:n?gl.getParameter(n.UNMASKED_RENDERER_WEBGL):'?'}
+out.textContent=JSON.stringify(window.result,null,1)
+if(q.get('save')){const r=q.get('run')||'1';await f0('/shots/bench_'+r+'_'+glb+'.json',{method:'PUT',body:JSON.stringify(window.result)});const w=(q.get('queue')||'').split(',').filter(Boolean);if(w.length){const n=w.shift();q.set('glb',n.split(':')[0]);q.set('run',n.split(':')[1]||'1');q.set('queue',w.join(','));location.search=q}else out.textContent+='\nfertig'}
+</script></html>

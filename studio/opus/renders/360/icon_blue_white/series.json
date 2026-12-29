@@ -1,0 +1,59 @@
+{
+ "bike": "yamaha-mt-09-2024",
+ "colour": "icon_blue",
+ "style": "white",
+ "pictures": {
+  "0": {
+   "file": "MT09_2024_icon_blue_000.png",
+   "seconds": 94.8,
+   "state": "8766af961023944c",
+   "date": "2026-12-22T23:08:10"
+  },
+  "45": {
+   "file": "MT09_2024_icon_blue_045.png",
+   "seconds": 120.9,
+   "state": "8766af961023944c",
+   "date": "2026-12-22T23:10:11"
+  },
+  "90": {
+   "file": "MT09_2024_icon_blue_090.png",
+   "seconds": 124.4,
+   "state": "8766af961023944c",
+   "date": "2026-12-22T23:12:16"
+  },
+  "135": {
+   "file": "MT09_2024_icon_blue_135.png",
+   "seconds": 120.8,
+   "state": "8766af961023944c",
+   "date": "2026-12-22T23:14:17"
+  },
+  "180": {
+   "file": "MT09_2024_icon_blue_180.png",
+   "seconds": 101.6,
+   "state": "8766af961023944c",
+   "date": "2026-12-22T23:15:58"
+  },
+  "225": {
+   "file": "MT09_2024_icon_blue_225.png",
+   "seconds": 114.0,
+   "state": "8766af961023944c",
+   "date": "2026-12-22T23:17:52"
+  },
+  "270": {
+   "file": "MT09_2024_icon_blue_270.png",
+   "seconds": 105.7,
+   "state": "8766af961023944c",
+   "date": "2026-12-22T23:19:38"
+  },
+  "315": {
+   "file": "MT09_2024_icon_blue_315.png",
+   "seconds": 101.7,
+   "state": "8766af961023944c",
+   "date": "2026-12-22T23:21:20"
+  }
+ },
+ "size": "2000x1125",
+ "samples": 96,
+ "transparent": false,
+ "direction": "angle 0 = front, 90 = right side of the rider, 180 = rear, 270 = left side"
+}

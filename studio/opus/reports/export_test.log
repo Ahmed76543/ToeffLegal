@@ -1,0 +1,134 @@
+00:03.610  blend            | Read blend: "C:\Töfflegal\studio\opus\.bench\MASTER_0148.blend"
+42 fine parts taken along, 41 left out
+  gloss bodywork.fender.shell: 69996 -> 9004 -> 9004 triangles, direction error 1.2 -> 1.2 degrees
+  gloss bodywork.tank.body: 110000 -> 1634 -> 2552 triangles, direction error 1.9 -> 1.5 degrees
+  gloss bodywork.tank.fin: 9000 -> 228 -> 9000 triangles, direction error 5.4 -> 2.6 degrees
+  gloss bodywork.tank.fin.L: 9000 -> 228 -> 9000 triangles, direction error 5.6 -> 2.9 degrees
+  gloss bodywork.tank.wing: 25994 -> 202 -> 616 triangles, direction error 2.6 -> 1.5 degrees
+  gloss bodywork.tank.wing.L: 25994 -> 224 -> 438 triangles, direction error 2.2 -> 1.4 degrees
+  gloss lighting.mask: 89991 -> 867 -> 5173 triangles, direction error 2.8 -> 1.5 degrees
+  gloss tail.side_panel: 59990 -> 644 -> 11726 triangles, direction error 3.8 -> 1.5 degrees
+  gloss tail.side_panel.L: 59990 -> 644 -> 9380 triangles, direction error 3.7 -> 1.6 degrees
+web: 201 objects 1671048 -> 111632 triangles, 320 s
+  seen only between hidden corners, kept: 241 faces, 363 s
+  long faces split where they leave another part: +3114 faces
+  hidden pieces of split faces removed 987
+  hidden faces removed 8178, final 105567 triangles in 54 nodes, 439 s
+Info: Saved as "MT09_2024_WEB.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+02:13:42 | INFO: Starting glTF 2.0 export
+02:13:42 | INFO: Extracting primitive: chassis__alloy
+02:13:42 | INFO: Primitives created: 1
+02:13:42 | INFO: Extracting primitive: chassis__black
+02:13:42 | INFO: Primitives created: 1
+02:13:42 | INFO: Extracting primitive: chassis__core
+02:13:42 | INFO: Primitives created: 1
+02:13:42 | INFO: Extracting primitive: chassis__dark_steel
+02:13:42 | INFO: Primitives created: 1
+02:13:42 | INFO: Extracting primitive: chassis__frame
+02:13:42 | INFO: Primitives created: 1
+02:13:42 | INFO: Extracting primitive: chassis__hose
+02:13:42 | INFO: Primitives created: 1
+02:13:42 | INFO: Extracting primitive: chassis__iron
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: chassis__satin
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: chassis__trim
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: controls__black
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: controls__dark_steel
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: controls__hose
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: controls__lcd
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: controls__satin
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: cp3__casting
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: cp3__trim
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: cp3__zinc
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: fork__satin
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: frontWheel__rim
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: frontWheel__rubber
+02:13:43 | INFO: Primitives created: 1
+02:13:43 | INFO: Extracting primitive: frontWheel__sidewall
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: head__cowl
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: rearWheel__black
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: rearWheel__steel
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_chain__chain
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_chain__steel
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_exhaust__black
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_exhaust__bronze
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_exhaust__hose
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_exhaust__iron
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_exhaust__stainless
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_exhaust__steel
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_exhaust__weld
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_exhaust__zinc
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_frontFender__dark_steel
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_frontFender__fairing
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_frontFender__lettering
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_frontFender__satin
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_plate__dark_steel
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: stock_plate__plastic
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tail__graphite
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tail__satin
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__alloy
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__black
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__chrome
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__core
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__dark_steel
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__fairing
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__graphite
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__model_print
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__plastic
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__steel
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__stripe
+02:13:44 | INFO: Primitives created: 1
+02:13:44 | INFO: Extracting primitive: tank__trim
+02:13:44 | INFO: Primitives created: 1
+02:13:45 | INFO: Finished glTF 2.0 export in 2.822593927383423 s
+
+   {"file": "MT09_2024_WEB_TEST.glb", "bytes": 2867716, "raw_bytes": 6444548, "draw_calls": 54, "glb_triangles": 105567, "points": 106985, "points_before": 136682, "materials": 28, "textures": 24, "byte_parts": {"position": 855880, "normal": 427940, "uv": 180336, "color": 427940, "index": 633402, "images": 278072}, "extensions": ["EXT_texture_webp", "KHR_materials_clearcoat", "KHR_mesh_quantization", "KHR_texture_transform"], "level": "web", "tolerance_mm": 0.38, "triangles": 105567, "nodes": 54, "gzip_bytes": 1738555, "seconds": 444}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,17 @@
+00:02.094  blend            | Read blend: "C:\Töfflegal\studio\opus\models\MT09_2024_MASTER.blend"
+00:03.735  cycles           | WARNING CUEW initialization failed: Error opening the library
+03:03.375  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_tech_black_front_right_white_2560x1440.raw.png'
+06:01.563  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_tech_black_front_left_white_2560x1440.raw.png'
+08:34.735  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_tech_black_side_right_white_2560x1440.raw.png'
+11:07.438  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_tech_black_side_left_white_2560x1440.raw.png'
+14:11.391  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_tech_black_rear_right_white_2560x1440.raw.png'
+17:23.266  render           | Saved: 'C:\Töfflegal\studio\opus\renders\white\MT09_2024_tech_black_rear_left_white_2560x1440.raw.png'
+RENDERED MT09_2024_tech_black_front_right_white_2560x1440.png 180.4 s on CPU
+RENDERED MT09_2024_tech_black_front_left_white_2560x1440.png 177.9 s on CPU
+RENDERED MT09_2024_tech_black_side_right_white_2560x1440.png 153.3 s on CPU
+RENDERED MT09_2024_tech_black_side_left_white_2560x1440.png 152.7 s on CPU
+RENDERED MT09_2024_tech_black_rear_right_white_2560x1440.png 183.6 s on CPU
+RENDERED MT09_2024_tech_black_rear_left_white_2560x1440.png 192.8 s on CPU
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

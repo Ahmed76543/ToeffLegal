@@ -1,0 +1,7454 @@
+{
+ "tolerance_mm": 3.0,
+ "model": "MT09_2024_WEB.glb",
+ "compared_with": "toeffcheck/img/studio/mt09.glb",
+ "groups": [
+  {
+   "slot": "standFoot",
+   "variant": "sw",
+   "articles": 1,
+   "example": "Ständerfuss",
+   "worst_gap_new_mm": 141.6,
+   "worst_gap_old_mm": 141.6,
+   "floating_clusters_new": 1,
+   "floating_clusters_old": 1,
+   "where": {
+    "gap_mm": 141.6,
+    "node": "rearWheel__rubber",
+    "at_mm": [
+     -420.0,
+     47.0,
+     -155.5
+    ],
+    "centre_mm": [
+     -380.7,
+     41.6,
+     -186.2
+    ],
+    "size_mm": [
+     86.0,
+     18.0,
+     67.0
+    ]
+   }
+  },
+  {
+   "slot": "standFoot",
+   "variant": "tracer",
+   "articles": 1,
+   "example": "Ständerplatte",
+   "worst_gap_new_mm": 141.6,
+   "worst_gap_old_mm": 141.6,
+   "floating_clusters_new": 1,
+   "floating_clusters_old": 1,
+   "where": {
+    "gap_mm": 141.6,
+    "node": "rearWheel__rubber",
+    "at_mm": [
+     -420.0,
+     47.0,
+     -155.5
+    ],
+    "centre_mm": [
+     -380.7,
+     41.6,
+     -186.2
+    ],
+    "size_mm": [
+     86.0,
+     18.0,
+     67.0
+    ]
+   }
+  },
+  {
+   "slot": "rearRack",
+   "variant": "givi",
+   "articles": 1,
+   "example": "Topcase-Träger",
+   "worst_gap_new_mm": 64.3,
+   "worst_gap_old_mm": 63.5,
+   "floating_clusters_new": 2,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 64.3,
+    "node": "tail__graphite",
+    "at_mm": [
+     -688.8,
+     788.4,
+     -163.0
+    ],
+    "centre_mm": [
+     -694.0,
+     785.7,
+     -165.2
+    ],
+    "size_mm": [
+     10.4,
+     12.0,
+     3.5
+    ]
+   }
+  },
+  {
+   "slot": "rearRack",
+   "variant": "shad",
+   "articles": 1,
+   "example": "Topcase-Träger",
+   "worst_gap_new_mm": 64.3,
+   "worst_gap_old_mm": 63.5,
+   "floating_clusters_new": 2,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 64.3,
+    "node": "tail__graphite",
+    "at_mm": [
+     -688.8,
+     788.4,
+     -163.0
+    ],
+    "centre_mm": [
+     -694.0,
+     785.7,
+     -165.2
+    ],
+    "size_mm": [
+     10.4,
+     12.0,
+     3.5
+    ]
+   }
+  },
+  {
+   "slot": "rearRack",
+   "variant": "street",
+   "articles": 1,
+   "example": "STREET-RACK",
+   "worst_gap_new_mm": 64.3,
+   "worst_gap_old_mm": 63.5,
+   "floating_clusters_new": 2,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 64.3,
+    "node": "tail__graphite",
+    "at_mm": [
+     -688.8,
+     788.4,
+     -163.0
+    ],
+    "centre_mm": [
+     -694.0,
+     785.7,
+     -165.2
+    ],
+    "size_mm": [
+     10.4,
+     12.0,
+     3.5
+    ]
+   }
+  },
+  {
+   "slot": "rearRack",
+   "variant": "smart",
+   "articles": 1,
+   "example": "Smartrack",
+   "worst_gap_new_mm": 64.3,
+   "worst_gap_old_mm": 63.5,
+   "floating_clusters_new": 2,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 64.3,
+    "node": "tail__graphite",
+    "at_mm": [
+     -688.8,
+     788.4,
+     -163.0
+    ],
+    "centre_mm": [
+     -694.0,
+     785.7,
+     -165.2
+    ],
+    "size_mm": [
+     10.4,
+     12.0,
+     3.5
+    ]
+   }
+  },
+  {
+   "slot": "rearRack",
+   "variant": "alu",
+   "articles": 1,
+   "example": "Alurack",
+   "worst_gap_new_mm": 64.3,
+   "worst_gap_old_mm": 63.5,
+   "floating_clusters_new": 2,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 64.3,
+    "node": "tail__graphite",
+    "at_mm": [
+     -688.8,
+     788.4,
+     -163.0
+    ],
+    "centre_mm": [
+     -694.0,
+     785.7,
+     -165.2
+    ],
+    "size_mm": [
+     10.4,
+     12.0,
+     3.5
+    ]
+   }
+  },
+  {
+   "slot": "rearRack",
+   "variant": "easy",
+   "articles": 1,
+   "example": "Easyrack",
+   "worst_gap_new_mm": 64.3,
+   "worst_gap_old_mm": 63.5,
+   "floating_clusters_new": 2,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 64.3,
+    "node": "tail__graphite",
+    "at_mm": [
+     -688.8,
+     788.4,
+     -163.0
+    ],
+    "centre_mm": [
+     -694.0,
+     785.7,
+     -165.2
+    ],
+    "size_mm": [
+     10.4,
+     12.0,
+     3.5
+    ]
+   }
+  },
+  {
+   "slot": "reservoir",
+   "variant": "bd10",
+   "articles": 1,
+   "example": "Behälterabdeckung",
+   "worst_gap_new_mm": 25.4,
+   "worst_gap_old_mm": 27.0,
+   "floating_clusters_new": 1,
+   "floating_clusters_old": 1,
+   "where": {
+    "gap_mm": 25.4,
+    "node": "stock_mirror__satin",
+    "at_mm": [
+     314.7,
+     1144.0,
+     210.7
+    ],
+    "centre_mm": [
+     338.0,
+     1138.9,
+     234.1
+    ],
+    "size_mm": [
+     70.0,
+     22.5,
+     70.0
+    ]
+   }
+  },
+  {
+   "slot": "passengerPegs",
+   "variant": "snake",
+   "articles": 1,
+   "example": "Soziusfussrasten",
+   "worst_gap_new_mm": 16.5,
+   "worst_gap_old_mm": 0.4,
+   "floating_clusters_new": 1,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 16.5,
+    "node": "chassis__frame",
+    "at_mm": [
+     -427.1,
+     642.7,
+     -140.5
+    ],
+    "centre_mm": [
+     -490.4,
+     552.1,
+     -208.9
+    ],
+    "size_mm": [
+     166.2,
+     122.9,
+     147.1
+    ]
+   }
+  },
+  {
+   "slot": "frontSignal",
+   "variant": "tx15",
+   "articles": 1,
+   "example": "LED-Blinker TX15",
+   "worst_gap_new_mm": 10.1,
+   "worst_gap_old_mm": 7.1,
+   "floating_clusters_new": 2,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 10.1,
+    "node": "chassis__satin",
+    "at_mm": [
+     407.0,
+     700.1,
+     222.8
+    ],
+    "centre_mm": [
+     417.7,
+     706.0,
+     259.5
+    ],
+    "size_mm": [
+     28.8,
+     20.0,
+     68.3
+    ]
+   }
+  },
+  {
+   "slot": "tailLight",
+   "variant": "attoRB",
+   "articles": 1,
+   "example": "Rück- und Bremslicht",
+   "worst_gap_new_mm": 7.3,
+   "worst_gap_old_mm": 5.3,
+   "floating_clusters_new": 2,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 7.3,
+    "node": "tail__satin",
+    "at_mm": [
+     -843.0,
+     914.7,
+     -49.2
+    ],
+    "centre_mm": [
+     -848.5,
+     908.0,
+     -41.7
+    ],
+    "size_mm": [
+     27.8,
+     16.0,
+     48.3
+    ]
+   }
+  },
+  {
+   "slot": "drainPlug",
+   "variant": "track",
+   "articles": 1,
+   "example": "Ölablassschraube",
+   "worst_gap_new_mm": 7.0,
+   "worst_gap_old_mm": 3.0,
+   "floating_clusters_new": 1,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 7.0,
+    "node": "cp3__casting",
+    "at_mm": [
+     73.0,
+     236.7,
+     137.1
+    ],
+    "centre_mm": [
+     73.2,
+     216.5,
+     144.7
+    ],
+    "size_mm": [
+     20.8,
+     35.4,
+     36.1
+    ]
+   }
+  },
+  {
+   "slot": "drainPlug",
+   "variant": "magnet",
+   "articles": 1,
+   "example": "Magnetische Ablassschraube",
+   "worst_gap_new_mm": 7.0,
+   "worst_gap_old_mm": 3.0,
+   "floating_clusters_new": 1,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 7.0,
+    "node": "cp3__casting",
+    "at_mm": [
+     73.0,
+     236.7,
+     137.1
+    ],
+    "centre_mm": [
+     73.2,
+     216.5,
+     144.7
+    ],
+    "size_mm": [
+     20.8,
+     35.4,
+     36.1
+    ]
+   }
+  },
+  {
+   "slot": "sideRack",
+   "variant": "stealth",
+   "articles": 1,
+   "example": "Seitenträger STEALTH",
+   "worst_gap_new_mm": 6.0,
+   "worst_gap_old_mm": 10.5,
+   "floating_clusters_new": 2,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 6.0,
+    "node": "stock_passengerPegs__frame",
+    "at_mm": [
+     -528.9,
+     603.9,
+     186.7
+    ],
+    "centre_mm": [
+     -536.9,
+     613.0,
+     179.0
+    ],
+    "size_mm": [
+     113.5,
+     137.0,
+     18.0
+    ]
+   }
+  },
+  {
+   "slot": "mirror",
+   "variant": "barEnd",
+   "articles": 1,
+   "example": "Lenkerendenspiegel",
+   "worst_gap_new_mm": 0.9,
+   "worst_gap_old_mm": 0.7,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.9,
+    "node": "stock_handlebar__dark_steel",
+    "at_mm": [
+     230.4,
+     1051.4,
+     413.2
+    ],
+    "centre_mm": [
+     208.2,
+     1126.5,
+     431.4
+    ],
+    "size_mm": [
+     48.0,
+     154.7,
+     90.0
+    ]
+   }
+  },
+  {
+   "slot": "rearFender",
+   "variant": "hugger",
+   "articles": 1,
+   "example": "Hinterradabdeckung",
+   "worst_gap_new_mm": 0.7,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.7,
+    "node": "stock_chain__chain",
+    "at_mm": [
+     -411.6,
+     435.1,
+     -100.8
+    ],
+    "centre_mm": [
+     -523.7,
+     562.8,
+     0.0
+    ],
+    "size_mm": [
+     323.1,
+     276.1,
+     215.5
+    ]
+   }
+  },
+  {
+   "slot": "rearFender",
+   "variant": "chainGuard",
+   "articles": 1,
+   "example": "Abdeckung mit Kettenschutz",
+   "worst_gap_new_mm": 0.7,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.7,
+    "node": "stock_chain__chain",
+    "at_mm": [
+     -411.6,
+     435.1,
+     -100.8
+    ],
+    "centre_mm": [
+     -516.7,
+     530.9,
+     -39.4
+    ],
+    "size_mm": [
+     465.2,
+     276.1,
+     245.8
+    ]
+   }
+  },
+  {
+   "slot": "frameSlider",
+   "variant": "street",
+   "articles": 1,
+   "example": "Sturzpads Streetline",
+   "worst_gap_new_mm": 0.5,
+   "worst_gap_old_mm": 0.5,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.5,
+    "node": "chassis__frame",
+    "at_mm": [
+     268.2,
+     503.7,
+     -171.4
+    ],
+    "centre_mm": [
+     254.0,
+     495.0,
+     -260.0
+    ],
+    "size_mm": [
+     62.0,
+     62.0,
+     133.5
+    ]
+   }
+  },
+  {
+   "slot": "crashBar",
+   "variant": "upper",
+   "articles": 1,
+   "example": "Sturzbügel oben",
+   "worst_gap_new_mm": 0.5,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.5,
+    "node": "chassis__frame",
+    "at_mm": [
+     -157.0,
+     517.8,
+     -166.9
+    ],
+    "centre_mm": [
+     31.3,
+     496.9,
+     -254.2
+    ],
+    "size_mm": [
+     485.7,
+     228.9,
+     148.0
+    ]
+   }
+  },
+  {
+   "slot": "rearFender",
+   "variant": "sport",
+   "articles": 1,
+   "example": "Radabdeckung Sportsline",
+   "worst_gap_new_mm": 0.5,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.5,
+    "node": "stock_chain__chain",
+    "at_mm": [
+     -410.8,
+     437.4,
+     -101.7
+    ],
+    "centre_mm": [
+     -496.1,
+     548.3,
+     0.0
+    ],
+    "size_mm": [
+     261.2,
+     266.5,
+     215.5
+    ]
+   }
+  },
+  {
+   "slot": "rearSignal",
+   "variant": "bullet",
+   "articles": 1,
+   "example": "Heckblinker Bullet",
+   "worst_gap_new_mm": 0.5,
+   "worst_gap_old_mm": 55.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 0.5,
+    "node": "stock_plate__plastic",
+    "at_mm": [
+     -926.2,
+     755.0,
+     -101.6
+    ],
+    "centre_mm": [
+     -944.5,
+     757.0,
+     -133.1
+    ],
+    "size_mm": [
+     28.8,
+     30.0,
+     55.3
+    ]
+   }
+  },
+  {
+   "slot": "rearSignal",
+   "variant": "atto",
+   "articles": 1,
+   "example": "Heckblinker Atto DF",
+   "worst_gap_new_mm": 0.5,
+   "worst_gap_old_mm": 55.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 2,
+   "where": {
+    "gap_mm": 0.5,
+    "node": "stock_plate__plastic",
+    "at_mm": [
+     -926.2,
+     755.0,
+     -101.6
+    ],
+    "centre_mm": [
+     -944.0,
+     757.0,
+     -131.5
+    ],
+    "size_mm": [
+     28.8,
+     16.0,
+     48.3
+    ]
+   }
+  },
+  {
+   "slot": "lowering",
+   "variant": "low35",
+   "articles": 1,
+   "example": "Tieferlegung 35 mm",
+   "worst_gap_new_mm": 0.4,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.4,
+    "node": "swingarm__frame",
+    "at_mm": [
+     -311.7,
+     411.3,
+     56.9
+    ],
+    "centre_mm": [
+     -279.1,
+     388.7,
+     46.9
+    ],
+    "size_mm": [
+     161.0,
+     120.3,
+     26.5
+    ]
+   }
+  },
+  {
+   "slot": "frontSlider",
+   "variant": "grind",
+   "articles": 1,
+   "example": "Achspad vorne",
+   "worst_gap_new_mm": 0.4,
+   "worst_gap_old_mm": 0.4,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.4,
+    "node": "frontAxle__steel",
+    "at_mm": [
+     721.2,
+     293.4,
+     115.0
+    ],
+    "centre_mm": [
+     714.9,
+     299.8,
+     159.5
+    ],
+    "size_mm": [
+     52.0,
+     52.0,
+     68.5
+    ]
+   }
+  },
+  {
+   "slot": "frontSlider",
+   "variant": "gsg",
+   "articles": 1,
+   "example": "Achsschutz vorne",
+   "worst_gap_new_mm": 0.4,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.4,
+    "node": "frontAxle__steel",
+    "at_mm": [
+     725.4,
+     309.6,
+     124.4
+    ],
+    "centre_mm": [
+     715.1,
+     299.8,
+     159.4
+    ],
+    "size_mm": [
+     50.0,
+     50.0,
+     68.5
+    ]
+   }
+  },
+  {
+   "slot": "frameSlider",
+   "variant": "tracer",
+   "articles": 1,
+   "example": "Rahmenpads",
+   "worst_gap_new_mm": 0.4,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.4,
+    "node": "chassis__frame",
+    "at_mm": [
+     249.2,
+     512.9,
+     -166.0
+    ],
+    "centre_mm": [
+     253.9,
+     495.1,
+     -260.7
+    ],
+    "size_mm": [
+     72.0,
+     72.0,
+     133.5
+    ]
+   }
+  },
+  {
+   "slot": "levers",
+   "variant": "vario2",
+   "articles": 1,
+   "example": "Hebelpaar Vario 2",
+   "worst_gap_new_mm": 0.4,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.4,
+    "node": "controls__plastic",
+    "at_mm": [
+     307.3,
+     1056.0,
+     260.4
+    ],
+    "centre_mm": [
+     311.0,
+     1035.1,
+     308.6
+    ],
+    "size_mm": [
+     59.0,
+     43.5,
+     141.0
+    ]
+   }
+  },
+  {
+   "slot": "levers",
+   "variant": "vario3",
+   "articles": 1,
+   "example": "Hebelpaar Vario 3",
+   "worst_gap_new_mm": 0.4,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.4,
+    "node": "controls__plastic",
+    "at_mm": [
+     307.3,
+     1056.0,
+     260.4
+    ],
+    "centre_mm": [
+     311.5,
+     1035.1,
+     319.2
+    ],
+    "size_mm": [
+     59.2,
+     43.5,
+     163.0
+    ]
+   }
+  },
+  {
+   "slot": "sideRack",
+   "variant": "shad3p",
+   "articles": 1,
+   "example": "3P-Seitenträger",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "tail__satin",
+    "at_mm": [
+     -568.7,
+     757.5,
+     -130.7
+    ],
+    "centre_mm": [
+     -689.3,
+     741.8,
+     -173.4
+    ],
+    "size_mm": [
+     433.4,
+     303.0,
+     97.1
+    ]
+   }
+  },
+  {
+   "slot": "sideRack",
+   "variant": "vlocLeft",
+   "articles": 1,
+   "example": "Seitenträger links",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "tail__satin",
+    "at_mm": [
+     -568.7,
+     757.5,
+     -130.7
+    ],
+    "centre_mm": [
+     -677.0,
+     736.4,
+     -173.8
+    ],
+    "size_mm": [
+     437.5,
+     303.9,
+     97.1
+    ]
+   }
+  },
+  {
+   "slot": "sideRack",
+   "variant": "cbow",
+   "articles": 1,
+   "example": "C-Bow-Halter",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "tail__satin",
+    "at_mm": [
+     -568.7,
+     757.5,
+     -130.7
+    ],
+    "centre_mm": [
+     -701.1,
+     738.3,
+     -173.1
+    ],
+    "size_mm": [
+     424.1,
+     306.6,
+     97.1
+    ]
+   }
+  },
+  {
+   "slot": "seatCover",
+   "variant": "sportRack",
+   "articles": 1,
+   "example": "Sportrack",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "tail__satin",
+    "at_mm": [
+     -766.7,
+     899.9,
+     87.5
+    ],
+    "centre_mm": [
+     -646.7,
+     924.8,
+     -0.0
+    ],
+    "size_mm": [
+     304.3,
+     70.4,
+     221.0
+    ]
+   }
+  },
+  {
+   "slot": "sideBag",
+   "variant": "blaze",
+   "articles": 1,
+   "example": "Seitentaschen BLAZE",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "tail__satin",
+    "at_mm": [
+     -568.7,
+     757.5,
+     -130.7
+    ],
+    "centre_mm": [
+     -689.4,
+     726.8,
+     -275.1
+    ],
+    "size_mm": [
+     454.1,
+     354.6,
+     280.1
+    ]
+   }
+  },
+  {
+   "slot": "sideBag",
+   "variant": "urban",
+   "articles": 1,
+   "example": "Seitenkoffer URBAN ABS",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "tail__satin",
+    "at_mm": [
+     -568.7,
+     757.5,
+     -130.7
+    ],
+    "centre_mm": [
+     -688.7,
+     727.3,
+     -294.7
+    ],
+    "size_mm": [
+     437.5,
+     355.6,
+     327.6
+    ]
+   }
+  },
+  {
+   "slot": "sideBag",
+   "variant": "vloc",
+   "articles": 1,
+   "example": "Seitentaschen V-LOC",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "tail__satin",
+    "at_mm": [
+     -568.7,
+     757.5,
+     -130.7
+    ],
+    "centre_mm": [
+     -688.0,
+     727.7,
+     -259.8
+    ],
+    "size_mm": [
+     437.5,
+     354.6,
+     250.1
+    ]
+   }
+  },
+  {
+   "slot": "levers",
+   "variant": "brakeOnly",
+   "articles": 1,
+   "example": "Bremshebel",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "controls__plastic",
+    "at_mm": [
+     307.9,
+     1034.0,
+     258.6
+    ],
+    "centre_mm": [
+     308.5,
+     1035.5,
+     315.1
+    ],
+    "size_mm": [
+     59.1,
+     43.5,
+     153.0
+    ]
+   }
+  },
+  {
+   "slot": "plate",
+   "variant": "vShape",
+   "articles": 1,
+   "example": "V-Kennzeichenhalter",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.4,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "tail__satin",
+    "at_mm": [
+     -777.3,
+     849.3,
+     33.8
+    ],
+    "centre_mm": [
+     -859.8,
+     755.2,
+     -0.1
+    ],
+    "size_mm": [
+     144.8,
+     217.1,
+     250.0
+    ]
+   }
+  },
+  {
+   "slot": "frontSlider",
+   "variant": "sw",
+   "articles": 1,
+   "example": "Gabelpads",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "frontAxle__steel",
+    "at_mm": [
+     721.1,
+     293.9,
+     115.0
+    ],
+    "centre_mm": [
+     715.0,
+     299.9,
+     159.2
+    ],
+    "size_mm": [
+     48.0,
+     48.0,
+     68.5
+    ]
+   }
+  },
+  {
+   "slot": "frameSlider",
+   "variant": "r19",
+   "articles": 1,
+   "example": "Sturzpads R19",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "chassis__frame",
+    "at_mm": [
+     251.2,
+     514.2,
+     -186.4
+    ],
+    "centre_mm": [
+     254.0,
+     495.1,
+     -261.0
+    ],
+    "size_mm": [
+     70.0,
+     70.0,
+     133.5
+    ]
+   }
+  },
+  {
+   "slot": "handGuard",
+   "variant": "adventure",
+   "articles": 1,
+   "example": "Handschutz Adventure",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "controls__plastic",
+    "at_mm": [
+     320.8,
+     1057.3,
+     -243.1
+    ],
+    "centre_mm": [
+     339.7,
+     1040.9,
+     -353.0
+    ],
+    "size_mm": [
+     177.8,
+     127.4,
+     228.2
+    ]
+   }
+  },
+  {
+   "slot": "handGuard",
+   "variant": "sport",
+   "articles": 1,
+   "example": "Handschutz Sport",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "controls__plastic",
+    "at_mm": [
+     320.8,
+     1057.3,
+     -243.1
+    ],
+    "centre_mm": [
+     337.4,
+     1041.7,
+     -353.5
+    ],
+    "size_mm": [
+     177.8,
+     78.9,
+     228.2
+    ]
+   }
+  },
+  {
+   "slot": "screen",
+   "variant": "sportBlack",
+   "articles": 1,
+   "example": "Sportscheibe Schwarz",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "head__cowl",
+    "at_mm": [
+     515.1,
+     915.4,
+     79.8
+    ],
+    "centre_mm": [
+     540.3,
+     987.1,
+     -0.0
+    ],
+    "size_mm": [
+     144.2,
+     188.5,
+     330.0
+    ]
+   }
+  },
+  {
+   "slot": "screen",
+   "variant": "sportSmoke",
+   "articles": 1,
+   "example": "Sportscheibe Rauchgrau",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "head__cowl",
+    "at_mm": [
+     515.1,
+     915.4,
+     79.8
+    ],
+    "centre_mm": [
+     540.3,
+     987.1,
+     -0.0
+    ],
+    "size_mm": [
+     144.2,
+     188.5,
+     330.0
+    ]
+   }
+  },
+  {
+   "slot": "screen",
+   "variant": "tour",
+   "articles": 1,
+   "example": "Tourenscheibe",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "head__cowl",
+    "at_mm": [
+     484.1,
+     920.7,
+     -96.2
+    ],
+    "centre_mm": [
+     519.4,
+     1053.2,
+     -0.0
+    ],
+    "size_mm": [
+     166.7,
+     317.5,
+     407.0
+    ]
+   }
+  },
+  {
+   "slot": "levers",
+   "variant": "classic",
+   "articles": 1,
+   "example": "Hebelpaar",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "controls__plastic",
+    "at_mm": [
+     307.9,
+     1034.0,
+     258.6
+    ],
+    "centre_mm": [
+     308.7,
+     1035.5,
+     317.4
+    ],
+    "size_mm": [
+     59.1,
+     43.5,
+     158.0
+    ]
+   }
+  },
+  {
+   "slot": "levers",
+   "variant": "vx",
+   "articles": 1,
+   "example": "Hebelpaar VX",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "controls__plastic",
+    "at_mm": [
+     307.9,
+     1034.0,
+     258.6
+    ],
+    "centre_mm": [
+     308.3,
+     1035.4,
+     311.9
+    ],
+    "size_mm": [
+     59.0,
+     43.5,
+     146.0
+    ]
+   }
+  },
+  {
+   "slot": "levers",
+   "variant": "fold",
+   "articles": 1,
+   "example": "Klapphebel Safety",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "controls__plastic",
+    "at_mm": [
+     311.0,
+     1052.2,
+     260.2
+    ],
+    "centre_mm": [
+     312.2,
+     1035.9,
+     311.3
+    ],
+    "size_mm": [
+     59.1,
+     43.5,
+     161.0
+    ]
+   }
+  },
+  {
+   "slot": "levers",
+   "variant": "vxsf",
+   "articles": 1,
+   "example": "Klapphebel VX-SF",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "controls__plastic",
+    "at_mm": [
+     311.0,
+     1052.2,
+     260.2
+    ],
+    "centre_mm": [
+     311.5,
+     1035.8,
+     301.8
+    ],
+    "size_mm": [
+     59.0,
+     43.5,
+     137.0
+    ]
+   }
+  },
+  {
+   "slot": "levers",
+   "variant": "vario",
+   "articles": 1,
+   "example": "Hebelpaar Vario",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "controls__plastic",
+    "at_mm": [
+     311.0,
+     1052.2,
+     260.2
+    ],
+    "centre_mm": [
+     308.2,
+     1034.7,
+     321.0
+    ],
+    "size_mm": [
+     59.1,
+     43.5,
+     153.0
+    ]
+   }
+  },
+  {
+   "slot": "riderPegs",
+   "variant": "snake",
+   "articles": 1,
+   "example": "Fahrerfussrasten",
+   "worst_gap_new_mm": 0.3,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.3,
+    "node": "chassis__frame",
+    "at_mm": [
+     -226.4,
+     325.1,
+     -170.5
+    ],
+    "centre_mm": [
+     -293.5,
+     335.8,
+     -206.0
+    ],
+    "size_mm": [
+     187.6,
+     141.1,
+     109.0
+    ]
+   }
+  },
+  {
+   "slot": "lowering",
+   "variant": "low25",
+   "articles": 1,
+   "example": "Tieferlegung 25 mm",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "swingarm__frame",
+    "at_mm": [
+     -307.2,
+     428.5,
+     39.7
+    ],
+    "centre_mm": [
+     -278.5,
+     395.7,
+     46.9
+    ],
+    "size_mm": [
+     160.4,
+     121.2,
+     26.5
+    ]
+   }
+  },
+  {
+   "slot": "riderPegs",
+   "variant": "rearset",
+   "articles": 1,
+   "example": "Fussrastenanlage",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "stock_rearFender__frame",
+    "at_mm": [
+     -314.3,
+     391.1,
+     -188.1
+    ],
+    "centre_mm": [
+     -312.1,
+     357.0,
+     -204.3
+    ],
+    "size_mm": [
+     194.3,
+     141.3,
+     109.0
+    ]
+   }
+  },
+  {
+   "slot": "tankRing",
+   "variant": "bf90",
+   "articles": 1,
+   "example": "Tankring BF90",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "tank__plastic",
+    "at_mm": [
+     58.4,
+     1008.2,
+     60.0
+    ],
+    "centre_mm": [
+     49.3,
+     1012.7,
+     0.1
+    ],
+    "size_mm": [
+     136.0,
+     23.5,
+     120.0
+    ]
+   }
+  },
+  {
+   "slot": "tankRing",
+   "variant": "pro",
+   "articles": 1,
+   "example": "Tankring PRO",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "tank__plastic",
+    "at_mm": [
+     88.5,
+     1006.1,
+     -64.4
+    ],
+    "centre_mm": [
+     51.5,
+     1011.9,
+     0.1
+    ],
+    "size_mm": [
+     147.0,
+     23.5,
+     142.0
+    ]
+   }
+  },
+  {
+   "slot": "rearRack",
+   "variant": "extension",
+   "articles": 1,
+   "example": "Trägererweiterung",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "stock_tailLight__stop",
+    "at_mm": [
+     -855.1,
+     913.5,
+     -39.4
+    ],
+    "centre_mm": [
+     -930.4,
+     898.2,
+     1.3
+    ],
+    "size_mm": [
+     479.9,
+     138.8,
+     450.0
+    ]
+   }
+  },
+  {
+   "slot": "sideRack",
+   "variant": "slcRight",
+   "articles": 1,
+   "example": "Seitenträger rechts",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "tail__graphite",
+    "at_mm": [
+     -562.7,
+     758.3,
+     148.6
+    ],
+    "centre_mm": [
+     -677.0,
+     736.4,
+     173.8
+    ],
+    "size_mm": [
+     437.5,
+     303.9,
+     97.1
+    ]
+   }
+  },
+  {
+   "slot": "plate",
+   "variant": "short",
+   "articles": 1,
+   "example": "Kennzeichenhalter",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.4,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "tail__satin",
+    "at_mm": [
+     -776.3,
+     848.6,
+     38.4
+    ],
+    "centre_mm": [
+     -860.3,
+     754.5,
+     -0.1
+    ],
+    "size_mm": [
+     144.0,
+     216.6,
+     250.0
+    ]
+   }
+  },
+  {
+   "slot": "plate",
+   "variant": "xShape",
+   "articles": 1,
+   "example": "X-Kennzeichenhalter",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "tail__satin",
+    "at_mm": [
+     -766.2,
+     842.5,
+     26.1
+    ],
+    "centre_mm": [
+     -856.2,
+     759.2,
+     -0.1
+    ],
+    "size_mm": [
+     160.5,
+     216.9,
+     250.0
+    ]
+   }
+  },
+  {
+   "slot": "engineGuard",
+   "variant": "gsg",
+   "articles": 1,
+   "example": "Motorschutz",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "cp3__casting",
+    "at_mm": [
+     75.2,
+     424.2,
+     -237.1
+    ],
+    "centre_mm": [
+     31.9,
+     380.3,
+     -225.2
+    ],
+    "size_mm": [
+     222.0,
+     222.0,
+     60.8
+    ]
+   }
+  },
+  {
+   "slot": "rearSlider",
+   "variant": "sw",
+   "articles": 1,
+   "example": "Schwingenpads",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "rearAxle__machined",
+    "at_mm": [
+     -722.1,
+     304.8,
+     139.0
+    ],
+    "centre_mm": [
+     -715.0,
+     314.9,
+     183.2
+    ],
+    "size_mm": [
+     48.0,
+     48.0,
+     68.5
+    ]
+   }
+  },
+  {
+   "slot": "radiatorGuard",
+   "variant": "mesh",
+   "articles": 1,
+   "example": "Kühlerschutz",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "chassis__trim",
+    "at_mm": [
+     498.2,
+     675.1,
+     -187.8
+    ],
+    "centre_mm": [
+     437.4,
+     548.3,
+     0.3
+    ],
+    "size_mm": [
+     145.0,
+     267.0,
+     408.0
+    ]
+   }
+  },
+  {
+   "slot": "crashBar",
+   "variant": "tracer",
+   "articles": 1,
+   "example": "Motorschutzbügel",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "chassis__frame",
+    "at_mm": [
+     259.1,
+     491.1,
+     192.2
+    ],
+    "centre_mm": [
+     89.0,
+     419.9,
+     247.9
+    ],
+    "size_mm": [
+     504.4,
+     312.4,
+     125.1
+    ]
+   }
+  },
+  {
+   "slot": "crashBar",
+   "variant": "zieger",
+   "articles": 2,
+   "example": "Sturzbügel Schwarz",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "chassis__frame",
+    "at_mm": [
+     259.1,
+     491.1,
+     192.2
+    ],
+    "centre_mm": [
+     89.0,
+     419.9,
+     247.9
+    ],
+    "size_mm": [
+     504.4,
+     312.4,
+     125.1
+    ]
+   }
+  },
+  {
+   "slot": "frontFender",
+   "variant": "extension",
+   "articles": 1,
+   "example": "Kotflügelverlängerung",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 21.5,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 1,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "stock_frontFender__fairing",
+    "at_mm": [
+     414.6,
+     421.4,
+     10.8
+    ],
+    "centre_mm": [
+     410.2,
+     357.3,
+     0.0
+    ],
+    "size_mm": [
+     54.0,
+     139.9,
+     153.6
+    ]
+   }
+  },
+  {
+   "slot": "rearFender",
+   "variant": "extension",
+   "articles": 1,
+   "example": "Heckverlängerung",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 1.0,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "stock_rearFender__trim",
+    "at_mm": [
+     -480.2,
+     543.5,
+     83.2
+    ],
+    "centre_mm": [
+     -566.7,
+     610.8,
+     0.1
+    ],
+    "size_mm": [
+     189.7,
+     118.3,
+     215.6
+    ]
+   }
+  },
+  {
+   "slot": "frontWing",
+   "variant": "downforce",
+   "articles": 1,
+   "example": "Frontspoiler",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "fork__anodised",
+    "at_mm": [
+     524.7,
+     771.2,
+     -106.7
+    ],
+    "centre_mm": [
+     544.8,
+     782.8,
+     -145.3
+    ],
+    "size_mm": [
+     104.8,
+     46.2,
+     115.6
+    ]
+   }
+  },
+  {
+   "slot": "bellyPan",
+   "variant": "puig",
+   "articles": 1,
+   "example": "Bugspoiler Puig",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "chassis__anodised",
+    "at_mm": [
+     -118.1,
+     241.9,
+     -186.9
+    ],
+    "centre_mm": [
+     83.5,
+     201.7,
+     0.0
+    ],
+    "size_mm": [
+     573.3,
+     226.6,
+     397.0
+    ]
+   }
+  },
+  {
+   "slot": "sideWing",
+   "variant": "downforce",
+   "articles": 1,
+   "example": "Seitenspoiler",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "chassis__trim",
+    "at_mm": [
+     440.1,
+     610.5,
+     233.1
+    ],
+    "centre_mm": [
+     383.6,
+     607.9,
+     266.0
+    ],
+    "size_mm": [
+     157.3,
+     52.6,
+     115.6
+    ]
+   }
+  },
+  {
+   "slot": "bellyPan",
+   "variant": "standard",
+   "articles": 1,
+   "example": "Bugspoiler",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "chassis__anodised",
+    "at_mm": [
+     -118.1,
+     241.9,
+     -186.9
+    ],
+    "centre_mm": [
+     78.5,
+     198.3,
+     -0.0
+    ],
+    "size_mm": [
+     573.3,
+     194.0,
+     397.0
+    ]
+   }
+  },
+  {
+   "slot": "screen",
+   "variant": "ermax",
+   "articles": 1,
+   "example": "Sportscheibe Ermax",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "controls__hose",
+    "at_mm": [
+     462.4,
+     924.0,
+     -88.5
+    ],
+    "centre_mm": [
+     535.4,
+     1001.1,
+     -0.1
+    ],
+    "size_mm": [
+     144.4,
+     217.5,
+     342.5
+    ]
+   }
+  },
+  {
+   "slot": "radiatorGuard",
+   "variant": "puig",
+   "articles": 1,
+   "example": "Kühlergitter",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "chassis__trim",
+    "at_mm": [
+     498.2,
+     675.1,
+     -187.8
+    ],
+    "centre_mm": [
+     437.4,
+     548.3,
+     0.1
+    ],
+    "size_mm": [
+     145.0,
+     267.0,
+     408.0
+    ]
+   }
+  },
+  {
+   "slot": "frontWing",
+   "variant": "naked",
+   "articles": 1,
+   "example": "Frontspoiler Puig",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.4,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "fork__steel",
+    "at_mm": [
+     541.5,
+     770.5,
+     -93.9
+    ],
+    "centre_mm": [
+     543.0,
+     783.4,
+     -131.9
+    ],
+    "size_mm": [
+     104.8,
+     46.2,
+     85.7
+    ]
+   }
+  },
+  {
+   "slot": "sideWing",
+   "variant": "naked",
+   "articles": 1,
+   "example": "Seitenspoiler Puig",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "chassis__trim",
+    "at_mm": [
+     441.8,
+     609.9,
+     -232.8
+    ],
+    "centre_mm": [
+     381.9,
+     608.6,
+     -252.6
+    ],
+    "size_mm": [
+     157.3,
+     52.6,
+     85.7
+    ]
+   }
+  },
+  {
+   "slot": "mirror",
+   "variant": "rsx2",
+   "articles": 1,
+   "example": "Spiegel RSX2",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "controls__plastic",
+    "at_mm": [
+     296.3,
+     1060.4,
+     -257.1
+    ],
+    "centre_mm": [
+     287.4,
+     1186.4,
+     -314.4
+    ],
+    "size_mm": [
+     57.0,
+     258.0,
+     203.6
+    ]
+   }
+  },
+  {
+   "slot": "mirror",
+   "variant": "rsx3",
+   "articles": 1,
+   "example": "Spiegel RSX3",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "controls__plastic",
+    "at_mm": [
+     296.3,
+     1060.4,
+     -257.1
+    ],
+    "centre_mm": [
+     288.1,
+     1168.3,
+     -310.7
+    ],
+    "size_mm": [
+     57.0,
+     232.0,
+     206.6
+    ]
+   }
+  },
+  {
+   "slot": "dayLight",
+   "variant": "dayron",
+   "articles": 1,
+   "example": "Tagfahrlicht Dayron",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.4,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "chassis__trim",
+    "at_mm": [
+     482.9,
+     658.0,
+     -203.5
+    ],
+    "centre_mm": [
+     492.3,
+     660.0,
+     -211.7
+    ],
+    "size_mm": [
+     39.0,
+     28.0,
+     68.3
+    ]
+   }
+  },
+  {
+   "slot": "riser",
+   "variant": "pullback",
+   "articles": 1,
+   "example": "Lenkererhöhung Pullback",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "stock_handlebar__anodised",
+    "at_mm": [
+     381.9,
+     1002.6,
+     -26.6
+    ],
+    "centre_mm": [
+     359.4,
+     1011.4,
+     -39.0
+    ],
+    "size_mm": [
+     65.8,
+     83.4,
+     40.0
+    ]
+   }
+  },
+  {
+   "slot": "forkSeal",
+   "variant": "dust",
+   "articles": 1,
+   "example": "Gabelstaubkappen",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 4.9,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 1,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "fork__chrome",
+    "at_mm": [
+     616.3,
+     466.6,
+     -95.6
+    ],
+    "centre_mm": [
+     630.1,
+     484.9,
+     -103.0
+    ],
+    "size_mm": [
+     60.9,
+     40.2,
+     62.0
+    ]
+   }
+  },
+  {
+   "slot": "tankBag",
+   "variant": "xs319",
+   "articles": 1,
+   "example": "Tankrucksack",
+   "worst_gap_new_mm": 0.2,
+   "worst_gap_old_mm": 0.0,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.2,
+    "node": "tank__graphite",
+    "at_mm": [
+     22.8,
+     1001.6,
+     -73.6
+    ],
+    "centre_mm": [
+     62.9,
+     1062.8,
+     -0.2
+    ],
+    "size_mm": [
+     258.1,
+     130.4,
+     198.0
+    ]
+   }
+  },
+  {
+   "slot": "exhaust",
+   "variant": "dsx10",
+   "articles": 1,
+   "example": "Auspuff DSX-10",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "chassis__casting",
+    "at_mm": [
+     -178.3,
+     212.7,
+     105.8
+    ],
+    "centre_mm": [
+     -91.0,
+     275.8,
+     73.3
+    ],
+    "size_mm": [
+     993.1,
+     446.2,
+     384.7
+    ]
+   }
+  },
+  {
+   "slot": "exhaust",
+   "variant": "src4",
+   "articles": 1,
+   "example": "Auspuff SRC 4",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "cp3__casting",
+    "at_mm": [
+     102.8,
+     196.9,
+     -39.0
+    ],
+    "centre_mm": [
+     -70.9,
+     273.7,
+     68.8
+    ],
+    "size_mm": [
+     951.6,
+     446.2,
+     377.6
+    ]
+   }
+  },
+  {
+   "slot": "exhaust",
+   "variant": "streetGP",
+   "articles": 1,
+   "example": "Auspuff Street GP",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "cp3__casting",
+    "at_mm": [
+     102.8,
+     196.9,
+     -39.0
+    ],
+    "centre_mm": [
+     -43.1,
+     269.9,
+     61.8
+    ],
+    "size_mm": [
+     884.5,
+     446.2,
+     373.2
+    ]
+   }
+  },
+  {
+   "slot": "exhaust",
+   "variant": "tracer",
+   "articles": 1,
+   "example": "Auspuff Tracer 9",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "chassis__casting",
+    "at_mm": [
+     -175.5,
+     212.5,
+     112.4
+    ],
+    "centre_mm": [
+     -90.6,
+     277.6,
+     73.5
+    ],
+    "size_mm": [
+     989.1,
+     446.2,
+     381.5
+    ]
+   }
+  },
+  {
+   "slot": "exhaust",
+   "variant": "irace",
+   "articles": 1,
+   "example": "Auspuff iRace Evo",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "cp3__casting",
+    "at_mm": [
+     102.8,
+     196.9,
+     -39.0
+    ],
+    "centre_mm": [
+     -63.5,
+     271.7,
+     67.4
+    ],
+    "size_mm": [
+     944.6,
+     446.2,
+     376.4
+    ]
+   }
+  },
+  {
+   "slot": "exhaust",
+   "variant": "arrowTi",
+   "articles": 1,
+   "example": "Auspuff Titan",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "cp3__casting",
+    "at_mm": [
+     102.8,
+     196.9,
+     -39.0
+    ],
+    "centre_mm": [
+     -91.9,
+     276.2,
+     72.6
+    ],
+    "size_mm": [
+     1016.3,
+     446.2,
+     380.1
+    ]
+   }
+  },
+  {
+   "slot": "tankRing",
+   "variant": "shad",
+   "articles": 1,
+   "example": "Tankring SHAD",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "tank__plastic",
+    "at_mm": [
+     8.5,
+     1003.0,
+     -2.1
+    ],
+    "centre_mm": [
+     50.6,
+     1012.2,
+     -0.0
+    ],
+    "size_mm": [
+     142.0,
+     23.5,
+     132.0
+    ]
+   }
+  },
+  {
+   "slot": "chain",
+   "variant": "chrome",
+   "articles": 1,
+   "example": "Kette Chrom",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "swingarm__trim",
+    "at_mm": [
+     -164.8,
+     390.5,
+     -111.2
+    ],
+    "centre_mm": [
+     -528.7,
+     356.6,
+     -115.0
+    ],
+    "size_mm": [
+     691.8,
+     276.1,
+     28.9
+    ]
+   }
+  },
+  {
+   "slot": "chain",
+   "variant": "gold",
+   "articles": 1,
+   "example": "Kette Gold",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "swingarm__trim",
+    "at_mm": [
+     -164.8,
+     390.5,
+     -111.2
+    ],
+    "centre_mm": [
+     -528.7,
+     356.6,
+     -115.0
+    ],
+    "size_mm": [
+     691.8,
+     276.1,
+     28.9
+    ]
+   }
+  },
+  {
+   "slot": "chain",
+   "variant": "black",
+   "articles": 1,
+   "example": "Kette Schwarz",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "swingarm__trim",
+    "at_mm": [
+     -164.8,
+     390.5,
+     -111.2
+    ],
+    "centre_mm": [
+     -528.7,
+     356.6,
+     -115.0
+    ],
+    "size_mm": [
+     691.8,
+     276.1,
+     28.9
+    ]
+   }
+  },
+  {
+   "slot": "chain",
+   "variant": "zvmx",
+   "articles": 1,
+   "example": "Kettensatz ZVMX2",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "swingarm__trim",
+    "at_mm": [
+     -164.8,
+     390.5,
+     -111.2
+    ],
+    "centre_mm": [
+     -528.7,
+     356.6,
+     -115.0
+    ],
+    "size_mm": [
+     691.8,
+     276.1,
+     28.9
+    ]
+   }
+  },
+  {
+   "slot": "handlebar",
+   "variant": "drag",
+   "articles": 1,
+   "example": "Drag Bar",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "controls__plastic",
+    "at_mm": [
+     297.3,
+     1038.9,
+     -206.2
+    ],
+    "centre_mm": [
+     327.2,
+     1019.2,
+     -0.0
+    ],
+    "size_mm": [
+     187.3,
+     91.3,
+     826.0
+    ]
+   }
+  },
+  {
+   "slot": "seatCover",
+   "variant": "cowl",
+   "articles": 1,
+   "example": "Soziusabdeckung",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "tail__satin",
+    "at_mm": [
+     -743.4,
+     893.3,
+     -97.0
+    ],
+    "centre_mm": [
+     -606.3,
+     905.4,
+     -0.0
+    ],
+    "size_mm": [
+     327.9,
+     172.0,
+     316.0
+    ]
+   }
+  },
+  {
+   "slot": "seat",
+   "variant": "bagster",
+   "articles": 1,
+   "example": "Sitzbank SIT’N GO",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "chassis__frame",
+    "at_mm": [
+     -345.2,
+     744.4,
+     -91.3
+    ],
+    "centre_mm": [
+     -306.0,
+     804.6,
+     -0.0
+    ],
+    "size_mm": [
+     496.7,
+     191.0,
+     335.8
+    ]
+   }
+  },
+  {
+   "slot": "bellyPan",
+   "variant": "sport",
+   "articles": 1,
+   "example": "Bugspoiler Sportsline",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "chassis__anodised",
+    "at_mm": [
+     -117.6,
+     243.4,
+     -193.1
+    ],
+    "centre_mm": [
+     46.4,
+     196.0,
+     -0.1
+    ],
+    "size_mm": [
+     640.3,
+     192.3,
+     397.0
+    ]
+   }
+  },
+  {
+   "slot": "screen",
+   "variant": "naked",
+   "articles": 1,
+   "example": "Naked-Bike-Scheibe",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "controls__satin",
+    "at_mm": [
+     518.1,
+     1059.0,
+     70.4
+    ],
+    "centre_mm": [
+     542.6,
+     977.6,
+     -0.0
+    ],
+    "size_mm": [
+     144.2,
+     170.5,
+     303.0
+    ]
+   }
+  },
+  {
+   "slot": "screen",
+   "variant": "dark",
+   "articles": 1,
+   "example": "Sportscheibe Puig",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "controls__hose",
+    "at_mm": [
+     462.4,
+     924.1,
+     -88.4
+    ],
+    "centre_mm": [
+     534.0,
+     1004.6,
+     0.1
+    ],
+    "size_mm": [
+     144.4,
+     224.5,
+     340.5
+    ]
+   }
+  },
+  {
+   "slot": "riser",
+   "variant": "raised",
+   "articles": 1,
+   "example": "Lenkererhöhung",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "stock_handlebar__anodised",
+    "at_mm": [
+     356.3,
+     1002.5,
+     -25.8
+    ],
+    "centre_mm": [
+     374.9,
+     1011.8,
+     -38.9
+    ],
+    "size_mm": [
+     54.0,
+     76.5,
+     40.0
+    ]
+   }
+  },
+  {
+   "slot": "seat",
+   "variant": "high",
+   "articles": 1,
+   "example": "Komfortsitz hoch",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "tail__graphite",
+    "at_mm": [
+     -518.8,
+     869.5,
+     148.6
+    ],
+    "centre_mm": [
+     -305.8,
+     811.1,
+     0.1
+    ],
+    "size_mm": [
+     496.7,
+     203.0,
+     335.8
+    ]
+   }
+  },
+  {
+   "slot": "seat",
+   "variant": "comfort",
+   "articles": 2,
+   "example": "Komfortsitz",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "tank__graphite",
+    "at_mm": [
+     -124.7,
+     714.0,
+     102.2
+    ],
+    "centre_mm": [
+     -306.1,
+     800.2,
+     0.0
+    ],
+    "size_mm": [
+     496.7,
+     183.0,
+     335.8
+    ]
+   }
+  },
+  {
+   "slot": "seat",
+   "variant": "gel",
+   "articles": 1,
+   "example": "Komfortsitz Gel",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "tank__graphite",
+    "at_mm": [
+     -124.7,
+     714.0,
+     102.2
+    ],
+    "centre_mm": [
+     -306.1,
+     800.2,
+     0.0
+    ],
+    "size_mm": [
+     496.7,
+     183.0,
+     335.8
+    ]
+   }
+  },
+  {
+   "slot": "seat",
+   "variant": "highGel",
+   "articles": 1,
+   "example": "Komfortsitz hoch mit Gel",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "tail__graphite",
+    "at_mm": [
+     -518.8,
+     869.5,
+     148.6
+    ],
+    "centre_mm": [
+     -305.8,
+     811.1,
+     0.1
+    ],
+    "size_mm": [
+     496.7,
+     203.0,
+     335.8
+    ]
+   }
+  },
+  {
+   "slot": "exhaust",
+   "variant": "crtTi",
+   "articles": 1,
+   "example": "Auspuff CR-T Titan",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "cp3__casting",
+    "at_mm": [
+     102.8,
+     196.9,
+     -39.0
+    ],
+    "centre_mm": [
+     -47.9,
+     269.6,
+     66.0
+    ],
+    "size_mm": [
+     843.0,
+     446.2,
+     381.6
+    ]
+   }
+  },
+  {
+   "slot": "exhaust",
+   "variant": "crtCarbon",
+   "articles": 1,
+   "example": "Auspuff CR-T Carbon",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "cp3__casting",
+    "at_mm": [
+     102.8,
+     196.9,
+     -39.0
+    ],
+    "centre_mm": [
+     -47.9,
+     269.6,
+     66.0
+    ],
+    "size_mm": [
+     843.0,
+     446.2,
+     381.6
+    ]
+   }
+  },
+  {
+   "slot": "exhaust",
+   "variant": "akraTi",
+   "articles": 1,
+   "example": "Auspuff Racing Line",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "cp3__casting",
+    "at_mm": [
+     102.8,
+     196.9,
+     -39.0
+    ],
+    "centre_mm": [
+     -81.7,
+     273.6,
+     71.8
+    ],
+    "size_mm": [
+     971.8,
+     446.2,
+     380.7
+    ]
+   }
+  },
+  {
+   "slot": "stand",
+   "variant": "evo",
+   "articles": 1,
+   "example": "Zentralständer Power-Evo",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "rearWheel__rubber",
+    "at_mm": [
+     -514.2,
+     94.0,
+     -53.6
+    ],
+    "centre_mm": [
+     -200.1,
+     211.6,
+     -235.0
+    ],
+    "size_mm": [
+     726.0,
+     863.2,
+     655.5
+    ]
+   }
+  },
+  {
+   "slot": "stand",
+   "variant": "flex",
+   "articles": 1,
+   "example": "Zentralständer Power-Flex",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "rearWheel__rubber",
+    "at_mm": [
+     -514.2,
+     94.0,
+     -53.6
+    ],
+    "centre_mm": [
+     -200.1,
+     200.1,
+     -233.8
+    ],
+    "size_mm": [
+     726.0,
+     815.2,
+     655.5
+    ]
+   }
+  },
+  {
+   "slot": "grip",
+   "variant": "lg25",
+   "articles": 1,
+   "example": "Lenkergriffe",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "stock_handlebar__anodised",
+    "at_mm": [
+     238.4,
+     1053.4,
+     -357.5
+    ],
+    "centre_mm": [
+     250.9,
+     1047.9,
+     -349.5
+    ],
+    "size_mm": [
+     107.2,
+     45.7,
+     148.8
+    ]
+   }
+  },
+  {
+   "slot": "chain",
+   "variant": "vx",
+   "articles": 1,
+   "example": "Kettensatz VX",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "swingarm__trim",
+    "at_mm": [
+     -164.8,
+     390.5,
+     -111.2
+    ],
+    "centre_mm": [
+     -528.7,
+     356.6,
+     -115.0
+    ],
+    "size_mm": [
+     691.8,
+     276.1,
+     28.9
+    ]
+   }
+  },
+  {
+   "slot": "rearDisc",
+   "variant": "ebc",
+   "articles": 1,
+   "example": "Bremsscheibe hinten",
+   "worst_gap_new_mm": 0.1,
+   "worst_gap_old_mm": 0.3,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.1,
+    "node": "swingarm__casting",
+    "at_mm": [
+     -694.7,
+     338.4,
+     125.4
+    ],
+    "centre_mm": [
+     -710.2,
+     324.2,
+     110.2
+    ],
+    "size_mm": [
+     245.0,
+     252.6,
+     48.5
+    ]
+   }
+  },
+  {
+   "slot": "bellyPan",
+   "variant": "race",
+   "articles": 1,
+   "example": "Bugspoiler Raceline",
+   "worst_gap_new_mm": 0.0,
+   "worst_gap_old_mm": 0.1,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.0,
+    "node": "chassis__anodised",
+    "at_mm": [
+     -110.0,
+     242.8,
+     -193.8
+    ],
+    "centre_mm": [
+     43.7,
+     194.4,
+     -0.1
+    ],
+    "size_mm": [
+     640.3,
+     169.7,
+     397.0
+    ]
+   }
+  },
+  {
+   "slot": "plate",
+   "variant": "rg",
+   "articles": 1,
+   "example": "Kennzeichenhalter R&G",
+   "worst_gap_new_mm": 0.0,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.0,
+    "node": "tail__satin",
+    "at_mm": [
+     -778.3,
+     856.2,
+     41.4
+    ],
+    "centre_mm": [
+     -855.5,
+     759.9,
+     -0.1
+    ],
+    "size_mm": [
+     164.4,
+     216.7,
+     250.0
+    ]
+   }
+  },
+  {
+   "slot": "plate",
+   "variant": "evotech",
+   "articles": 1,
+   "example": "Kennzeichenhalter Evotech",
+   "worst_gap_new_mm": 0.0,
+   "worst_gap_old_mm": 0.2,
+   "floating_clusters_new": 0,
+   "floating_clusters_old": 0,
+   "where": {
+    "gap_mm": 0.0,
+    "node": "tail__satin",
+    "at_mm": [
+     -778.3,
+     856.2,
+     41.4
+    ],
+    "centre_mm": [
+     -855.5,
+     759.9,
+     -0.1
+    ],
+    "size_mm": [
+     164.4,
+     216.8,
+     250.0
+    ]
+   }
+  }
+ ],
+ "articles": {
+  "mt09~db54kv": {
+   "slot": "exhaust",
+   "label": "Auspuff DSX-10",
+   "variant": "dsx10",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__casting",
+     "at_mm": [
+      -178.3,
+      212.7,
+      105.8
+     ],
+     "centre_mm": [
+      -91.0,
+      275.8,
+      73.3
+     ],
+     "size_mm": [
+      993.1,
+      446.2,
+      384.7
+     ]
+    }
+   ]
+  },
+  "mt09~3uitfs": {
+   "slot": "exhaust",
+   "label": "Auspuff SRC 4",
+   "variant": "src4",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "cp3__casting",
+     "at_mm": [
+      102.8,
+      196.9,
+      -39.0
+     ],
+     "centre_mm": [
+      -70.9,
+      273.7,
+      68.8
+     ],
+     "size_mm": [
+      951.6,
+      446.2,
+      377.6
+     ]
+    }
+   ]
+  },
+  "mt09~102eudg": {
+   "slot": "exhaust",
+   "label": "Auspuff Street GP",
+   "variant": "streetGP",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "cp3__casting",
+     "at_mm": [
+      102.8,
+      196.9,
+      -39.0
+     ],
+     "centre_mm": [
+      -43.1,
+      269.9,
+      61.8
+     ],
+     "size_mm": [
+      884.5,
+      446.2,
+      373.2
+     ]
+    }
+   ]
+  },
+  "mt09~17rcghe": {
+   "slot": "exhaust",
+   "label": "Auspuff Tracer 9",
+   "variant": "tracer",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__casting",
+     "at_mm": [
+      -175.5,
+      212.5,
+      112.4
+     ],
+     "centre_mm": [
+      -90.6,
+      277.6,
+      73.5
+     ],
+     "size_mm": [
+      989.1,
+      446.2,
+      381.5
+     ]
+    }
+   ]
+  },
+  "mt09~1qtf4e2": {
+   "slot": "exhaust",
+   "label": "Auspuff iRace Evo",
+   "variant": "irace",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "cp3__casting",
+     "at_mm": [
+      102.8,
+      196.9,
+      -39.0
+     ],
+     "centre_mm": [
+      -63.5,
+      271.7,
+      67.4
+     ],
+     "size_mm": [
+      944.6,
+      446.2,
+      376.4
+     ]
+    }
+   ]
+  },
+  "mt09~3vn5zj": {
+   "slot": "exhaust",
+   "label": "Auspuff Titan",
+   "variant": "arrowTi",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "cp3__casting",
+     "at_mm": [
+      102.8,
+      196.9,
+      -39.0
+     ],
+     "centre_mm": [
+      -91.9,
+      276.2,
+      72.6
+     ],
+     "size_mm": [
+      1016.3,
+      446.2,
+      380.1
+     ]
+    }
+   ]
+  },
+  "mt09~11w4zgu": {
+   "slot": "lowering",
+   "label": "Tieferlegung 35 mm",
+   "variant": "low35",
+   "clusters": [
+    {
+     "gap_mm": 0.4,
+     "node": "swingarm__frame",
+     "at_mm": [
+      -311.7,
+      411.3,
+      56.9
+     ],
+     "centre_mm": [
+      -279.1,
+      388.7,
+      46.9
+     ],
+     "size_mm": [
+      161.0,
+      120.3,
+      26.5
+     ]
+    },
+    {
+     "gap_mm": 0.3,
+     "node": "swingarm__frame",
+     "at_mm": [
+      -262.2,
+      365.8,
+      -52.0
+     ],
+     "centre_mm": [
+      -279.1,
+      388.8,
+      -46.9
+     ],
+     "size_mm": [
+      161.0,
+      120.3,
+      26.5
+     ]
+    }
+   ]
+  },
+  "mt09~1c72mvr": {
+   "slot": "lowering",
+   "label": "Tieferlegung 25 mm",
+   "variant": "low25",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "swingarm__frame",
+     "at_mm": [
+      -307.2,
+      428.5,
+      39.7
+     ],
+     "centre_mm": [
+      -278.5,
+      395.7,
+      46.9
+     ],
+     "size_mm": [
+      160.4,
+      121.2,
+      26.5
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "swingarm__frame",
+     "at_mm": [
+      -237.7,
+      366.1,
+      -56.8
+     ],
+     "centre_mm": [
+      -278.5,
+      395.8,
+      -46.9
+     ],
+     "size_mm": [
+      160.4,
+      121.2,
+      26.5
+     ]
+    }
+   ]
+  },
+  "mt09~1x9gzp1": {
+   "slot": "riderPegs",
+   "label": "Fussrastenanlage",
+   "variant": "rearset",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "stock_rearFender__frame",
+     "at_mm": [
+      -314.3,
+      391.1,
+      -188.1
+     ],
+     "centre_mm": [
+      -312.1,
+      357.0,
+      -204.3
+     ],
+     "size_mm": [
+      194.3,
+      141.3,
+      109.0
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__cover",
+     "at_mm": [
+      -319.5,
+      367.0,
+      170.5
+     ],
+     "centre_mm": [
+      -312.1,
+      357.0,
+      204.3
+     ],
+     "size_mm": [
+      194.3,
+      141.3,
+      109.0
+     ]
+    }
+   ]
+  },
+  "mt09~1ypp84p": {
+   "slot": "tankRing",
+   "label": "Tankring BF90",
+   "variant": "bf90",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "tank__plastic",
+     "at_mm": [
+      58.4,
+      1008.2,
+      60.0
+     ],
+     "centre_mm": [
+      49.3,
+      1012.7,
+      0.1
+     ],
+     "size_mm": [
+      136.0,
+      23.5,
+      120.0
+     ]
+    }
+   ]
+  },
+  "mt09~h5uiyh": {
+   "slot": "tankRing",
+   "label": "Tankring SHAD",
+   "variant": "shad",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "tank__plastic",
+     "at_mm": [
+      8.5,
+      1003.0,
+      -2.1
+     ],
+     "centre_mm": [
+      50.6,
+      1012.2,
+      -0.0
+     ],
+     "size_mm": [
+      142.0,
+      23.5,
+      132.0
+     ]
+    }
+   ]
+  },
+  "mt09~1a6xvjd": {
+   "slot": "tankRing",
+   "label": "Tankring PRO",
+   "variant": "pro",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "tank__plastic",
+     "at_mm": [
+      88.5,
+      1006.1,
+      -64.4
+     ],
+     "centre_mm": [
+      51.5,
+      1011.9,
+      0.1
+     ],
+     "size_mm": [
+      147.0,
+      23.5,
+      142.0
+     ]
+    }
+   ]
+  },
+  "mt09~n2fmag": {
+   "slot": "rearRack",
+   "label": "Trägererweiterung",
+   "variant": "extension",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "stock_tailLight__stop",
+     "at_mm": [
+      -855.1,
+      913.5,
+      -39.4
+     ],
+     "centre_mm": [
+      -930.4,
+      898.2,
+      1.3
+     ],
+     "size_mm": [
+      479.9,
+      138.8,
+      450.0
+     ]
+    }
+   ]
+  },
+  "mt09~kmdtxb": {
+   "slot": "sideRack",
+   "label": "Seitenträger STEALTH",
+   "variant": "stealth",
+   "clusters": [
+    {
+     "gap_mm": 6.0,
+     "node": "stock_passengerPegs__frame",
+     "at_mm": [
+      -528.9,
+      603.9,
+      186.7
+     ],
+     "centre_mm": [
+      -536.9,
+      613.0,
+      179.0
+     ],
+     "size_mm": [
+      113.5,
+      137.0,
+      18.0
+     ]
+    },
+    {
+     "gap_mm": 5.7,
+     "node": "stock_passengerPegs__frame",
+     "at_mm": [
+      -528.9,
+      601.9,
+      -186.7
+     ],
+     "centre_mm": [
+      -536.9,
+      613.0,
+      -179.0
+     ],
+     "size_mm": [
+      113.5,
+      137.0,
+      18.0
+     ]
+    },
+    {
+     "gap_mm": 0.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -568.7,
+      757.5,
+      -130.7
+     ],
+     "centre_mm": [
+      -673.8,
+      788.8,
+      -166.4
+     ],
+     "size_mm": [
+      407.2,
+      150.1,
+      97.1
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "tail__graphite",
+     "at_mm": [
+      -562.7,
+      758.3,
+      148.6
+     ],
+     "centre_mm": [
+      -673.8,
+      788.7,
+      166.4
+     ],
+     "size_mm": [
+      407.2,
+      150.1,
+      97.1
+     ]
+    }
+   ]
+  },
+  "mt09~1l4ceti": {
+   "slot": "sideRack",
+   "label": "Seitenträger rechts",
+   "variant": "slcRight",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "tail__graphite",
+     "at_mm": [
+      -562.7,
+      758.3,
+      148.6
+     ],
+     "centre_mm": [
+      -677.0,
+      736.4,
+      173.8
+     ],
+     "size_mm": [
+      437.5,
+      303.9,
+      97.1
+     ]
+    }
+   ]
+  },
+  "mt09~1xsvnv4": {
+   "slot": "rearRack",
+   "label": "Topcase-Träger",
+   "variant": "givi",
+   "clusters": [
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      -163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.7,
+      -165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.2,
+      165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "tail__graphite",
+     "at_mm": [
+      -530.3,
+      767.3,
+      -161.7
+     ],
+     "centre_mm": [
+      -889.4,
+      878.3,
+      0.2
+     ],
+     "size_mm": [
+      540.2,
+      173.8,
+      339.8
+     ]
+    }
+   ]
+  },
+  "mt09~1d23t1i": {
+   "slot": "sideRack",
+   "label": "3P-Seitenträger",
+   "variant": "shad3p",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -568.7,
+      757.5,
+      -130.7
+     ],
+     "centre_mm": [
+      -689.3,
+      741.8,
+      -173.4
+     ],
+     "size_mm": [
+      433.4,
+      303.0,
+      97.1
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "tail__graphite",
+     "at_mm": [
+      -562.7,
+      758.3,
+      148.6
+     ],
+     "centre_mm": [
+      -689.3,
+      741.8,
+      173.4
+     ],
+     "size_mm": [
+      433.4,
+      303.0,
+      97.1
+     ]
+    }
+   ]
+  },
+  "mt09~nq5qjj": {
+   "slot": "sideRack",
+   "label": "Seitenträger links",
+   "variant": "vlocLeft",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -568.7,
+      757.5,
+      -130.7
+     ],
+     "centre_mm": [
+      -677.0,
+      736.4,
+      -173.8
+     ],
+     "size_mm": [
+      437.5,
+      303.9,
+      97.1
+     ]
+    }
+   ]
+  },
+  "mt09~18tyfip": {
+   "slot": "rearRack",
+   "label": "Topcase-Träger",
+   "variant": "shad",
+   "clusters": [
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      -163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.7,
+      -165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.2,
+      165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "stock_tailLight__stop",
+     "at_mm": [
+      -833.9,
+      915.0,
+      22.5
+     ],
+     "centre_mm": [
+      -890.8,
+      878.9,
+      0.2
+     ],
+     "size_mm": [
+      540.2,
+      173.8,
+      339.8
+     ]
+    }
+   ]
+  },
+  "mt09~ka9c4b": {
+   "slot": "rearRack",
+   "label": "STREET-RACK",
+   "variant": "street",
+   "clusters": [
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      -163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.7,
+      -165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.2,
+      165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "stock_tailLight__stop",
+     "at_mm": [
+      -833.9,
+      915.0,
+      22.1
+     ],
+     "centre_mm": [
+      -886.7,
+      877.0,
+      0.0
+     ],
+     "size_mm": [
+      540.2,
+      173.8,
+      339.8
+     ]
+    }
+   ]
+  },
+  "mt09~nueuup": {
+   "slot": "sideRack",
+   "label": "C-Bow-Halter",
+   "variant": "cbow",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -568.7,
+      757.5,
+      -130.7
+     ],
+     "centre_mm": [
+      -701.1,
+      738.3,
+      -173.1
+     ],
+     "size_mm": [
+      424.1,
+      306.6,
+      97.1
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "tail__graphite",
+     "at_mm": [
+      -562.7,
+      758.3,
+      148.6
+     ],
+     "centre_mm": [
+      -701.1,
+      738.3,
+      173.1
+     ],
+     "size_mm": [
+      424.1,
+      306.6,
+      97.1
+     ]
+    }
+   ]
+  },
+  "mt09~fwplvn": {
+   "slot": "seatCover",
+   "label": "Sportrack",
+   "variant": "sportRack",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -766.7,
+      899.9,
+      87.5
+     ],
+     "centre_mm": [
+      -646.7,
+      924.8,
+      -0.0
+     ],
+     "size_mm": [
+      304.3,
+      70.4,
+      221.0
+     ]
+    }
+   ]
+  },
+  "mt09~si4s1u": {
+   "slot": "rearRack",
+   "label": "Smartrack",
+   "variant": "smart",
+   "clusters": [
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      -163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.7,
+      -165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.2,
+      165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "tail__graphite",
+     "at_mm": [
+      -530.3,
+      767.3,
+      -161.7
+     ],
+     "centre_mm": [
+      -883.4,
+      875.6,
+      -0.3
+     ],
+     "size_mm": [
+      540.2,
+      173.8,
+      339.8
+     ]
+    }
+   ]
+  },
+  "mt09~qf95er": {
+   "slot": "rearRack",
+   "label": "Alurack",
+   "variant": "alu",
+   "clusters": [
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      -163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.7,
+      -165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.2,
+      165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "stock_tailLight__stop",
+     "at_mm": [
+      -834.0,
+      915.0,
+      -52.6
+     ],
+     "centre_mm": [
+      -888.1,
+      882.7,
+      0.2
+     ],
+     "size_mm": [
+      540.2,
+      243.4,
+      339.8
+     ]
+    }
+   ]
+  },
+  "mt09~1hwi88m": {
+   "slot": "rearRack",
+   "label": "Easyrack",
+   "variant": "easy",
+   "clusters": [
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      -163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.7,
+      -165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 64.3,
+     "node": "tail__graphite",
+     "at_mm": [
+      -688.8,
+      788.4,
+      163.0
+     ],
+     "centre_mm": [
+      -694.0,
+      785.2,
+      165.2
+     ],
+     "size_mm": [
+      10.4,
+      12.0,
+      3.5
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "stock_tailLight__stop",
+     "at_mm": [
+      -831.0,
+      900.0,
+      -36.1
+     ],
+     "centre_mm": [
+      -883.8,
+      881.1,
+      0.2
+     ],
+     "size_mm": [
+      540.2,
+      243.4,
+      339.8
+     ]
+    }
+   ]
+  },
+  "mt09~1fiocfs": {
+   "slot": "sideBag",
+   "label": "Seitentaschen BLAZE",
+   "variant": "blaze",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -568.7,
+      757.5,
+      -130.7
+     ],
+     "centre_mm": [
+      -689.4,
+      726.8,
+      -275.1
+     ],
+     "size_mm": [
+      454.1,
+      354.6,
+      280.1
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "tail__graphite",
+     "at_mm": [
+      -562.7,
+      758.3,
+      148.6
+     ],
+     "centre_mm": [
+      -689.4,
+      726.8,
+      275.1
+     ],
+     "size_mm": [
+      454.1,
+      354.6,
+      280.1
+     ]
+    }
+   ]
+  },
+  "mt09~1dvq3s6": {
+   "slot": "sideBag",
+   "label": "Seitenkoffer URBAN ABS",
+   "variant": "urban",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -568.7,
+      757.5,
+      -130.7
+     ],
+     "centre_mm": [
+      -688.7,
+      727.3,
+      -294.7
+     ],
+     "size_mm": [
+      437.5,
+      355.6,
+      327.6
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "tail__graphite",
+     "at_mm": [
+      -562.7,
+      758.3,
+      148.6
+     ],
+     "centre_mm": [
+      -688.6,
+      727.3,
+      294.7
+     ],
+     "size_mm": [
+      437.5,
+      355.6,
+      327.6
+     ]
+    }
+   ]
+  },
+  "mt09~ent1lq": {
+   "slot": "sideBag",
+   "label": "Seitentaschen V-LOC",
+   "variant": "vloc",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -568.7,
+      757.5,
+      -130.7
+     ],
+     "centre_mm": [
+      -688.0,
+      727.7,
+      -259.8
+     ],
+     "size_mm": [
+      437.5,
+      354.6,
+      250.1
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "tail__graphite",
+     "at_mm": [
+      -562.7,
+      758.3,
+      148.6
+     ],
+     "centre_mm": [
+      -688.0,
+      727.7,
+      259.8
+     ],
+     "size_mm": [
+      437.5,
+      354.6,
+      250.1
+     ]
+    }
+   ]
+  },
+  "mt09~1gzsz6y": {
+   "slot": "levers",
+   "label": "Bremshebel",
+   "variant": "brakeOnly",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "controls__plastic",
+     "at_mm": [
+      307.9,
+      1034.0,
+      258.6
+     ],
+     "centre_mm": [
+      308.5,
+      1035.5,
+      315.1
+     ],
+     "size_mm": [
+      59.1,
+      43.5,
+      153.0
+     ]
+    }
+   ]
+  },
+  "mt09~1f67xlo": {
+   "slot": "plate",
+   "label": "V-Kennzeichenhalter",
+   "variant": "vShape",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -777.3,
+      849.3,
+      33.8
+     ],
+     "centre_mm": [
+      -859.8,
+      755.2,
+      -0.1
+     ],
+     "size_mm": [
+      144.8,
+      217.1,
+      250.0
+     ]
+    }
+   ]
+  },
+  "mt09~1l0caz2": {
+   "slot": "plate",
+   "label": "Kennzeichenhalter",
+   "variant": "short",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "tail__satin",
+     "at_mm": [
+      -776.3,
+      848.6,
+      38.4
+     ],
+     "centre_mm": [
+      -860.3,
+      754.5,
+      -0.1
+     ],
+     "size_mm": [
+      144.0,
+      216.6,
+      250.0
+     ]
+    }
+   ]
+  },
+  "mt09~1n0jpcx": {
+   "slot": "plate",
+   "label": "X-Kennzeichenhalter",
+   "variant": "xShape",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "tail__satin",
+     "at_mm": [
+      -766.2,
+      842.5,
+      26.1
+     ],
+     "centre_mm": [
+      -856.2,
+      759.2,
+      -0.1
+     ],
+     "size_mm": [
+      160.5,
+      216.9,
+      250.0
+     ]
+    }
+   ]
+  },
+  "mt09~vm2iqw": {
+   "slot": "chain",
+   "label": "Kette Chrom",
+   "variant": "chrome",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "swingarm__trim",
+     "at_mm": [
+      -164.8,
+      390.5,
+      -111.2
+     ],
+     "centre_mm": [
+      -528.7,
+      356.6,
+      -115.0
+     ],
+     "size_mm": [
+      691.8,
+      276.1,
+      28.9
+     ]
+    }
+   ]
+  },
+  "mt09~1x07wd5": {
+   "slot": "chain",
+   "label": "Kette Gold",
+   "variant": "gold",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "swingarm__trim",
+     "at_mm": [
+      -164.8,
+      390.5,
+      -111.2
+     ],
+     "centre_mm": [
+      -528.7,
+      356.6,
+      -115.0
+     ],
+     "size_mm": [
+      691.8,
+      276.1,
+      28.9
+     ]
+    }
+   ]
+  },
+  "mt09~1o99pce": {
+   "slot": "chain",
+   "label": "Kette Schwarz",
+   "variant": "black",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "swingarm__trim",
+     "at_mm": [
+      -164.8,
+      390.5,
+      -111.2
+     ],
+     "centre_mm": [
+      -528.7,
+      356.6,
+      -115.0
+     ],
+     "size_mm": [
+      691.8,
+      276.1,
+      28.9
+     ]
+    }
+   ]
+  },
+  "mt09~i1urfa": {
+   "slot": "chain",
+   "label": "Kettensatz ZVMX2",
+   "variant": "zvmx",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "swingarm__trim",
+     "at_mm": [
+      -164.8,
+      390.5,
+      -111.2
+     ],
+     "centre_mm": [
+      -528.7,
+      356.6,
+      -115.0
+     ],
+     "size_mm": [
+      691.8,
+      276.1,
+      28.9
+     ]
+    }
+   ]
+  },
+  "mt09~1nnudn5": {
+   "slot": "handlebar",
+   "label": "Drag Bar",
+   "variant": "drag",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "controls__plastic",
+     "at_mm": [
+      297.3,
+      1038.9,
+      -206.2
+     ],
+     "centre_mm": [
+      327.2,
+      1019.2,
+      -0.0
+     ],
+     "size_mm": [
+      187.3,
+      91.3,
+      826.0
+     ]
+    }
+   ]
+  },
+  "mt09~1vu9q18": {
+   "slot": "seatCover",
+   "label": "Soziusabdeckung",
+   "variant": "cowl",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "tail__satin",
+     "at_mm": [
+      -743.4,
+      893.3,
+      -97.0
+     ],
+     "centre_mm": [
+      -606.3,
+      905.4,
+      -0.0
+     ],
+     "size_mm": [
+      327.9,
+      172.0,
+      316.0
+     ]
+    }
+   ]
+  },
+  "mt09~zhnu2c": {
+   "slot": "seat",
+   "label": "Sitzbank SIT’N GO",
+   "variant": "bagster",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__frame",
+     "at_mm": [
+      -345.2,
+      744.4,
+      -91.3
+     ],
+     "centre_mm": [
+      -306.0,
+      804.6,
+      -0.0
+     ],
+     "size_mm": [
+      496.7,
+      191.0,
+      335.8
+     ]
+    }
+   ]
+  },
+  "mt09~d1ht4b": {
+   "slot": "standFoot",
+   "label": "Ständerfuss",
+   "variant": "sw",
+   "clusters": [
+    {
+     "gap_mm": 141.6,
+     "node": "rearWheel__rubber",
+     "at_mm": [
+      -420.0,
+      47.0,
+      -155.5
+     ],
+     "centre_mm": [
+      -380.7,
+      41.6,
+      -186.2
+     ],
+     "size_mm": [
+      86.0,
+      18.0,
+      67.0
+     ]
+    }
+   ]
+  },
+  "mt09~leexd0": {
+   "slot": "standFoot",
+   "label": "Ständerplatte",
+   "variant": "tracer",
+   "clusters": [
+    {
+     "gap_mm": 141.6,
+     "node": "rearWheel__rubber",
+     "at_mm": [
+      -420.0,
+      47.0,
+      -155.5
+     ],
+     "centre_mm": [
+      -380.7,
+      41.6,
+      -186.2
+     ],
+     "size_mm": [
+      86.0,
+      18.0,
+      67.0
+     ]
+    }
+   ]
+  },
+  "mt09~4sbgnm": {
+   "slot": "engineGuard",
+   "label": "Motorschutz",
+   "variant": "gsg",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "cp3__casting",
+     "at_mm": [
+      75.2,
+      424.2,
+      -237.1
+     ],
+     "centre_mm": [
+      31.9,
+      380.3,
+      -225.2
+     ],
+     "size_mm": [
+      222.0,
+      222.0,
+      60.8
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "cp3__cover",
+     "at_mm": [
+      -19.0,
+      507.7,
+      235.0
+     ],
+     "centre_mm": [
+      -71.1,
+      436.3,
+      225.1
+     ],
+     "size_mm": [
+      222.0,
+      222.0,
+      60.8
+     ]
+    }
+   ]
+  },
+  "mt09~1e2ly4m": {
+   "slot": "frontSlider",
+   "label": "Achspad vorne",
+   "variant": "grind",
+   "clusters": [
+    {
+     "gap_mm": 0.4,
+     "node": "frontAxle__steel",
+     "at_mm": [
+      721.2,
+      293.4,
+      115.0
+     ],
+     "centre_mm": [
+      714.9,
+      299.8,
+      159.5
+     ],
+     "size_mm": [
+      52.0,
+      52.0,
+      68.5
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "fork__anodised",
+     "at_mm": [
+      700.9,
+      300.6,
+      -116.8
+     ],
+     "centre_mm": [
+      714.9,
+      300.2,
+      -159.5
+     ],
+     "size_mm": [
+      52.0,
+      52.0,
+      68.5
+     ]
+    }
+   ]
+  },
+  "mt09~1ogkue2": {
+   "slot": "frontSlider",
+   "label": "Achsschutz vorne",
+   "variant": "gsg",
+   "clusters": [
+    {
+     "gap_mm": 0.4,
+     "node": "frontAxle__steel",
+     "at_mm": [
+      725.4,
+      309.6,
+      124.4
+     ],
+     "centre_mm": [
+      715.1,
+      299.8,
+      159.4
+     ],
+     "size_mm": [
+      50.0,
+      50.0,
+      68.5
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "frontAxle__machined",
+     "at_mm": [
+      706.2,
+      291.7,
+      -115.0
+     ],
+     "centre_mm": [
+      715.1,
+      300.2,
+      -159.4
+     ],
+     "size_mm": [
+      50.0,
+      50.0,
+      68.5
+     ]
+    }
+   ]
+  },
+  "mt09~tq13cb": {
+   "slot": "frontSlider",
+   "label": "Gabelpads",
+   "variant": "sw",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "frontAxle__steel",
+     "at_mm": [
+      721.1,
+      293.9,
+      115.0
+     ],
+     "centre_mm": [
+      715.0,
+      299.9,
+      159.2
+     ],
+     "size_mm": [
+      48.0,
+      48.0,
+      68.5
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "fork__anodised",
+     "at_mm": [
+      727.5,
+      296.7,
+      -117.1
+     ],
+     "centre_mm": [
+      715.0,
+      300.1,
+      -159.2
+     ],
+     "size_mm": [
+      48.0,
+      48.0,
+      68.5
+     ]
+    }
+   ]
+  },
+  "mt09~10qeqb1": {
+   "slot": "rearSlider",
+   "label": "Schwingenpads",
+   "variant": "sw",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "rearAxle__machined",
+     "at_mm": [
+      -722.1,
+      304.8,
+      139.0
+     ],
+     "centre_mm": [
+      -715.0,
+      314.9,
+      183.2
+     ],
+     "size_mm": [
+      48.0,
+      48.0,
+      68.5
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "rearAxle__zinc",
+     "at_mm": [
+      -704.4,
+      325.1,
+      -162.4
+     ],
+     "centre_mm": [
+      -715.0,
+      315.1,
+      -183.2
+     ],
+     "size_mm": [
+      48.0,
+      48.0,
+      68.5
+     ]
+    }
+   ]
+  },
+  "mt09~kqmo3j": {
+   "slot": "frameSlider",
+   "label": "Sturzpads R19",
+   "variant": "r19",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "chassis__frame",
+     "at_mm": [
+      251.2,
+      514.2,
+      -186.4
+     ],
+     "centre_mm": [
+      254.0,
+      495.1,
+      -261.0
+     ],
+     "size_mm": [
+      70.0,
+      70.0,
+      133.5
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__frame",
+     "at_mm": [
+      274.7,
+      497.0,
+      221.3
+     ],
+     "centre_mm": [
+      254.0,
+      494.9,
+      261.0
+     ],
+     "size_mm": [
+      70.0,
+      70.0,
+      133.5
+     ]
+    }
+   ]
+  },
+  "mt09~z6ixbf": {
+   "slot": "radiatorGuard",
+   "label": "Kühlerschutz",
+   "variant": "mesh",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__trim",
+     "at_mm": [
+      498.2,
+      675.1,
+      -187.8
+     ],
+     "centre_mm": [
+      437.4,
+      548.3,
+      0.3
+     ],
+     "size_mm": [
+      145.0,
+      267.0,
+      408.0
+     ]
+    }
+   ]
+  },
+  "mt09~g6uizs": {
+   "slot": "handGuard",
+   "label": "Handschutz Adventure",
+   "variant": "adventure",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "controls__plastic",
+     "at_mm": [
+      320.8,
+      1057.3,
+      -243.1
+     ],
+     "centre_mm": [
+      339.7,
+      1040.9,
+      -353.0
+     ],
+     "size_mm": [
+      177.8,
+      127.4,
+      228.2
+     ]
+    },
+    {
+     "gap_mm": 0.3,
+     "node": "stock_levers__right__titan",
+     "at_mm": [
+      380.6,
+      1031.3,
+      246.1
+     ],
+     "centre_mm": [
+      339.7,
+      1040.8,
+      353.0
+     ],
+     "size_mm": [
+      177.8,
+      127.4,
+      228.2
+     ]
+    }
+   ]
+  },
+  "mt09~1a4ky1c": {
+   "slot": "handGuard",
+   "label": "Handschutz Sport",
+   "variant": "sport",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "controls__plastic",
+     "at_mm": [
+      320.8,
+      1057.3,
+      -243.1
+     ],
+     "centre_mm": [
+      337.4,
+      1041.7,
+      -353.5
+     ],
+     "size_mm": [
+      177.8,
+      78.9,
+      228.2
+     ]
+    },
+    {
+     "gap_mm": 0.3,
+     "node": "stock_levers__right__titan",
+     "at_mm": [
+      342.5,
+      1029.1,
+      398.7
+     ],
+     "centre_mm": [
+      337.4,
+      1041.7,
+      353.5
+     ],
+     "size_mm": [
+      177.8,
+      78.9,
+      228.2
+     ]
+    }
+   ]
+  },
+  "mt09~1javufo": {
+   "slot": "frameSlider",
+   "label": "Rahmenpads",
+   "variant": "tracer",
+   "clusters": [
+    {
+     "gap_mm": 0.4,
+     "node": "chassis__frame",
+     "at_mm": [
+      249.2,
+      512.9,
+      -166.0
+     ],
+     "centre_mm": [
+      253.9,
+      495.1,
+      -260.7
+     ],
+     "size_mm": [
+      72.0,
+      72.0,
+      133.5
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__frame",
+     "at_mm": [
+      245.7,
+      514.8,
+      215.1
+     ],
+     "centre_mm": [
+      253.9,
+      494.9,
+      260.7
+     ],
+     "size_mm": [
+      72.0,
+      72.0,
+      133.5
+     ]
+    }
+   ]
+  },
+  "mt09~1nib1e": {
+   "slot": "frameSlider",
+   "label": "Sturzpads Streetline",
+   "variant": "street",
+   "clusters": [
+    {
+     "gap_mm": 0.5,
+     "node": "chassis__frame",
+     "at_mm": [
+      268.2,
+      503.7,
+      -171.4
+     ],
+     "centre_mm": [
+      254.0,
+      495.0,
+      -260.0
+     ],
+     "size_mm": [
+      62.0,
+      62.0,
+      133.5
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__frame",
+     "at_mm": [
+      271.7,
+      491.1,
+      215.4
+     ],
+     "centre_mm": [
+      254.0,
+      495.0,
+      260.0
+     ],
+     "size_mm": [
+      62.0,
+      62.0,
+      133.5
+     ]
+    }
+   ]
+  },
+  "mt09~vehxji": {
+   "slot": "crashBar",
+   "label": "Sturzbügel oben",
+   "variant": "upper",
+   "clusters": [
+    {
+     "gap_mm": 0.5,
+     "node": "chassis__frame",
+     "at_mm": [
+      -157.0,
+      517.8,
+      -166.9
+     ],
+     "centre_mm": [
+      31.3,
+      496.9,
+      -254.2
+     ],
+     "size_mm": [
+      485.7,
+      228.9,
+      148.0
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "cp3__cover",
+     "at_mm": [
+      -147.2,
+      447.5,
+      203.0
+     ],
+     "centre_mm": [
+      31.3,
+      496.8,
+      254.1
+     ],
+     "size_mm": [
+      485.7,
+      228.9,
+      148.0
+     ]
+    }
+   ]
+  },
+  "mt09~1uo8apj": {
+   "slot": "crashBar",
+   "label": "Motorschutzbügel",
+   "variant": "tracer",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__frame",
+     "at_mm": [
+      259.1,
+      491.1,
+      192.2
+     ],
+     "centre_mm": [
+      89.0,
+      419.9,
+      247.9
+     ],
+     "size_mm": [
+      504.4,
+      312.4,
+      125.1
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__frame",
+     "at_mm": [
+      -204.2,
+      439.2,
+      -173.4
+     ],
+     "centre_mm": [
+      88.9,
+      419.9,
+      -247.9
+     ],
+     "size_mm": [
+      504.4,
+      312.4,
+      125.1
+     ]
+    }
+   ]
+  },
+  "mt09~1k9wmsh": {
+   "slot": "crashBar",
+   "label": "Sturzbügel Schwarz",
+   "variant": "zieger",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__frame",
+     "at_mm": [
+      259.1,
+      491.1,
+      192.2
+     ],
+     "centre_mm": [
+      89.0,
+      419.9,
+      247.9
+     ],
+     "size_mm": [
+      504.4,
+      312.4,
+      125.1
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__frame",
+     "at_mm": [
+      -204.2,
+      439.2,
+      -173.4
+     ],
+     "centre_mm": [
+      88.9,
+      419.9,
+      -247.9
+     ],
+     "size_mm": [
+      504.4,
+      312.4,
+      125.1
+     ]
+    }
+   ]
+  },
+  "mt09~19onm8m": {
+   "slot": "crashBar",
+   "label": "Sturzbügel Blau",
+   "variant": "zieger",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__frame",
+     "at_mm": [
+      259.1,
+      491.1,
+      192.2
+     ],
+     "centre_mm": [
+      89.0,
+      419.9,
+      247.9
+     ],
+     "size_mm": [
+      504.4,
+      312.4,
+      125.1
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__frame",
+     "at_mm": [
+      -204.2,
+      439.2,
+      -173.4
+     ],
+     "centre_mm": [
+      88.9,
+      419.9,
+      -247.9
+     ],
+     "size_mm": [
+      504.4,
+      312.4,
+      125.1
+     ]
+    }
+   ]
+  },
+  "mt09~14gnatr": {
+   "slot": "frontFender",
+   "label": "Kotflügelverlängerung",
+   "variant": "extension",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "stock_frontFender__fairing",
+     "at_mm": [
+      414.6,
+      421.4,
+      10.8
+     ],
+     "centre_mm": [
+      410.2,
+      357.3,
+      0.0
+     ],
+     "size_mm": [
+      54.0,
+      139.9,
+      153.6
+     ]
+    }
+   ]
+  },
+  "mt09~1tr0i49": {
+   "slot": "rearFender",
+   "label": "Heckverlängerung",
+   "variant": "extension",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "stock_rearFender__trim",
+     "at_mm": [
+      -480.2,
+      543.5,
+      83.2
+     ],
+     "centre_mm": [
+      -566.7,
+      610.8,
+      0.1
+     ],
+     "size_mm": [
+      189.7,
+      118.3,
+      215.6
+     ]
+    }
+   ]
+  },
+  "mt09~17ffyeu": {
+   "slot": "frontWing",
+   "label": "Frontspoiler",
+   "variant": "downforce",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "fork__anodised",
+     "at_mm": [
+      524.7,
+      771.2,
+      -106.7
+     ],
+     "centre_mm": [
+      544.8,
+      782.8,
+      -145.3
+     ],
+     "size_mm": [
+      104.8,
+      46.2,
+      115.6
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "fork__anodised",
+     "at_mm": [
+      517.7,
+      771.9,
+      121.7
+     ],
+     "centre_mm": [
+      544.8,
+      782.8,
+      145.3
+     ],
+     "size_mm": [
+      104.8,
+      46.2,
+      115.6
+     ]
+    }
+   ]
+  },
+  "mt09~a4h0b8": {
+   "slot": "rearFender",
+   "label": "Hinterradabdeckung",
+   "variant": "hugger",
+   "clusters": [
+    {
+     "gap_mm": 0.7,
+     "node": "stock_chain__chain",
+     "at_mm": [
+      -411.6,
+      435.1,
+      -100.8
+     ],
+     "centre_mm": [
+      -523.7,
+      562.8,
+      0.0
+     ],
+     "size_mm": [
+      323.1,
+      276.1,
+      215.5
+     ]
+    }
+   ]
+  },
+  "mt09~1vlk0lk": {
+   "slot": "bellyPan",
+   "label": "Bugspoiler Raceline",
+   "variant": "race",
+   "clusters": [
+    {
+     "gap_mm": 0.0,
+     "node": "chassis__anodised",
+     "at_mm": [
+      -110.0,
+      242.8,
+      -193.8
+     ],
+     "centre_mm": [
+      43.7,
+      194.4,
+      -0.1
+     ],
+     "size_mm": [
+      640.3,
+      169.7,
+      397.0
+     ]
+    }
+   ]
+  },
+  "mt09~1ahec6o": {
+   "slot": "rearFender",
+   "label": "Radabdeckung Sportsline",
+   "variant": "sport",
+   "clusters": [
+    {
+     "gap_mm": 0.5,
+     "node": "stock_chain__chain",
+     "at_mm": [
+      -410.8,
+      437.4,
+      -101.7
+     ],
+     "centre_mm": [
+      -496.1,
+      548.3,
+      0.0
+     ],
+     "size_mm": [
+      261.2,
+      266.5,
+      215.5
+     ]
+    }
+   ]
+  },
+  "mt09~zv3jtp": {
+   "slot": "bellyPan",
+   "label": "Bugspoiler Sportsline",
+   "variant": "sport",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__anodised",
+     "at_mm": [
+      -117.6,
+      243.4,
+      -193.1
+     ],
+     "centre_mm": [
+      46.4,
+      196.0,
+      -0.1
+     ],
+     "size_mm": [
+      640.3,
+      192.3,
+      397.0
+     ]
+    }
+   ]
+  },
+  "mt09~1593jfo": {
+   "slot": "bellyPan",
+   "label": "Bugspoiler Puig",
+   "variant": "puig",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__anodised",
+     "at_mm": [
+      -118.1,
+      241.9,
+      -186.9
+     ],
+     "centre_mm": [
+      83.5,
+      201.7,
+      0.0
+     ],
+     "size_mm": [
+      573.3,
+      226.6,
+      397.0
+     ]
+    }
+   ]
+  },
+  "mt09~183w193": {
+   "slot": "sideWing",
+   "label": "Seitenspoiler",
+   "variant": "downforce",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__trim",
+     "at_mm": [
+      440.1,
+      610.5,
+      233.1
+     ],
+     "centre_mm": [
+      383.6,
+      607.9,
+      266.0
+     ],
+     "size_mm": [
+      157.3,
+      52.6,
+      115.6
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__trim",
+     "at_mm": [
+      407.2,
+      593.9,
+      -238.2
+     ],
+     "centre_mm": [
+      383.6,
+      608.0,
+      -266.0
+     ],
+     "size_mm": [
+      157.3,
+      52.6,
+      115.6
+     ]
+    }
+   ]
+  },
+  "mt09~ck6c7y": {
+   "slot": "rearFender",
+   "label": "Abdeckung mit Kettenschutz",
+   "variant": "chainGuard",
+   "clusters": [
+    {
+     "gap_mm": 0.7,
+     "node": "stock_chain__chain",
+     "at_mm": [
+      -411.6,
+      435.1,
+      -100.8
+     ],
+     "centre_mm": [
+      -516.7,
+      530.9,
+      -39.4
+     ],
+     "size_mm": [
+      465.2,
+      276.1,
+      245.8
+     ]
+    }
+   ]
+  },
+  "mt09~1cacbs4": {
+   "slot": "bellyPan",
+   "label": "Bugspoiler",
+   "variant": "standard",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__anodised",
+     "at_mm": [
+      -118.1,
+      241.9,
+      -186.9
+     ],
+     "centre_mm": [
+      78.5,
+      198.3,
+      -0.0
+     ],
+     "size_mm": [
+      573.3,
+      194.0,
+      397.0
+     ]
+    }
+   ]
+  },
+  "mt09~16n4m4b": {
+   "slot": "screen",
+   "label": "Sportscheibe Schwarz",
+   "variant": "sportBlack",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "head__cowl",
+     "at_mm": [
+      515.1,
+      915.4,
+      79.8
+     ],
+     "centre_mm": [
+      540.3,
+      987.1,
+      -0.0
+     ],
+     "size_mm": [
+      144.2,
+      188.5,
+      330.0
+     ]
+    }
+   ]
+  },
+  "mt09~2dfqpa": {
+   "slot": "screen",
+   "label": "Sportscheibe Rauchgrau",
+   "variant": "sportSmoke",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "head__cowl",
+     "at_mm": [
+      515.1,
+      915.4,
+      79.8
+     ],
+     "centre_mm": [
+      540.3,
+      987.1,
+      -0.0
+     ],
+     "size_mm": [
+      144.2,
+      188.5,
+      330.0
+     ]
+    }
+   ]
+  },
+  "mt09~dqyel3": {
+   "slot": "screen",
+   "label": "Sportscheibe Ermax",
+   "variant": "ermax",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "controls__hose",
+     "at_mm": [
+      462.4,
+      924.0,
+      -88.5
+     ],
+     "centre_mm": [
+      535.4,
+      1001.1,
+      -0.1
+     ],
+     "size_mm": [
+      144.4,
+      217.5,
+      342.5
+     ]
+    }
+   ]
+  },
+  "mt09~2zuh0s": {
+   "slot": "screen",
+   "label": "Naked-Bike-Scheibe",
+   "variant": "naked",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "controls__satin",
+     "at_mm": [
+      518.1,
+      1059.0,
+      70.4
+     ],
+     "centre_mm": [
+      542.6,
+      977.6,
+      -0.0
+     ],
+     "size_mm": [
+      144.2,
+      170.5,
+      303.0
+     ]
+    }
+   ]
+  },
+  "mt09~1km92c": {
+   "slot": "screen",
+   "label": "Sportscheibe Puig",
+   "variant": "dark",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "controls__hose",
+     "at_mm": [
+      462.4,
+      924.1,
+      -88.4
+     ],
+     "centre_mm": [
+      534.0,
+      1004.6,
+      0.1
+     ],
+     "size_mm": [
+      144.4,
+      224.5,
+      340.5
+     ]
+    }
+   ]
+  },
+  "mt09~2q6oz8": {
+   "slot": "screen",
+   "label": "Tourenscheibe",
+   "variant": "tour",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "head__cowl",
+     "at_mm": [
+      484.1,
+      920.7,
+      -96.2
+     ],
+     "centre_mm": [
+      519.4,
+      1053.2,
+      -0.0
+     ],
+     "size_mm": [
+      166.7,
+      317.5,
+      407.0
+     ]
+    }
+   ]
+  },
+  "mt09~fa00t5": {
+   "slot": "riser",
+   "label": "Lenkererhöhung",
+   "variant": "raised",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "stock_handlebar__anodised",
+     "at_mm": [
+      356.3,
+      1002.5,
+      -25.8
+     ],
+     "centre_mm": [
+      374.9,
+      1011.8,
+      -38.9
+     ],
+     "size_mm": [
+      54.0,
+      76.5,
+      40.0
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "stock_handlebar__anodised",
+     "at_mm": [
+      368.3,
+      1021.0,
+      35.4
+     ],
+     "centre_mm": [
+      374.9,
+      1011.8,
+      39.1
+     ],
+     "size_mm": [
+      54.0,
+      76.5,
+      40.0
+     ]
+    }
+   ]
+  },
+  "mt09~nq3mez": {
+   "slot": "levers",
+   "label": "Hebelpaar",
+   "variant": "classic",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "controls__plastic",
+     "at_mm": [
+      307.9,
+      1034.0,
+      258.6
+     ],
+     "centre_mm": [
+      308.7,
+      1035.5,
+      317.4
+     ],
+     "size_mm": [
+      59.1,
+      43.5,
+      158.0
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "controls__plastic",
+     "at_mm": [
+      305.8,
+      1034.6,
+      -257.4
+     ],
+     "centre_mm": [
+      308.7,
+      1035.5,
+      -317.3
+     ],
+     "size_mm": [
+      59.1,
+      43.5,
+      158.0
+     ]
+    }
+   ]
+  },
+  "mt09~1v62a53": {
+   "slot": "levers",
+   "label": "Hebelpaar VX",
+   "variant": "vx",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "controls__plastic",
+     "at_mm": [
+      307.9,
+      1034.0,
+      258.6
+     ],
+     "centre_mm": [
+      308.3,
+      1035.4,
+      311.9
+     ],
+     "size_mm": [
+      59.0,
+      43.5,
+      146.0
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "controls__plastic",
+     "at_mm": [
+      305.8,
+      1034.6,
+      -257.4
+     ],
+     "centre_mm": [
+      308.3,
+      1035.4,
+      -311.8
+     ],
+     "size_mm": [
+      59.0,
+      43.5,
+      146.0
+     ]
+    }
+   ]
+  },
+  "mt09~1g7stuz": {
+   "slot": "levers",
+   "label": "Klapphebel Safety",
+   "variant": "fold",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "controls__plastic",
+     "at_mm": [
+      311.0,
+      1052.2,
+      260.2
+     ],
+     "centre_mm": [
+      312.2,
+      1035.9,
+      311.3
+     ],
+     "size_mm": [
+      59.1,
+      43.5,
+      161.0
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "controls__plastic",
+     "at_mm": [
+      295.8,
+      1056.0,
+      -257.1
+     ],
+     "centre_mm": [
+      312.2,
+      1035.9,
+      -311.2
+     ],
+     "size_mm": [
+      59.1,
+      43.5,
+      161.0
+     ]
+    }
+   ]
+  },
+  "mt09~hs4ptt": {
+   "slot": "levers",
+   "label": "Klapphebel VX-SF",
+   "variant": "vxsf",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "controls__plastic",
+     "at_mm": [
+      311.0,
+      1052.2,
+      260.2
+     ],
+     "centre_mm": [
+      311.5,
+      1035.8,
+      301.8
+     ],
+     "size_mm": [
+      59.0,
+      43.5,
+      137.0
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "controls__plastic",
+     "at_mm": [
+      295.8,
+      1056.0,
+      -257.1
+     ],
+     "centre_mm": [
+      311.5,
+      1035.8,
+      -301.8
+     ],
+     "size_mm": [
+      59.0,
+      43.5,
+      137.0
+     ]
+    }
+   ]
+  },
+  "mt09~1e7422a": {
+   "slot": "levers",
+   "label": "Hebelpaar Vario",
+   "variant": "vario",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "controls__plastic",
+     "at_mm": [
+      311.0,
+      1052.2,
+      260.2
+     ],
+     "centre_mm": [
+      308.2,
+      1034.7,
+      321.0
+     ],
+     "size_mm": [
+      59.1,
+      43.5,
+      153.0
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "controls__plastic",
+     "at_mm": [
+      295.8,
+      1056.0,
+      -257.1
+     ],
+     "centre_mm": [
+      308.2,
+      1034.8,
+      -321.0
+     ],
+     "size_mm": [
+      59.1,
+      43.5,
+      153.0
+     ]
+    }
+   ]
+  },
+  "mt09~tthop3": {
+   "slot": "levers",
+   "label": "Hebelpaar Vario 2",
+   "variant": "vario2",
+   "clusters": [
+    {
+     "gap_mm": 0.4,
+     "node": "controls__plastic",
+     "at_mm": [
+      307.3,
+      1056.0,
+      260.4
+     ],
+     "centre_mm": [
+      311.0,
+      1035.1,
+      308.6
+     ],
+     "size_mm": [
+      59.0,
+      43.5,
+      141.0
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "controls__plastic",
+     "at_mm": [
+      295.8,
+      1056.0,
+      -257.1
+     ],
+     "centre_mm": [
+      311.0,
+      1035.1,
+      -308.5
+     ],
+     "size_mm": [
+      59.0,
+      43.5,
+      141.0
+     ]
+    }
+   ]
+  },
+  "mt09~36tp4c": {
+   "slot": "levers",
+   "label": "Hebelpaar Vario 3",
+   "variant": "vario3",
+   "clusters": [
+    {
+     "gap_mm": 0.4,
+     "node": "controls__plastic",
+     "at_mm": [
+      307.3,
+      1056.0,
+      260.4
+     ],
+     "centre_mm": [
+      311.5,
+      1035.1,
+      319.2
+     ],
+     "size_mm": [
+      59.2,
+      43.5,
+      163.0
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "controls__plastic",
+     "at_mm": [
+      295.8,
+      1056.0,
+      -257.1
+     ],
+     "centre_mm": [
+      311.5,
+      1035.2,
+      -319.1
+     ],
+     "size_mm": [
+      59.2,
+      43.5,
+      163.0
+     ]
+    }
+   ]
+  },
+  "mt09~zs6fa": {
+   "slot": "radiatorGuard",
+   "label": "Kühlergitter",
+   "variant": "puig",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__trim",
+     "at_mm": [
+      498.2,
+      675.1,
+      -187.8
+     ],
+     "centre_mm": [
+      437.4,
+      548.3,
+      0.1
+     ],
+     "size_mm": [
+      145.0,
+      267.0,
+      408.0
+     ]
+    }
+   ]
+  },
+  "mt09~19o3cch": {
+   "slot": "seat",
+   "label": "Komfortsitz hoch",
+   "variant": "high",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "tail__graphite",
+     "at_mm": [
+      -518.8,
+      869.5,
+      148.6
+     ],
+     "centre_mm": [
+      -305.8,
+      811.1,
+      0.1
+     ],
+     "size_mm": [
+      496.7,
+      203.0,
+      335.8
+     ]
+    }
+   ]
+  },
+  "mt09~g5ccgp": {
+   "slot": "seat",
+   "label": "Komfortsitz",
+   "variant": "comfort",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "tank__graphite",
+     "at_mm": [
+      -124.7,
+      714.0,
+      102.2
+     ],
+     "centre_mm": [
+      -306.1,
+      800.2,
+      0.0
+     ],
+     "size_mm": [
+      496.7,
+      183.0,
+      335.8
+     ]
+    }
+   ]
+  },
+  "mt09~gn32tg": {
+   "slot": "seat",
+   "label": "Komfortsitz Gel",
+   "variant": "gel",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "tank__graphite",
+     "at_mm": [
+      -124.7,
+      714.0,
+      102.2
+     ],
+     "centre_mm": [
+      -306.1,
+      800.2,
+      0.0
+     ],
+     "size_mm": [
+      496.7,
+      183.0,
+      335.8
+     ]
+    }
+   ]
+  },
+  "mt09~x5jbc9": {
+   "slot": "seat",
+   "label": "Komfortsitz hoch mit Gel",
+   "variant": "highGel",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "tail__graphite",
+     "at_mm": [
+      -518.8,
+      869.5,
+      148.6
+     ],
+     "centre_mm": [
+      -305.8,
+      811.1,
+      0.1
+     ],
+     "size_mm": [
+      496.7,
+      203.0,
+      335.8
+     ]
+    }
+   ]
+  },
+  "mt09~1d8rn1d": {
+   "slot": "frontWing",
+   "label": "Frontspoiler Puig",
+   "variant": "naked",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "fork__steel",
+     "at_mm": [
+      541.5,
+      770.5,
+      -93.9
+     ],
+     "centre_mm": [
+      543.0,
+      783.4,
+      -131.9
+     ],
+     "size_mm": [
+      104.8,
+      46.2,
+      85.7
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "fork__satin",
+     "at_mm": [
+      518.0,
+      774.9,
+      89.0
+     ],
+     "centre_mm": [
+      543.0,
+      783.4,
+      131.9
+     ],
+     "size_mm": [
+      104.8,
+      46.2,
+      85.7
+     ]
+    }
+   ]
+  },
+  "mt09~l0rs2p": {
+   "slot": "sideWing",
+   "label": "Seitenspoiler Puig",
+   "variant": "naked",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__trim",
+     "at_mm": [
+      441.8,
+      609.9,
+      -232.8
+     ],
+     "centre_mm": [
+      381.9,
+      608.6,
+      -252.6
+     ],
+     "size_mm": [
+      157.3,
+      52.6,
+      85.7
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__satin",
+     "at_mm": [
+      328.8,
+      601.7,
+      222.3
+     ],
+     "centre_mm": [
+      381.9,
+      608.6,
+      252.6
+     ],
+     "size_mm": [
+      157.3,
+      52.6,
+      85.7
+     ]
+    }
+   ]
+  },
+  "mt09~1vjcfjq": {
+   "slot": "exhaust",
+   "label": "Auspuff CR-T Titan",
+   "variant": "crtTi",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "cp3__casting",
+     "at_mm": [
+      102.8,
+      196.9,
+      -39.0
+     ],
+     "centre_mm": [
+      -47.9,
+      269.6,
+      66.0
+     ],
+     "size_mm": [
+      843.0,
+      446.2,
+      381.6
+     ]
+    }
+   ]
+  },
+  "mt09~1nbq0vt": {
+   "slot": "exhaust",
+   "label": "Auspuff CR-T Carbon",
+   "variant": "crtCarbon",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "cp3__casting",
+     "at_mm": [
+      102.8,
+      196.9,
+      -39.0
+     ],
+     "centre_mm": [
+      -47.9,
+      269.6,
+      66.0
+     ],
+     "size_mm": [
+      843.0,
+      446.2,
+      381.6
+     ]
+    }
+   ]
+  },
+  "mt09~19xvunt": {
+   "slot": "exhaust",
+   "label": "Auspuff Racing Line",
+   "variant": "akraTi",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "cp3__casting",
+     "at_mm": [
+      102.8,
+      196.9,
+      -39.0
+     ],
+     "centre_mm": [
+      -81.7,
+      273.6,
+      71.8
+     ],
+     "size_mm": [
+      971.8,
+      446.2,
+      380.7
+     ]
+    }
+   ]
+  },
+  "mt09~1r0qu0b": {
+   "slot": "plate",
+   "label": "Kennzeichenhalter R&G",
+   "variant": "rg",
+   "clusters": [
+    {
+     "gap_mm": 0.0,
+     "node": "tail__satin",
+     "at_mm": [
+      -778.3,
+      856.2,
+      41.4
+     ],
+     "centre_mm": [
+      -855.5,
+      759.9,
+      -0.1
+     ],
+     "size_mm": [
+      164.4,
+      216.7,
+      250.0
+     ]
+    }
+   ]
+  },
+  "mt09~luaarn": {
+   "slot": "plate",
+   "label": "Kennzeichenhalter Evotech",
+   "variant": "evotech",
+   "clusters": [
+    {
+     "gap_mm": 0.0,
+     "node": "tail__satin",
+     "at_mm": [
+      -778.3,
+      856.2,
+      41.4
+     ],
+     "centre_mm": [
+      -855.5,
+      759.9,
+      -0.1
+     ],
+     "size_mm": [
+      164.4,
+      216.8,
+      250.0
+     ]
+    }
+   ]
+  },
+  "mt09~e7dq0d": {
+   "slot": "mirror",
+   "label": "Lenkerendenspiegel",
+   "variant": "barEnd",
+   "clusters": [
+    {
+     "gap_mm": 0.9,
+     "node": "stock_handlebar__dark_steel",
+     "at_mm": [
+      230.4,
+      1051.4,
+      413.2
+     ],
+     "centre_mm": [
+      208.2,
+      1126.5,
+      431.4
+     ],
+     "size_mm": [
+      48.0,
+      154.7,
+      90.0
+     ]
+    },
+    {
+     "gap_mm": 0.5,
+     "node": "stock_handlebar__dark_steel",
+     "at_mm": [
+      229.1,
+      1054.0,
+      -413.1
+     ],
+     "centre_mm": [
+      208.2,
+      1126.5,
+      -431.4
+     ],
+     "size_mm": [
+      48.0,
+      154.7,
+      90.0
+     ]
+    }
+   ]
+  },
+  "mt09~1jqm820": {
+   "slot": "rearSignal",
+   "label": "Heckblinker Bullet",
+   "variant": "bullet",
+   "clusters": [
+    {
+     "gap_mm": 0.5,
+     "node": "stock_plate__plastic",
+     "at_mm": [
+      -926.2,
+      755.0,
+      -101.6
+     ],
+     "centre_mm": [
+      -944.5,
+      757.0,
+      -133.1
+     ],
+     "size_mm": [
+      28.8,
+      30.0,
+      55.3
+     ]
+    },
+    {
+     "gap_mm": 0.3,
+     "node": "stock_plate__plastic",
+     "at_mm": [
+      -929.8,
+      751.6,
+      103.1
+     ],
+     "centre_mm": [
+      -944.5,
+      757.0,
+      133.3
+     ],
+     "size_mm": [
+      28.8,
+      30.0,
+      55.3
+     ]
+    }
+   ]
+  },
+  "mt09~19c3g10": {
+   "slot": "rearSignal",
+   "label": "Heckblinker Atto DF",
+   "variant": "atto",
+   "clusters": [
+    {
+     "gap_mm": 0.5,
+     "node": "stock_plate__plastic",
+     "at_mm": [
+      -926.2,
+      755.0,
+      -101.6
+     ],
+     "centre_mm": [
+      -944.0,
+      757.0,
+      -131.5
+     ],
+     "size_mm": [
+      28.8,
+      16.0,
+      48.3
+     ]
+    },
+    {
+     "gap_mm": 0.3,
+     "node": "stock_plate__plastic",
+     "at_mm": [
+      -929.8,
+      751.6,
+      103.1
+     ],
+     "centre_mm": [
+      -944.0,
+      757.0,
+      131.7
+     ],
+     "size_mm": [
+      28.8,
+      16.0,
+      48.3
+     ]
+    }
+   ]
+  },
+  "mt09~1utxez3": {
+   "slot": "mirror",
+   "label": "Spiegel RSX2",
+   "variant": "rsx2",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "controls__plastic",
+     "at_mm": [
+      296.3,
+      1060.4,
+      -257.1
+     ],
+     "centre_mm": [
+      287.4,
+      1186.4,
+      -314.4
+     ],
+     "size_mm": [
+      57.0,
+      258.0,
+      203.6
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "controls__plastic",
+     "at_mm": [
+      287.0,
+      1050.7,
+      258.4
+     ],
+     "centre_mm": [
+      287.4,
+      1186.4,
+      314.4
+     ],
+     "size_mm": [
+      57.0,
+      258.0,
+      203.6
+     ]
+    }
+   ]
+  },
+  "mt09~12g64x1": {
+   "slot": "mirror",
+   "label": "Spiegel RSX3",
+   "variant": "rsx3",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "controls__plastic",
+     "at_mm": [
+      296.3,
+      1060.4,
+      -257.1
+     ],
+     "centre_mm": [
+      288.1,
+      1168.3,
+      -310.7
+     ],
+     "size_mm": [
+      57.0,
+      232.0,
+      206.6
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "controls__plastic",
+     "at_mm": [
+      287.0,
+      1050.7,
+      258.4
+     ],
+     "centre_mm": [
+      288.1,
+      1168.4,
+      310.8
+     ],
+     "size_mm": [
+      57.0,
+      232.0,
+      206.6
+     ]
+    }
+   ]
+  },
+  "mt09~1esuxvv": {
+   "slot": "frontSignal",
+   "label": "LED-Blinker TX15",
+   "variant": "tx15",
+   "clusters": [
+    {
+     "gap_mm": 10.1,
+     "node": "chassis__satin",
+     "at_mm": [
+      407.0,
+      700.1,
+      222.8
+     ],
+     "centre_mm": [
+      417.7,
+      706.0,
+      259.5
+     ],
+     "size_mm": [
+      28.8,
+      20.0,
+      68.3
+     ]
+    },
+    {
+     "gap_mm": 7.4,
+     "node": "chassis__iron",
+     "at_mm": [
+      407.0,
+      700.1,
+      -222.8
+     ],
+     "centre_mm": [
+      417.7,
+      706.0,
+      -259.4
+     ],
+     "size_mm": [
+      28.8,
+      20.0,
+      68.3
+     ]
+    }
+   ]
+  },
+  "mt09~43wlzu": {
+   "slot": "stand",
+   "label": "Zentralständer Power-Evo",
+   "variant": "evo",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "rearWheel__rubber",
+     "at_mm": [
+      -514.2,
+      94.0,
+      -53.6
+     ],
+     "centre_mm": [
+      -200.1,
+      211.6,
+      -235.0
+     ],
+     "size_mm": [
+      726.0,
+      863.2,
+      655.5
+     ]
+    }
+   ]
+  },
+  "mt09~1d8btnb": {
+   "slot": "stand",
+   "label": "Zentralständer Power-Flex",
+   "variant": "flex",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "rearWheel__rubber",
+     "at_mm": [
+      -514.2,
+      94.0,
+      -53.6
+     ],
+     "centre_mm": [
+      -200.1,
+      200.1,
+      -233.8
+     ],
+     "size_mm": [
+      726.0,
+      815.2,
+      655.5
+     ]
+    }
+   ]
+  },
+  "mt09~1fb5142": {
+   "slot": "tailLight",
+   "label": "Rück- und Bremslicht",
+   "variant": "attoRB",
+   "clusters": [
+    {
+     "gap_mm": 7.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -843.0,
+      914.7,
+      -49.2
+     ],
+     "centre_mm": [
+      -848.5,
+      908.0,
+      -41.7
+     ],
+     "size_mm": [
+      27.8,
+      16.0,
+      48.3
+     ]
+    },
+    {
+     "gap_mm": 7.3,
+     "node": "tail__satin",
+     "at_mm": [
+      -844.1,
+      914.8,
+      49.3
+     ],
+     "centre_mm": [
+      -848.5,
+      908.0,
+      41.8
+     ],
+     "size_mm": [
+      27.8,
+      16.0,
+      48.3
+     ]
+    }
+   ]
+  },
+  "mt09~1d23gfa": {
+   "slot": "dayLight",
+   "label": "Tagfahrlicht Dayron",
+   "variant": "dayron",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "chassis__trim",
+     "at_mm": [
+      482.9,
+      658.0,
+      -203.5
+     ],
+     "centre_mm": [
+      492.3,
+      660.0,
+      -211.7
+     ],
+     "size_mm": [
+      39.0,
+      28.0,
+      68.3
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__trim",
+     "at_mm": [
+      466.0,
+      666.4,
+      219.0
+     ],
+     "centre_mm": [
+      492.3,
+      660.0,
+      211.8
+     ],
+     "size_mm": [
+      39.0,
+      28.0,
+      68.3
+     ]
+    }
+   ]
+  },
+  "mt09~1vsylpe": {
+   "slot": "riderPegs",
+   "label": "Fahrerfussrasten",
+   "variant": "snake",
+   "clusters": [
+    {
+     "gap_mm": 0.3,
+     "node": "chassis__frame",
+     "at_mm": [
+      -226.4,
+      325.1,
+      -170.5
+     ],
+     "centre_mm": [
+      -293.5,
+      335.8,
+      -206.0
+     ],
+     "size_mm": [
+      187.6,
+      141.1,
+      109.0
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "chassis__hose",
+     "at_mm": [
+      -322.8,
+      364.3,
+      170.5
+     ],
+     "centre_mm": [
+      -293.5,
+      335.7,
+      206.0
+     ],
+     "size_mm": [
+      187.6,
+      141.1,
+      109.0
+     ]
+    }
+   ]
+  },
+  "mt09~zm4q1p": {
+   "slot": "passengerPegs",
+   "label": "Soziusfussrasten",
+   "variant": "snake",
+   "clusters": [
+    {
+     "gap_mm": 16.5,
+     "node": "chassis__frame",
+     "at_mm": [
+      -427.1,
+      642.7,
+      -140.5
+     ],
+     "centre_mm": [
+      -490.4,
+      552.1,
+      -208.9
+     ],
+     "size_mm": [
+      166.2,
+      122.9,
+      147.1
+     ]
+    },
+    {
+     "gap_mm": 0.7,
+     "node": "chassis__hose",
+     "at_mm": [
+      -442.5,
+      555.2,
+      153.9
+     ],
+     "centre_mm": [
+      -490.4,
+      552.1,
+      209.0
+     ],
+     "size_mm": [
+      166.2,
+      122.9,
+      147.1
+     ]
+    }
+   ]
+  },
+  "mt09~f8lacn": {
+   "slot": "grip",
+   "label": "Lenkergriffe",
+   "variant": "lg25",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "stock_handlebar__anodised",
+     "at_mm": [
+      238.4,
+      1053.4,
+      -357.5
+     ],
+     "centre_mm": [
+      250.9,
+      1047.9,
+      -349.5
+     ],
+     "size_mm": [
+      107.2,
+      45.7,
+      148.8
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "stock_handlebar__anodised",
+     "at_mm": [
+      266.4,
+      1049.3,
+      331.2
+     ],
+     "centre_mm": [
+      251.0,
+      1048.1,
+      349.5
+     ],
+     "size_mm": [
+      107.2,
+      45.7,
+      148.8
+     ]
+    }
+   ]
+  },
+  "mt09~132u2hq": {
+   "slot": "riser",
+   "label": "Lenkererhöhung Pullback",
+   "variant": "pullback",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "stock_handlebar__anodised",
+     "at_mm": [
+      381.9,
+      1002.6,
+      -26.6
+     ],
+     "centre_mm": [
+      359.4,
+      1011.4,
+      -39.0
+     ],
+     "size_mm": [
+      65.8,
+      83.4,
+      40.0
+     ]
+    },
+    {
+     "gap_mm": 0.1,
+     "node": "stock_handlebar__anodised",
+     "at_mm": [
+      374.9,
+      995.1,
+      56.1
+     ],
+     "centre_mm": [
+      359.4,
+      1011.4,
+      39.0
+     ],
+     "size_mm": [
+      65.8,
+      83.4,
+      40.0
+     ]
+    }
+   ]
+  },
+  "mt09~1rqxi40": {
+   "slot": "seat",
+   "label": "Komfortsitz YM6",
+   "variant": "comfort",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "tank__graphite",
+     "at_mm": [
+      -124.7,
+      714.0,
+      102.2
+     ],
+     "centre_mm": [
+      -306.1,
+      800.2,
+      0.0
+     ],
+     "size_mm": [
+      496.7,
+      183.0,
+      335.8
+     ]
+    }
+   ]
+  },
+  "mt09~1i9gvm5": {
+   "slot": "drainPlug",
+   "label": "Ölablassschraube",
+   "variant": "track",
+   "clusters": [
+    {
+     "gap_mm": 7.0,
+     "node": "cp3__casting",
+     "at_mm": [
+      73.0,
+      236.7,
+      137.1
+     ],
+     "centre_mm": [
+      73.2,
+      216.5,
+      144.7
+     ],
+     "size_mm": [
+      20.8,
+      35.4,
+      36.1
+     ]
+    }
+   ]
+  },
+  "mt09~6kpmfc": {
+   "slot": "reservoir",
+   "label": "Behälterabdeckung",
+   "variant": "bd10",
+   "clusters": [
+    {
+     "gap_mm": 25.4,
+     "node": "stock_mirror__satin",
+     "at_mm": [
+      314.7,
+      1144.0,
+      210.7
+     ],
+     "centre_mm": [
+      338.0,
+      1138.9,
+      234.1
+     ],
+     "size_mm": [
+      70.0,
+      22.5,
+      70.0
+     ]
+    }
+   ]
+  },
+  "mt09~1ix4jgz": {
+   "slot": "forkSeal",
+   "label": "Gabelstaubkappen",
+   "variant": "dust",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "fork__chrome",
+     "at_mm": [
+      616.3,
+      466.6,
+      -95.6
+     ],
+     "centre_mm": [
+      630.1,
+      484.9,
+      -103.0
+     ],
+     "size_mm": [
+      60.9,
+      40.2,
+      62.0
+     ]
+    },
+    {
+     "gap_mm": 0.2,
+     "node": "fork__chrome",
+     "at_mm": [
+      642.7,
+      496.9,
+      97.5
+     ],
+     "centre_mm": [
+      630.1,
+      484.9,
+      103.0
+     ],
+     "size_mm": [
+      60.9,
+      40.2,
+      62.0
+     ]
+    }
+   ]
+  },
+  "mt09~rq53rt": {
+   "slot": "chain",
+   "label": "Kettensatz VX",
+   "variant": "vx",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "swingarm__trim",
+     "at_mm": [
+      -164.8,
+      390.5,
+      -111.2
+     ],
+     "centre_mm": [
+      -528.7,
+      356.6,
+      -115.0
+     ],
+     "size_mm": [
+      691.8,
+      276.1,
+      28.9
+     ]
+    }
+   ]
+  },
+  "mt09~13q8xed": {
+   "slot": "rearDisc",
+   "label": "Bremsscheibe hinten",
+   "variant": "ebc",
+   "clusters": [
+    {
+     "gap_mm": 0.1,
+     "node": "swingarm__casting",
+     "at_mm": [
+      -694.7,
+      338.4,
+      125.4
+     ],
+     "centre_mm": [
+      -710.2,
+      324.2,
+      110.2
+     ],
+     "size_mm": [
+      245.0,
+      252.6,
+      48.5
+     ]
+    }
+   ]
+  },
+  "mt09~8htit6": {
+   "slot": "drainPlug",
+   "label": "Magnetische Ablassschraube",
+   "variant": "magnet",
+   "clusters": [
+    {
+     "gap_mm": 7.0,
+     "node": "cp3__casting",
+     "at_mm": [
+      73.0,
+      236.7,
+      137.1
+     ],
+     "centre_mm": [
+      73.2,
+      216.5,
+      144.7
+     ],
+     "size_mm": [
+      20.8,
+      35.4,
+      36.1
+     ]
+    }
+   ]
+  },
+  "mt09~1s1ooks": {
+   "slot": "tankBag",
+   "label": "Tankrucksack",
+   "variant": "xs319",
+   "clusters": [
+    {
+     "gap_mm": 0.2,
+     "node": "tank__graphite",
+     "at_mm": [
+      22.8,
+      1001.6,
+      -73.6
+     ],
+     "centre_mm": [
+      62.9,
+      1062.8,
+      -0.2
+     ],
+     "size_mm": [
+      258.1,
+      130.4,
+      198.0
+     ]
+    }
+   ]
+  }
+ }
+}

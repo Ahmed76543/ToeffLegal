@@ -1,0 +1,111 @@
+01:50.875  blend            | Read blend: "C:\Töfflegal\studio\opus\models\MT09_2024_MASTER.blend"
+1073 parts 17 s
+  ok      length mm (without plate) 2084.2
+  ok      width at the handlebar mm 831.3
+  ok      mirror height / width mm [1297.0, 870.9]
+  ok      height without mirrors mm 1147.3
+  ok      lowest point mm 0.0
+  ok      rearWheel: axle x,y, radius, width mm [-715.0, 315.0, 315.0, 183.8]
+  ok      frontWheel: axle x,y, radius, width mm [715.0, 300.0, 300.0, 119.9]
+  ok      wheelbase mm 1430.0
+  REVIEW  seat height mm (lowest top of the rider seat, |z| < 40) 807.7
+  ok      ground clearance mm [141.1, 'exhaust.weld.ring_a1.web']
+  ok      stock_frontDisc: disc diameter mm 298.0
+  ok      stock_rearDisc: disc diameter mm 245.0
+  ok      fork: caster angle deg / stanchion diameter mm [24.68, 41.0, 'suspension.fork.stanchion_L']
+  ok      closed parts with inverted normals 0
+  REVIEW  parts with inconsistent face winding ['bodywork.fender.shell', 'chassis.rider_peg_L', 'chassis.rider_peg_R', 'cockpit.switch_left', 'engine.oil_cooler_cover', 'exhaust.cover.louvre', 'exhaust.cover.louvre.L', 'suspension.fork.lower_clamp …
+  ok      visible parts that face inward 0
+  REVIEW  parts with open edges {'count': 263, 'largest': {'cooling.radiator.fins': 26944, 'exhaust.catalyst': 256, 'exhaust.cover.louvre': 184, 'exhaust.cover.louvre.L': 184, 'bodywork.fender.yamaha': 176, 'chassis.rider_peg_L': 13 …
+  ok      duplicate parts 0
+  REVIEW  degenerate triangles (area < 0.001 mm2 or edge < 0.0001 mm) {'count': 1016, 'parts': {'wheels.rear.decalL': 388, 'wheels.rear.decalR': 209, 'bodywork.tank.stripe.L': 45, 'lighting.drl_lens.left': 37, 'chassis.rider_peg_R': 25, 'lighting.drl_lens.right': 21, 'b …
+  ok      objects with non-unit scale 0
+  ok      missing textures 0
+  scene tree 40 s
+  ok      floating components (gap > 1.6 mm) {'count': 0, 'groups': []}
+  ok      visible floating components {'count': 0, 'groups': []}
+  contact graph 43 s
+  ok      z-fighting: coincident parallel faces of different parts 0
+  z-fighting (3988 pairs) 46 s
+  ok      interpenetration between modules > 4 mm {'count': 0, 'list': []}
+  ok      unintended interpenetrations > 4 mm {'count': 0, 'visible': 0, 'list': []}
+  ok      unintended visible interpenetrations > 4 mm {'count': 0, 'list': []}
+  penetration 47 s
+  ok      tank symmetry mm (95 %, visible surface) 0.02
+  ok      materials known to SPEC all
+  ok      web groups present all
+  ok      unexpected groups none
+  ok      master triangles 4925821
+  ok      master file MB 150.4
+  ok      mount points next to the bike all
+  ok      mount points next to their named part all
+  REVIEW  stereo cloud to model: median mm [3.55, 7.34, 11.62, 14.28, 0.448, 0.612]
+  scan 60 s
+  ok      MT09_2024_WEB.glb: size 8311968
+  ok      MT09_2024_WEB.glb: triangles / draw calls [273159, 203]
+  ok      MT09_2024_WEB.glb: unique node names 203
+  ok      MT09_2024_WEB.glb: website groups all present
+  ok      MT09_2024_WEB.glb: required groups all present
+  ok      MT09_2024_WEB.glb: extensions known to the local GLTFLoader ['EXT_texture_webp', 'KHR_materials_clearcoat', 'KHR_materials_specular', 'KHR_mesh_quantization', 'KHR_texture_transform']
+  ok      MT09_2024_WEB.glb: bounds m (x fwd, y up, z right) [[-1.069, -0.0, -0.435], [1.015, 1.297, 0.436]]
+  ok      MT09_2024_WEB.glb: degenerate normals 0
+  ok      MT09_2024_WEB_MOBILE.glb: size 3852296
+  ok      MT09_2024_WEB_MOBILE.glb: triangles / draw calls [117543, 202]
+  ok      MT09_2024_WEB_MOBILE.glb: unique node names 202
+  ok      MT09_2024_WEB_MOBILE.glb: website groups all present
+  ok      MT09_2024_WEB_MOBILE.glb: required groups all present
+  ok      MT09_2024_WEB_MOBILE.glb: extensions known to the local GLTFLoader ['EXT_texture_webp', 'KHR_materials_clearcoat', 'KHR_materials_specular', 'KHR_mesh_quantization', 'KHR_texture_transform']
+  ok      MT09_2024_WEB_MOBILE.glb: bounds m (x fwd, y up, z right) [[-1.069, -0.001, -0.436], [1.015, 1.297, 0.437]]
+  ok      MT09_2024_WEB_MOBILE.glb: degenerate normals 0
+  REVIEW  MT09_2024_WEB_ULTRA.glb: size 20996144
+  ok      MT09_2024_WEB_ULTRA.glb: triangles / draw calls [731156, 212]
+  ok      MT09_2024_WEB_ULTRA.glb: unique node names 212
+  ok      MT09_2024_WEB_ULTRA.glb: website groups all present
+  ok      MT09_2024_WEB_ULTRA.glb: required groups all present
+  ok      MT09_2024_WEB_ULTRA.glb: extensions known to the local GLTFLoader ['EXT_texture_webp', 'KHR_materials_clearcoat', 'KHR_materials_specular', 'KHR_mesh_quantization', 'KHR_texture_transform']
+  ok      MT09_2024_WEB_ULTRA.glb: bounds m (x fwd, y up, z right) [[-1.069, 0.0, -0.435], [1.015, 1.297, 0.436]]
+  ok      MT09_2024_WEB_ULTRA.glb: degenerate normals 0
+C:\Töfflegal\studio\opus\validate.py:213: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  s = bpy.context.scene; s.render.engine = 'CYCLES'; m = bpy.data.materials.new('flat'); m.use_nodes = True; s.view_layers[0].material_override = m; s.render.film_transparent = True; s.cycles.use_denoising = False; s.cycles.max_bounces = 0; s.cycles.use_adaptive_sampling = False; s.render.use_persistent_data = True; s.cycles.device = 'CPU'; cam = dev.camera(); M = {}
+C:\Töfflegal\studio\opus\validate.py:214: DeprecationWarning: 'Scene.use_nodes' is expected to be removed in Blender 6.0
+  s.render.use_compositing = False; s.use_nodes = False if hasattr(s, 'use_nodes') else None
+02:57.422  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+02:59.203  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:01.000  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:02.703  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:04.391  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:06.063  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:07.750  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:09.422  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:11.032  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:12.594  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:14.063  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:15.422  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:16.703  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:17.938  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:19.235  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:20.610  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:22.078  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:23.657  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:25.297  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:26.953  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:28.641  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:30.360  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:32.063  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:33.766  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:35.485  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:37.172  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:38.782  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:40.391  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:41.875  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:43.297  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:44.594  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:45.828  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:47.110  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:48.516  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:50.032  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+03:51.625  render           | Saved: 'C:\Töfflegal\studio\opus\references\cache\mask.png'
+{'ok': 54, 'review': 6} 121 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

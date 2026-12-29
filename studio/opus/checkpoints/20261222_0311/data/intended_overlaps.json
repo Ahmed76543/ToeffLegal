@@ -1,0 +1,7 @@
+{
+ "note": "Beabsichtigte mechanische Überlappungen zwischen Modulen (validate.py zählt sie nicht als Fehler). Muster mit fnmatch auf Objektnamen, Reihenfolge egal, max_mm = grösste zulässige Tiefe. Jeder Eintrag braucht eine Begründung.",
+ "overlaps": [
+  {"a": "cockpit.ignition_lock", "b": "bodywork.tank.*", "max_mm": 13, "reason": "Zündschloss-Zylinder sitzt in der Bohrung des Tankdeckels (Bohrung nicht modelliert)"},
+  {"a": "brakes.front_distributor*", "b": "suspension.fork.lower_clamp", "max_mm": 3, "reason": "Lasche des Bremsverteilers an der unteren Gabelbrücke verschraubt"}
+ ]
+}

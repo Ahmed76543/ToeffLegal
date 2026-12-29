@@ -1,0 +1,16 @@
+115 accessories, 113 variants, floating more than 3.0 mm: new 15, old 16
+standFoot        sw             new  141.6 (1)  old  141.6 (1)  at [-420.0, 47.0, -155.5] -> rearWheel__rubber
+standFoot        tracer         new  141.6 (1)  old  141.6 (1)  at [-420.0, 47.0, -155.5] -> rearWheel__rubber
+rearRack         givi           new   64.3 (2)  old   63.5 (2)  at [-688.8, 788.4, -163.0] -> tail__graphite
+rearRack         shad           new   64.3 (2)  old   63.5 (2)  at [-688.8, 788.4, -163.0] -> tail__graphite
+rearRack         street         new   64.3 (2)  old   63.5 (2)  at [-688.8, 788.4, -163.0] -> tail__graphite
+rearRack         smart          new   64.3 (2)  old   63.5 (2)  at [-688.8, 788.4, -163.0] -> tail__graphite
+rearRack         alu            new   64.3 (2)  old   63.5 (2)  at [-688.8, 788.4, -163.0] -> tail__graphite
+rearRack         easy           new   64.3 (2)  old   63.5 (2)  at [-688.8, 788.4, -163.0] -> tail__graphite
+reservoir        bd10           new   25.4 (1)  old   27.0 (1)  at [314.7, 1144.0, 210.7] -> stock_mirror__satin
+passengerPegs    snake          new   16.5 (1)  old    0.4 (0)  at [-427.1, 642.7, -140.5] -> chassis__frame
+frontSignal      tx15           new   10.1 (2)  old    7.1 (2)  at [407.0, 700.1, 222.8] -> chassis__satin
+tailLight        attoRB         new    7.3 (2)  old    5.3 (2)  at [-843.0, 914.7, -49.2] -> tail__satin
+drainPlug        track          new    7.0 (1)  old    3.0 (0)  at [73.0, 236.7, 137.1] -> cp3__casting
+drainPlug        magnet         new    7.0 (1)  old    3.0 (0)  at [73.0, 236.7, 137.1] -> cp3__casting
+sideRack         stealth        new    6.0 (2)  old   10.5 (2)  at [-528.9, 603.9, 186.7] -> stock_passengerPegs__frame

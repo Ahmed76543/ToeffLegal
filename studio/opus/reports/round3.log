@@ -1,0 +1,6 @@
+prebuild exit 0
+cockpit: 117 objects, 391193 triangles, 93.8 s
+exhaust: 71 objects, 269960 triangles, 36.4 s
+prebuild 713 s
+cycle exit 1
+cycle exit 0

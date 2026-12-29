@@ -1,0 +1,52 @@
+{
+ "MT09_2024_WEB.glb": {
+  "tolerance_mm": 3.0,
+  "points": 1079876,
+  "covered": 0.99396,
+  "paint_direction_error_deg": {
+   "median": 1.0,
+   "p80": 3.7,
+   "p90": 6.6
+  },
+  "left_out_on_purpose": [
+   [
+    4049,
+    0.56,
+    "cooling.radiator.fins",
+    "core"
+   ],
+   [
+    130,
+    1.0,
+    "suspension.shock.bump_rubber",
+    "hose"
+   ],
+   [
+    22,
+    0.73,
+    "tail.pillion_seat.stitch_0",
+    "stitch"
+   ],
+   [
+    17,
+    0.52,
+    "tail.pillion_seat.stitch_1",
+    "stitch"
+   ],
+   [
+    14,
+    0.28,
+    "wheels.rear.text03",
+    "sidewall"
+   ]
+  ],
+  "missing": [
+   [
+    1842,
+    0.98,
+    "cooling.radiator.core_web",
+    "black"
+   ]
+  ]
+ }
+}

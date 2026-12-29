@@ -1,0 +1,296 @@
+{
+ "schemaVersion": 1,
+ "bike": "yamaha-mt-09-2024",
+ "note": "Set these factors on the GLB materials of the same name (three.js: color.setRGB(r, g, b, LinearSRGBColorSpace), metalness, roughness, clearcoat, clearcoatRoughness). Geometry, nodes and textures stay. Tones estimated from press photos, no paint codes.",
+ "default": "midnight_cyan",
+ "variants": {
+  "midnight_cyan": {
+   "label": "Midnight Cyan",
+   "materials": {
+    "cowl": {
+     "baseColorFactor": [
+      0.03752,
+      0.03408,
+      0.03802,
+      1
+     ],
+     "baseColorHex": "#363437",
+     "metallicFactor": 0.5,
+     "roughnessFactor": 0.45,
+     "clearcoatFactor": 0.68,
+     "clearcoatRoughnessFactor": 0.12
+    },
+    "fairing": {
+     "baseColorFactor": [
+      0.0015,
+      0.0015,
+      0.0015,
+      1
+     ],
+     "baseColorHex": "#050505",
+     "metallicFactor": 0,
+     "roughnessFactor": 0.35,
+     "clearcoatFactor": 1,
+     "clearcoatRoughnessFactor": 0
+    },
+    "graphite": {
+     "baseColorFactor": [
+      0.07576,
+      0.07036,
+      0.07726,
+      1
+     ],
+     "baseColorHex": "#4e4b4f",
+     "metallicFactor": 0.6,
+     "roughnessFactor": 0.42,
+     "clearcoatFactor": 1,
+     "clearcoatRoughnessFactor": 0.02
+    },
+    "lettering": {
+     "baseColorFactor": [
+      0.73791,
+      0.76052,
+      0.77582,
+      1
+     ],
+     "baseColorHex": "#dfe2e4",
+     "metallicFactor": 0,
+     "roughnessFactor": 0.45,
+     "clearcoatFactor": 0,
+     "clearcoatRoughnessFactor": 0.05
+    },
+    "model_print": {
+     "baseColorFactor": [
+      0.27468,
+      0.28315,
+      0.36131,
+      1
+     ],
+     "baseColorHex": "#8f91a2",
+     "metallicFactor": 0.2,
+     "roughnessFactor": 0.4,
+     "clearcoatFactor": 0,
+     "clearcoatRoughnessFactor": 0.05
+    },
+    "rim": {
+     "baseColorFactor": [
+      0.07595,
+      0.77626,
+      0.68697,
+      1
+     ],
+     "baseColorHex": "#4ee4d8",
+     "metallicFactor": 0,
+     "roughnessFactor": 0.38,
+     "clearcoatFactor": 0,
+     "clearcoatRoughnessFactor": 0.15
+    },
+    "stripe": {
+     "baseColorFactor": [
+      0.02245,
+      0.33469,
+      0.29629,
+      1
+     ],
+     "baseColorHex": "#299c94",
+     "metallicFactor": 0,
+     "roughnessFactor": 0.3,
+     "clearcoatFactor": 0.15,
+     "clearcoatRoughnessFactor": 0.08
+    }
+   }
+  },
+  "icon_blue": {
+   "label": "Icon Blue",
+   "materials": {
+    "cowl": {
+     "baseColorFactor": [
+      0.03178,
+      0.03032,
+      0.04652,
+      1
+     ],
+     "baseColorHex": "#32313d",
+     "metallicFactor": 0.15,
+     "roughnessFactor": 0.6,
+     "clearcoatFactor": 0.1,
+     "clearcoatRoughnessFactor": 0.35
+    },
+    "fairing": {
+     "baseColorFactor": [
+      0.04975,
+      0.04432,
+      0.06324,
+      1
+     ],
+     "baseColorHex": "#3f3b47",
+     "metallicFactor": 0.25,
+     "roughnessFactor": 0.48,
+     "clearcoatFactor": 0.15,
+     "clearcoatRoughnessFactor": 0.35
+    },
+    "graphite": {
+     "baseColorFactor": [
+      0.00506,
+      0.01815,
+      0.46655,
+      1
+     ],
+     "baseColorHex": "#1025b6",
+     "metallicFactor": 0.75,
+     "roughnessFactor": 0.42,
+     "clearcoatFactor": 1.0,
+     "clearcoatRoughnessFactor": 0.02
+    },
+    "lettering": {
+     "baseColorFactor": [
+      0.0242,
+      0.0595,
+      0.5776,
+      1
+     ],
+     "baseColorHex": "#2b45c8",
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.45,
+     "clearcoatFactor": 0,
+     "clearcoatRoughnessFactor": 0.05
+    },
+    "model_print": {
+     "baseColorFactor": [
+      0.0369,
+      0.4397,
+      1.0,
+      1
+     ],
+     "baseColorHex": "#36b1ff",
+     "metallicFactor": 0,
+     "roughnessFactor": 0.4,
+     "clearcoatFactor": 0,
+     "clearcoatRoughnessFactor": 0.05
+    },
+    "rim": {
+     "baseColorFactor": [
+      0.01612,
+      0.01406,
+      0.42705,
+      1
+     ],
+     "baseColorHex": "#221faf",
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.38,
+     "clearcoatFactor": 0.0,
+     "clearcoatRoughnessFactor": 0.15
+    },
+    "stripe": {
+     "baseColorFactor": [
+      0.01098,
+      0.36185,
+      0.95,
+      1
+     ],
+     "baseColorHex": "#1ba2f9",
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.3,
+     "clearcoatFactor": 0.15,
+     "clearcoatRoughnessFactor": 0.08
+    }
+   }
+  },
+  "tech_black": {
+   "label": "Tech Black",
+   "materials": {
+    "cowl": {
+     "baseColorFactor": [
+      0.0015,
+      0.0015,
+      0.0015,
+      1
+     ],
+     "baseColorHex": "#050505",
+     "metallicFactor": 0.75,
+     "roughnessFactor": 0.42,
+     "clearcoatFactor": 0.68,
+     "clearcoatRoughnessFactor": 0.12
+    },
+    "fairing": {
+     "baseColorFactor": [
+      0.0015,
+      0.0015,
+      0.0015,
+      1
+     ],
+     "baseColorHex": "#050505",
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.35,
+     "clearcoatFactor": 0.8,
+     "clearcoatRoughnessFactor": 0.12
+    },
+    "graphite": {
+     "baseColorFactor": [
+      0.00164,
+      0.0015,
+      0.00152,
+      1
+     ],
+     "baseColorHex": "#050505",
+     "metallicFactor": 0.75,
+     "roughnessFactor": 0.42,
+     "clearcoatFactor": 0.55,
+     "clearcoatRoughnessFactor": 0.14
+    },
+    "lettering": {
+     "baseColorFactor": [
+      0.7379,
+      0.7605,
+      0.7758,
+      1
+     ],
+     "baseColorHex": "#dfe2e4",
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.45,
+     "clearcoatFactor": 0,
+     "clearcoatRoughnessFactor": 0.05
+    },
+    "model_print": {
+     "baseColorFactor": [
+      0.2016,
+      0.2016,
+      0.2086,
+      1
+     ],
+     "baseColorHex": "#7c7c7e",
+     "metallicFactor": 0.2,
+     "roughnessFactor": 0.4,
+     "clearcoatFactor": 0,
+     "clearcoatRoughnessFactor": 0.05
+    },
+    "rim": {
+     "baseColorFactor": [
+      0.03031,
+      0.02725,
+      0.02837,
+      1
+     ],
+     "baseColorHex": "#312e2f",
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.38,
+     "clearcoatFactor": 0.0,
+     "clearcoatRoughnessFactor": 0.15
+    },
+    "stripe": {
+     "baseColorFactor": [
+      0.08128,
+      0.07537,
+      0.07358,
+      1
+     ],
+     "baseColorHex": "#514e4d",
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.3,
+     "clearcoatFactor": 0.15,
+     "clearcoatRoughnessFactor": 0.08
+    }
+   }
+  }
+ }
+}

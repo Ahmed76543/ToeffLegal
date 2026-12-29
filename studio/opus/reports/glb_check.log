@@ -1,0 +1,35 @@
+  ok      MT09_2024_WEB.glb: size 8311968
+  ok      MT09_2024_WEB.glb: triangles / draw calls [273159, 203]
+  ok      MT09_2024_WEB.glb: unique node names 203
+  ok      MT09_2024_WEB.glb: website groups all present
+  ok      MT09_2024_WEB.glb: required groups all present
+  ok      MT09_2024_WEB.glb: extensions known to the local GLTFLoader ['EXT_texture_webp', 'KHR_materials_clearcoat', 'KHR_materials_specular', 'KHR_mesh_quantization', 'KHR_texture_transform']
+  ok      MT09_2024_WEB.glb: bounds m (x fwd, y up, z right) [[-1.069, -0.0, -0.435], [1.015, 1.297, 0.436]]
+  ok      MT09_2024_WEB.glb: degenerate normals 0
+  ok      MT09_2024_WEB_MOBILE.glb: size 3852296
+  ok      MT09_2024_WEB_MOBILE.glb: triangles / draw calls [117543, 202]
+  ok      MT09_2024_WEB_MOBILE.glb: unique node names 202
+  ok      MT09_2024_WEB_MOBILE.glb: website groups all present
+  ok      MT09_2024_WEB_MOBILE.glb: required groups all present
+  ok      MT09_2024_WEB_MOBILE.glb: extensions known to the local GLTFLoader ['EXT_texture_webp', 'KHR_materials_clearcoat', 'KHR_materials_specular', 'KHR_mesh_quantization', 'KHR_texture_transform']
+  ok      MT09_2024_WEB_MOBILE.glb: bounds m (x fwd, y up, z right) [[-1.069, -0.001, -0.436], [1.015, 1.297, 0.437]]
+  ok      MT09_2024_WEB_MOBILE.glb: degenerate normals 0
+  ok      MT09_2024_WEB_TEST.glb: size 2353912
+  ok      MT09_2024_WEB_TEST.glb: triangles / draw calls [76704, 45]
+  ok      MT09_2024_WEB_TEST.glb: unique node names 45
+  REVIEW  MT09_2024_WEB_TEST.glb: website groups ['controls', 'cp3', 'frontAxle', 'frontWheel', 'rearAxle', 'rearWheel', 'stock_chain', 'stock_exhaust', 'stock_frontDisc', 'stock_frontSignal', 'stock_grip', 'stock_handlebar', 'stock_levers', 'stock_ …
+  REVIEW  MT09_2024_WEB_TEST.glb: required groups ['swingarm', 'cp3', 'controls', 'frontWheel', 'rearWheel', 'frontAxle', 'rearAxle', 'stock_exhaust', 'stock_chain', 'stock_rearDisc', 'stock_frontDisc', 'stock_rearFender', 'stock_seat', 'stock_passen …
+  ok      MT09_2024_WEB_TEST.glb: extensions known to the local GLTFLoader ['EXT_texture_webp', 'KHR_materials_clearcoat', 'KHR_mesh_quantization', 'KHR_texture_transform']
+  ok      MT09_2024_WEB_TEST.glb: bounds m (x fwd, y up, z right) [[-0.737, 0.252, -0.281], [0.839, 1.012, 0.281]]
+  ok      MT09_2024_WEB_TEST.glb: degenerate normals 0
+  REVIEW  MT09_2024_WEB_ULTRA.glb: size 20996144
+  ok      MT09_2024_WEB_ULTRA.glb: triangles / draw calls [731156, 212]
+  ok      MT09_2024_WEB_ULTRA.glb: unique node names 212
+  ok      MT09_2024_WEB_ULTRA.glb: website groups all present
+  ok      MT09_2024_WEB_ULTRA.glb: required groups all present
+  ok      MT09_2024_WEB_ULTRA.glb: extensions known to the local GLTFLoader ['EXT_texture_webp', 'KHR_materials_clearcoat', 'KHR_materials_specular', 'KHR_mesh_quantization', 'KHR_texture_transform']
+  ok      MT09_2024_WEB_ULTRA.glb: bounds m (x fwd, y up, z right) [[-1.069, 0.0, -0.435], [1.015, 1.297, 0.436]]
+  ok      MT09_2024_WEB_ULTRA.glb: degenerate normals 0
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,741 @@
+{
+  "model": "Yamaha MT-09 Standard, Modelljahr 2024 (MTN890, Modellcode BME1)",
+  "items": [
+    {
+      "id": "overall_length_mm",
+      "value": 2090,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Bestätigt durch Factsheet EU, Bedienungsanleitung BME-28199-20 und Yamaha USA (https://yamahamotorsports.com/models/24-mt-09/specs). Schliesst den Kennzeichenträger ein."
+    },
+    {
+      "id": "overall_width_mm",
+      "value": 820,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Bestätigt durch Factsheet EU, Bedienungsanleitung BME-28199-20 und Yamaha USA (https://yamahamotorsports.com/models/24-mt-09/specs). Nach VO (EU) 44/2014 Anhang XI Anlage 1 Ziff. 1.4 wird die Breite OHNE Rückspiegel gemessen (https://www.legislation.gov.uk/eur/2014/44/data.htm). 820 mm nicht auf die Spiegelaussenkanten skalieren, siehe handlebar_overall_width_mm und mirror_outer_width_mm."
+    },
+    {
+      "id": "overall_height_mm",
+      "value": 1145,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Bestätigt durch Factsheet EU, Bedienungsanleitung BME-28199-20 und Yamaha USA (https://yamahamotorsports.com/models/24-mt-09/specs). Nach VO (EU) 44/2014 Anhang XI Anlage 1 Ziff. 1.5 wird die Höhe OHNE Rückspiegel gemessen (https://www.legislation.gov.uk/eur/2014/44/data.htm). Im Studio-Seitenbild liegt die Oberkante des vorderen Bremsflüssigkeitsbehälters rechnerisch bei rund 1140 mm, die Spiegeloberkante bei rund 1290 mm."
+    },
+    {
+      "id": "seat_height_mm",
+      "value": 825,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Bestätigt durch Factsheet EU, Bedienungsanleitung BME-28199-20 und Yamaha USA (https://yamahamotorsports.com/models/24-mt-09/specs)."
+    },
+    {
+      "id": "wheelbase_mm",
+      "value": 1430,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Bestätigt durch Factsheet EU, Bedienungsanleitung BME-28199-20 und Yamaha USA (https://yamahamotorsports.com/models/24-mt-09/specs)."
+    },
+    {
+      "id": "ground_clearance_mm",
+      "value": 140,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Bestätigt durch Factsheet EU, Bedienungsanleitung BME-28199-20 und Yamaha USA (https://yamahamotorsports.com/models/24-mt-09/specs)."
+    },
+    {
+      "id": "caster_angle_deg",
+      "value": 24.667,
+      "unit": "deg",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "24 Grad 40 Minuten. Yamaha USA: 24.7 Grad. Zusätzlich Young Machine (JP-Daten 8BL-RN87J): 24 Grad 40 Minuten."
+    },
+    {
+      "id": "trail_mm",
+      "value": 108,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Yamaha USA 4.3 in; Young Machine (https://young-machine.com/2024/03/14/536429/) 108 mm."
+    },
+    {
+      "id": "front_travel_mm",
+      "value": 130,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Yamaha USA 5.1 in. Kanada-Daten auf totalmotorcycle.com weichen ab (137 mm) und wurden nicht übernommen."
+    },
+    {
+      "id": "rear_travel_mm",
+      "value": 117,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Yamaha USA 4.6 in. Kanada-Daten auf totalmotorcycle.com weichen ab (130 mm) und wurden nicht übernommen."
+    },
+    {
+      "id": "turning_radius_min_m",
+      "value": 3.0,
+      "unit": "m",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": "Nur Bedienungsanleitung."
+    },
+    {
+      "id": "fork_inner_tube_diameter_mm",
+      "value": 41,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Upside-down-Telegabel, beim Standard von KYB."
+    },
+    {
+      "id": "front_disc_diameter_mm",
+      "value": 298,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Doppelscheibe, radiale 4-Kolben-Sättel. Zweitquelle Young Machine und Ersatzteildaten."
+    },
+    {
+      "id": "rear_disc_diameter_mm",
+      "value": 245,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Einzelscheibe, Einkolbensattel. Zweitquelle Young Machine und Ersatzteildaten."
+    },
+    {
+      "id": "front_tyre_size",
+      "value": "120/70ZR17M/C (58W)",
+      "unit": "",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Bestätigt durch Factsheet EU und Bedienungsanleitung BME-28199-20 (https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf). Erstausrüstung laut Anleitung: Bridgestone Battlax Hypersport S23F."
+    },
+    {
+      "id": "rear_tyre_size",
+      "value": "180/55ZR17M/C (73W)",
+      "unit": "",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Bestätigt durch Factsheet EU und Bedienungsanleitung BME-28199-20 (https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf). Erstausrüstung laut Anleitung: Bridgestone Battlax Hypersport S23R."
+    },
+    {
+      "id": "display_diagonal_in",
+      "value": 5,
+      "unit": "in",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "TFT-Farbdisplay. Gemeint ist die aktive Anzeigefläche, nicht das Gehäuse."
+    },
+    {
+      "id": "engine_displacement_cm3",
+      "value": 890,
+      "unit": "cm3",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Flüssigkeitsgekühlter 3-Zylinder-Reihenmotor (CP3), DOHC, 4 Ventile. FIA-Formular: 888.9 cm3."
+    },
+    {
+      "id": "bore_mm",
+      "value": 78.0,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Zweitquelle FIA-Formular 2023-04-XCAR-MT09."
+    },
+    {
+      "id": "stroke_mm",
+      "value": 62.1,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Zweitquelle FIA-Formular 2023-04-XCAR-MT09."
+    },
+    {
+      "id": "compression_ratio",
+      "value": 11.5,
+      "unit": ":1",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": ""
+    },
+    {
+      "id": "max_power_kw",
+      "value": 87.5,
+      "unit": "kW",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "119.0 PS bei 10000 U/min (EU)."
+    },
+    {
+      "id": "max_torque_nm",
+      "value": 93,
+      "unit": "Nm",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Bei 7000 U/min (EU)."
+    },
+    {
+      "id": "wet_weight_kg",
+      "value": 193,
+      "unit": "kg",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Bestätigt durch Factsheet EU und Bedienungsanleitung BME-28199-20 (https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf). Y-AMT: 196 kg, nicht übernommen."
+    },
+    {
+      "id": "fuel_tank_l",
+      "value": 14,
+      "unit": "l",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Reserve 2.5 l laut Bedienungsanleitung."
+    },
+    {
+      "id": "engine_oil_total_l",
+      "value": 3.5,
+      "unit": "l",
+      "status": "official",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Wechsel 2.80 l, mit Filter 3.20 l laut Bedienungsanleitung."
+    },
+    {
+      "id": "coolant_radiator_l",
+      "value": 1.72,
+      "unit": "l",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": "Dazu Ausgleichsbehälter 0.28 l."
+    },
+    {
+      "id": "max_load_kg",
+      "value": 168,
+      "unit": "kg",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": ""
+    },
+    {
+      "id": "gear_teeth",
+      "value": "36/14, 37/19, 34/21, 29/21, 25/21, 28/27",
+      "unit": "",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": "Gang 1 bis 6."
+    },
+    {
+      "id": "battery_type",
+      "value": "YTZ10S",
+      "unit": "",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": ""
+    },
+    {
+      "id": "chain_slack_mm",
+      "value": "36.0-41.0",
+      "unit": "mm",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": "Grenzwert 46.0 mm."
+    },
+    {
+      "id": "rear_axle_nut_torque_nm",
+      "value": 105,
+      "unit": "Nm",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": ""
+    },
+    {
+      "id": "fork_preload_distance_mm",
+      "value": 16.0,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": "Abstand A am Einsteller: Standard 16.0, Bereich 19.0 (weich) bis 4.0 mm (hart)."
+    },
+    {
+      "id": "handlebar_positions",
+      "value": 2,
+      "unit": "",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": "Lenker in 2 Positionen montierbar."
+    },
+    {
+      "id": "rider_footrest_positions",
+      "value": 2,
+      "unit": "",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": "Fahrerfussrasten in 2 Positionen montierbar."
+    },
+    {
+      "id": "front_disc_thickness_mm",
+      "value": 4.5,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://driftndrive.com.au/products/21-207-a-bk",
+      "note": "MetalGear-Ersatz zu OEM 1RC-2581T-00 (MT-09 ABS 2014-2024). Nur im Suchauszug gelesen."
+    },
+    {
+      "id": "front_disc_inner_diameter_mm",
+      "value": 132,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://driftndrive.com.au/products/21-207-a-bk",
+      "note": "EBC MD2119XC nennt 132.2 mm. Nur im Suchauszug gelesen."
+    },
+    {
+      "id": "front_disc_bolt_circle_mm",
+      "value": 150,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md2119xc-289711.html",
+      "note": "EBC MD2119XC, 5 Schrauben. Zubehörangabe, nur im Suchauszug gelesen."
+    },
+    {
+      "id": "front_disc_bolt_count",
+      "value": 5,
+      "unit": "",
+      "status": "documented",
+      "source": "https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md2119xc-289711.html",
+      "note": "Auch auf vorderrad_bremse_01.jpg sichtbar."
+    },
+    {
+      "id": "front_disc_bolt_hole_mm",
+      "value": 8.5,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md2119xc-289711.html",
+      "note": "Zubehörangabe, nur im Suchauszug gelesen."
+    },
+    {
+      "id": "rear_disc_thickness_mm",
+      "value": 5.0,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://driftndrive.com.au/products/20-1117",
+      "note": "Ersatz zu OEM 1RC-2582W-00 (MT-09 ABS 2014-2024), Seite gelesen."
+    },
+    {
+      "id": "rear_disc_inner_diameter_mm",
+      "value": 132,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://driftndrive.com.au/products/20-1117",
+      "note": "Seite gelesen."
+    },
+    {
+      "id": "rear_disc_bolt_circle_mm",
+      "value": 150,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md2120-289706.html",
+      "note": "EBC MD2120, 5 Schrauben. Zuordnung zu genau dieser OEM-Nummer nicht belegt, nur im Suchauszug gelesen."
+    },
+    {
+      "id": "rear_disc_bolt_count",
+      "value": 5,
+      "unit": "",
+      "status": "documented",
+      "source": "https://driftndrive.com.au/products/20-1117",
+      "note": ""
+    },
+    {
+      "id": "brake_pad_wear_limit_mm",
+      "value": 1.5,
+      "unit": "mm",
+      "status": "official",
+      "source": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BME-28199-20%20MT09%202024.pdf",
+      "note": "Verschleissgrenze, Anzeige am Belag."
+    },
+    {
+      "id": "rear_rim_size",
+      "value": "17M/C x MT5.50",
+      "unit": "",
+      "status": "documented",
+      "source": "https://www.motorcycle.com/bikes/s-2024-yamaha-mt-09-review-gallery-44602162",
+      "note": "Direkt am Felgenguss ablesbar: 'J17M/C x MT5.50 DOT' (references/details/hinterrad_auspuffaustritt_rechts_01.jpg)."
+    },
+    {
+      "id": "front_rim_size",
+      "value": "17M/C x MT3.50",
+      "unit": "",
+      "status": "documented",
+      "source": "https://www.manualslib.com/manual/838966/Yamaha-Mt09.html?page=102",
+      "note": "Quelle ist die Anleitung der ersten MT-09-Generation. Für 2024 nicht direkt belegt, aber gleiche Reifengrösse 120/70-17."
+    },
+    {
+      "id": "front_tyre_outer_diameter_mm",
+      "value": 599.8,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Rechnerisches Nennmass aus der Reifengrösse: 17 x 25.4 + 2 x 120 x 0.70."
+    },
+    {
+      "id": "rear_tyre_outer_diameter_mm",
+      "value": 629.8,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09/Factsheets/2024-MT09_en.pdf",
+      "note": "Rechnerisches Nennmass aus der Reifengrösse: 17 x 25.4 + 2 x 180 x 0.55."
+    },
+    {
+      "id": "chain_size",
+      "value": "525",
+      "unit": "",
+      "status": "documented",
+      "source": "https://sprocketcenter.com/i-30501141-525-chain-kit-jt-sprockets-set-with-choice-of-chain-yamaha-mt09-21-26.html",
+      "note": "Teilung 15.875 mm (Normmass 525). Zweitquelle https://www.rockymountainatvmc.com/parts/2024-yamaha-mt-09 (Suchauszug)."
+    },
+    {
+      "id": "chain_links",
+      "value": 110,
+      "unit": "",
+      "status": "documented",
+      "source": "https://www.rockymountainatvmc.com/parts/2024-yamaha-mt-09",
+      "note": "Suchauszug, Zweitquelle sprocketcenter.com."
+    },
+    {
+      "id": "front_sprocket_teeth",
+      "value": 16,
+      "unit": "",
+      "status": "documented",
+      "source": "https://sprocketcenter.com/i-30501141-525-chain-kit-jt-sprockets-set-with-choice-of-chain-yamaha-mt09-21-26.html",
+      "note": "OEM 2CR-17460-00."
+    },
+    {
+      "id": "rear_sprocket_teeth",
+      "value": 45,
+      "unit": "",
+      "status": "documented",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Im Teilekatalog als 'SPROCKET, DRIVEN (45T)', B7N-25445-00."
+    },
+    {
+      "id": "steering_angle_deg",
+      "value": 32,
+      "unit": "deg",
+      "status": "documented",
+      "source": "https://ridermagazine.com/2024-yamaha-mt-09-review-first-ride/",
+      "note": "Je Seite; Vorgänger 28 Grad."
+    },
+    {
+      "id": "handlebar_delta_vs_2023_mm",
+      "value": "-34.4 (tiefer), 1.5 (näher)",
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://www.motorcycle.com/bikes/manufacturer/yamaha/2024-yamaha-mt-09-review-first-ride-44602165",
+      "note": "Änderung gegenüber 2023, kein Absolutmass."
+    },
+    {
+      "id": "footrest_delta_vs_2023_mm",
+      "value": "+9.5 (höher), 30.6 (weiter hinten)",
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://www.motorcycle.com/bikes/manufacturer/yamaha/2024-yamaha-mt-09-review-first-ride-44602165",
+      "note": "Änderung gegenüber 2023, kein Absolutmass."
+    },
+    {
+      "id": "tank_delta_vs_2023_mm",
+      "value": "-30 (tiefer), +60 (breiter)",
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://www.motorcycle.com/bikes/manufacturer/yamaha/2024-yamaha-mt-09-review-first-ride-44602165",
+      "note": "Änderung gegenüber 2023, kein Absolutmass."
+    },
+    {
+      "id": "tank_rear_edge_radius_mm",
+      "value": 5,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://www.motorcycle.com/bikes/manufacturer/yamaha/2024-yamaha-mt-09-review-first-ride-44602165",
+      "note": "Tankhinterkante; Vorgänger 20 mm."
+    },
+    {
+      "id": "fork_spring_rate_n_per_mm",
+      "value": 15,
+      "unit": "N/mm",
+      "status": "documented",
+      "source": "https://www.motorcycle.com/bikes/manufacturer/yamaha/2024-yamaha-mt-09-review-first-ride-44602165",
+      "note": "Vorgänger 14 N/mm."
+    },
+    {
+      "id": "stock_exhaust_weight_kg",
+      "value": 7.38,
+      "unit": "kg",
+      "status": "documented",
+      "source": "https://mivv.com/en/product/y-078-l3k-yamaha-mt-09-sp-fz-09-2024-2026/",
+      "note": "Serienanlage, von MIVV gewogen."
+    },
+    {
+      "id": "type_code",
+      "value": "RN87",
+      "unit": "",
+      "status": "documented",
+      "source": "https://mivv.com/en/product/y-078-l3k-yamaha-mt-09-sp-fz-09-2024-2026/",
+      "note": "MIVV: 'RN87 A 01' für MT-09/SP 2024-2026. Japan: 8BL-RN87J (Young Machine). RN90 nur bei einem eBay-Händler gefunden und nicht bestätigt; COC/Fahrzeugausweis prüfen."
+    },
+    {
+      "id": "engine_code_jp",
+      "value": "N722E",
+      "unit": "",
+      "status": "documented",
+      "source": "https://young-machine.com/2024/03/14/536429/",
+      "note": "Prägetyp des Motors, japanische Ausführung."
+    },
+    {
+      "id": "model_code",
+      "value": "BME1 (MTN890)",
+      "unit": "",
+      "status": "documented",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Anleitung BME-28199-20. B7N ist die Generation 2021-2023."
+    },
+    {
+      "id": "cylinder_block_height_mm",
+      "value": 156.9,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "cylinder_head_height_mm",
+      "value": 104.4,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "head_gasket_thickness_mm",
+      "value": 0.6,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "throttle_bore_mm",
+      "value": 41.2,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "throttle_to_head_distance_mm",
+      "value": 43.7,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "intake_port_mm",
+      "value": "38.9 x 34.0 (R17)",
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "exhaust_port_mm",
+      "value": "33.0 x 30.0",
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "intake_valve_diameter_mm",
+      "value": 31,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "exhaust_valve_diameter_mm",
+      "value": 25,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "generator_rotor_outer_diameter_mm",
+      "value": 128,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich. Nützlich als Mindestmass für den linken Motordeckel (CP3)."
+    },
+    {
+      "id": "stator_outer_diameter_mm",
+      "value": 105,
+      "unit": "mm",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "primary_gear_teeth",
+      "value": "47/79",
+      "unit": "",
+      "status": "documented",
+      "source": "https://api.fia.com/sites/default/files/2023-04_homologation_form_mt09_889.pdf",
+      "note": "FIA-Formular 2023-04-XCAR-MT09 für den 889-cm3-Motor 2021-2023; Motor 2024 übernommen, kleine Abweichungen möglich."
+    },
+    {
+      "id": "front_axle_diameter_mm",
+      "value": 22,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Abgeleitet aus der Yamaha-Teilenummernsystematik (Ziffern enthalten das Nennmass); nicht nachgemessen. Distanzhülse 90387-22016, Achse 4XV-25181-10."
+    },
+    {
+      "id": "rear_axle_diameter_mm",
+      "value": 28,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Abgeleitet aus der Yamaha-Teilenummernsystematik (Ziffern enthalten das Nennmass); nicht nachgemessen. Distanzhülsen 90387-28031/-28029, Achse 4XV-25381-10."
+    },
+    {
+      "id": "rear_axle_nut_thread",
+      "value": "M24",
+      "unit": "",
+      "status": "estimated",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Abgeleitet aus der Yamaha-Teilenummernsystematik (Ziffern enthalten das Nennmass); nicht nachgemessen. Mutter 90185-24002."
+    },
+    {
+      "id": "swingarm_pivot_nut_thread",
+      "value": "M18",
+      "unit": "",
+      "status": "estimated",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Abgeleitet aus der Yamaha-Teilenummernsystematik (Ziffern enthalten das Nennmass); nicht nachgemessen. Mutter 90185-18009."
+    },
+    {
+      "id": "steering_stem_nut_thread",
+      "value": "M28",
+      "unit": "",
+      "status": "estimated",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Abgeleitet aus der Yamaha-Teilenummernsystematik (Ziffern enthalten das Nennmass); nicht nachgemessen. Kopfmutter 90170-28419, Ringmuttern 90179-30006 (M30)."
+    },
+    {
+      "id": "front_caliper_bolt_thread",
+      "value": "M10",
+      "unit": "",
+      "status": "estimated",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Abgeleitet aus der Yamaha-Teilenummernsystematik (Ziffern enthalten das Nennmass); nicht nachgemessen. Schraube 90105-10440."
+    },
+    {
+      "id": "rear_disc_bolt_thread",
+      "value": "M8",
+      "unit": "",
+      "status": "estimated",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Abgeleitet aus der Yamaha-Teilenummernsystematik (Ziffern enthalten das Nennmass); nicht nachgemessen. Schraube 90109-08045."
+    },
+    {
+      "id": "handlebar_clamp_bolt",
+      "value": "M8 x 30",
+      "unit": "",
+      "status": "estimated",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Abgeleitet aus der Yamaha-Teilenummernsystematik (Ziffern enthalten das Nennmass); nicht nachgemessen. Schraube 91317-08030."
+    },
+    {
+      "id": "exhaust_flange_nut_thread",
+      "value": "M8",
+      "unit": "",
+      "status": "estimated",
+      "source": "https://www.yamaha-parts.ca/yamaha-motorcycle/900-MOTO/2024/MT/MTN890/87610",
+      "note": "Abgeleitet aus der Yamaha-Teilenummernsystematik (Ziffern enthalten das Nennmass); nicht nachgemessen. Mutter 90179-08410."
+    },
+    {
+      "id": "handlebar_clamp_diameter_mm",
+      "value": 28.6,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://triumph.arhcustom.com/product/renthal-fatbar-street-819-bk-06014079",
+      "note": "Konischer Lenker auf Fotos klar erkennbar; 28.6 mm ist das Mass des Renthal-Ersatzlenkers 819 (gelistet für MT-09 ABS 2014-2023, nicht ausdrücklich 2024). OEM-Lenker BME-26111-00."
+    },
+    {
+      "id": "handlebar_end_diameter_mm",
+      "value": 22.2,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://triumph.arhcustom.com/product/renthal-fatbar-street-819-bk-06014079",
+      "note": "7/8 Zoll, Normmass der Griffenden; Renthal nennt 22 mm."
+    },
+    {
+      "id": "handlebar_overall_width_mm",
+      "value": 820,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://www.legislation.gov.uk/eur/2014/44/data.htm",
+      "note": "Über die Lenkergewichte gemessen. Herleitung: offizielle Breite 820 mm schliesst nur die Spiegel aus, und die Lenkerenden sind im Frontbild das breiteste übrige Bauteil. Passt zum Renthal-Ersatzlenker mit 780 mm Rohrbreite plus Gewichte. Unsicherheit rund 25 mm."
+    },
+    {
+      "id": "mirror_outer_width_mm",
+      "value": 880,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://cdn2.yamaha-motor.eu/ (Pressearchiv 2024, lokal references/yamaha_press/2024-Yamaha-MT09-EU-Midnight_Cyan-Studio-00N-03.jpg)",
+      "note": "Spiegelaussenkante zu Aussenkante: Verhältnis Lenker/Spiegel im Frontbild Studio-006 rund 0.93, in der Cockpitzeichnung der Anleitung rund 0.94. Unsicherheit rund 30 mm, abhängig von der Spiegelstellung."
+    },
+    {
+      "id": "mirror_top_height_mm",
+      "value": 1290,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://cdn2.yamaha-motor.eu/ (Pressearchiv 2024, lokal references/yamaha_press/2024-Yamaha-MT09-EU-Midnight_Cyan-Studio-00N-03.jpg)",
+      "note": "Aus Studio-002 über den Radstand skaliert (rund 1.467 mm je Pixel). Perspektive nicht korrigiert, der wahre Wert liegt eher etwas tiefer. Unsicherheit rund 30 mm."
+    },
+    {
+      "id": "mirror_thread",
+      "value": "M10 x 1.25",
+      "unit": "",
+      "status": "estimated",
+      "source": "https://www.touratech.com/rear-view-mirror-adapter-set-m10x1-25-right-left-hand-thread-for-e-g-yamaha.html",
+      "note": "Bei Yamaha üblich, rechte Seite mit Linksgewinde. Adaptersatz listet MT-09, für Baujahr 2024 nicht ausdrücklich bestätigt."
+    },
+    {
+      "id": "tft_housing_width_mm",
+      "value": 185,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://cdn2.yamaha-motor.eu/ (Pressearchiv 2024, lokal references/yamaha_press/2024-Yamaha-MT09-EU-Midnight_Cyan-Studio-00N-03.jpg)",
+      "note": "Gehäuse unten rund 190 mm, oben rund 176 mm. Aus Studio-006 und Cockpitzeichnung, skaliert über die Lenkerbreite. Unsicherheit rund 10 mm."
+    },
+    {
+      "id": "fork_leg_spacing_mm",
+      "value": 207,
+      "unit": "mm",
+      "status": "estimated",
+      "source": "https://cdn2.yamaha-motor.eu/ (Pressearchiv 2024, lokal references/yamaha_press/2024-Yamaha-MT09-EU-Midnight_Cyan-Studio-00N-03.jpg)",
+      "note": "Mittenabstand der Gabelholme aus Studio-006, skaliert über die Reifenbreite 120 mm. Unsicherheit rund 10 mm."
+    }
+  ]
+}

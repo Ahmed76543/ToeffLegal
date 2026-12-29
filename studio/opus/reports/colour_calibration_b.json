@@ -1,0 +1,373 @@
+{
+ "generated": "2026-12-22 02:11",
+ "style": "light",
+ "samples": 64,
+ "frames": {
+  "5": {
+   "tank_mid": {
+    "material": "graphite",
+    "reference": {
+     "rgb": [
+      100,
+      99,
+      104
+     ],
+     "hue": 252.0,
+     "light": 0.398,
+     "sat": 0.025
+    },
+    "model": {
+     "rgb": [
+      72,
+      73,
+      81
+     ],
+     "hue": 233.3,
+     "light": 0.3,
+     "sat": 0.059
+    },
+    "light_ratio": 0.754,
+    "hue_diff": -18.7,
+    "sat_diff": 0.034
+   },
+   "tank_side": {
+    "material": "graphite",
+    "reference": {
+     "rgb": [
+      56,
+      56,
+      58
+     ],
+     "hue": 240.0,
+     "light": 0.224,
+     "sat": 0.018
+    },
+    "model": {
+     "rgb": [
+      56,
+      57,
+      64
+     ],
+     "hue": 232.5,
+     "light": 0.235,
+     "sat": 0.067
+    },
+    "light_ratio": 1.049,
+    "hue_diff": -7.5,
+    "sat_diff": 0.049
+   },
+   "seat": {
+    "material": "seat",
+    "reference": {
+     "rgb": [
+      65,
+      65,
+      65
+     ],
+     "hue": 0.0,
+     "light": 0.255,
+     "sat": 0.0
+    },
+    "model": {
+     "rgb": [
+      63,
+      63,
+      62
+     ],
+     "hue": 60.0,
+     "light": 0.245,
+     "sat": 0.008
+    },
+    "light_ratio": 0.961,
+    "hue_diff": 60.0,
+    "sat_diff": 0.008
+   },
+   "tyre": {
+    "material": "rubber",
+    "reference": {
+     "rgb": [
+      91,
+      90,
+      88
+     ],
+     "hue": 40.0,
+     "light": 0.351,
+     "sat": 0.017
+    },
+    "model": {
+     "rgb": [
+      38,
+      39,
+      39
+     ],
+     "hue": 180.0,
+     "light": 0.151,
+     "sat": 0.013
+    },
+    "light_ratio": 0.43,
+    "hue_diff": 140.0,
+    "sat_diff": -0.004
+   },
+   "rim": {
+    "material": "rim",
+    "reference": {
+     "rgb": [
+      41,
+      183,
+      184
+     ],
+     "hue": 180.4,
+     "light": 0.441,
+     "sat": 0.636
+    },
+    "model": {
+     "rgb": [
+      61,
+      142,
+      137
+     ],
+     "hue": 176.3,
+     "light": 0.398,
+     "sat": 0.399
+    },
+    "light_ratio": 0.902,
+    "hue_diff": -4.1,
+    "sat_diff": -0.237
+   },
+   "rim_front": {
+    "material": "rim",
+    "reference": {
+     "rgb": [
+      66,
+      65,
+      64
+     ],
+     "hue": 36.0,
+     "light": 0.254,
+     "sat": 0.019
+    },
+    "model": {
+     "rgb": [
+      29,
+      29,
+      29
+     ],
+     "hue": 0.0,
+     "light": 0.114,
+     "sat": 0.0
+    },
+    "light_ratio": 0.449,
+    "hue_diff": -36.0,
+    "sat_diff": -0.019
+   },
+   "disc": {
+    "material": "disc",
+    "reference": {
+     "rgb": [
+      178,
+      179,
+      178
+     ],
+     "hue": 120.0,
+     "light": 0.7,
+     "sat": 0.007
+    },
+    "model": {
+     "rgb": [
+      174,
+      175,
+      175
+     ],
+     "hue": 180.0,
+     "light": 0.684,
+     "sat": 0.006
+    },
+    "light_ratio": 0.977,
+    "hue_diff": 60.0,
+    "sat_diff": -0.001
+   },
+   "engine_cover": {
+    "material": "cover",
+    "reference": {
+     "rgb": [
+      56,
+      56,
+      56
+     ],
+     "hue": 0.0,
+     "light": 0.22,
+     "sat": 0.0
+    },
+    "model": {
+     "rgb": [
+      53,
+      52,
+      53
+     ],
+     "hue": 300.0,
+     "light": 0.206,
+     "sat": 0.01
+    },
+    "light_ratio": 0.936,
+    "hue_diff": -60.0,
+    "sat_diff": 0.01
+   },
+   "exhaust_mid": {
+    "material": "exhaust",
+    "reference": {
+     "rgb": [
+      120,
+      114,
+      110
+     ],
+     "hue": 24.0,
+     "light": 0.451,
+     "sat": 0.043
+    },
+    "model": {
+     "rgb": [
+      34,
+      34,
+      36
+     ],
+     "hue": 240.0,
+     "light": 0.137,
+     "sat": 0.029
+    },
+    "light_ratio": 0.304,
+    "hue_diff": -144.0,
+    "sat_diff": -0.014
+   },
+   "exhaust_bronze": {
+    "material": "bronze",
+    "reference": {
+     "rgb": [
+      70,
+      66,
+      55
+     ],
+     "hue": 42.6,
+     "light": 0.246,
+     "sat": 0.124
+    },
+    "model": {
+     "rgb": [
+      87,
+      69,
+      44
+     ],
+     "hue": 34.9,
+     "light": 0.257,
+     "sat": 0.328
+    },
+    "light_ratio": 1.045,
+    "hue_diff": -7.7,
+    "sat_diff": 0.204
+   },
+   "stripe": {
+    "material": "stripe",
+    "reference": {
+     "rgb": [
+      39,
+      166,
+      166
+     ],
+     "hue": 180.2,
+     "light": 0.403,
+     "sat": 0.62
+    },
+    "model": {
+     "rgb": [
+      74,
+      155,
+      151
+     ],
+     "hue": 177.1,
+     "light": 0.448,
+     "sat": 0.357
+    },
+    "light_ratio": 1.112,
+    "hue_diff": -3.1,
+    "sat_diff": -0.263
+   },
+   "fork": {
+    "material": "fork",
+    "reference": {
+     "rgb": [
+      76,
+      76,
+      76
+     ],
+     "hue": 0.0,
+     "light": 0.298,
+     "sat": 0.0
+    },
+    "model": {
+     "rgb": [
+      6,
+      6,
+      6
+     ],
+     "hue": 240.0,
+     "light": 0.025,
+     "sat": 0.04
+    },
+    "light_ratio": 0.084,
+    "hue_diff": -120.0,
+    "sat_diff": 0.04
+   },
+   "frame": {
+    "material": "frame",
+    "reference": {
+     "rgb": [
+      42,
+      42,
+      45
+     ],
+     "hue": 240.0,
+     "light": 0.172,
+     "sat": 0.029
+    },
+    "model": {
+     "rgb": [
+      4,
+      4,
+      5
+     ],
+     "hue": 240.0,
+     "light": 0.018,
+     "sat": 0.111
+    },
+    "light_ratio": 0.105,
+    "hue_diff": 0.0,
+    "sat_diff": 0.082
+   },
+   "swingarm": {
+    "material": "swingarm",
+    "reference": {
+     "rgb": [
+      84,
+      84,
+      87
+     ],
+     "hue": 240.0,
+     "light": 0.335,
+     "sat": 0.018
+    },
+    "model": {
+     "rgb": [
+      53,
+      52,
+      56
+     ],
+     "hue": 248.6,
+     "light": 0.213,
+     "sat": 0.032
+    },
+    "light_ratio": 0.636,
+    "hue_diff": 8.6,
+    "sat_diff": 0.014
+   }
+  }
+ }
+}

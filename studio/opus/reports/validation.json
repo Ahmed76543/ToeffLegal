@@ -1,0 +1,3417 @@
+{
+ "generated": "2026-12-23 02:22",
+ "glb": {
+  "MT09_2024_WEB.glb": {
+   "bytes": 8311968,
+   "triangles": 273159,
+   "nodes": 203,
+   "materials": [
+    "alloy",
+    "anodised",
+    "black",
+    "casting",
+    "core",
+    "cover",
+    "dark_steel",
+    "frame",
+    "hose",
+    "iron",
+    "oil",
+    "plastic",
+    "satin",
+    "steel",
+    "trim",
+    "zinc",
+    "lcd",
+    "print",
+    "red",
+    "titan",
+    "machined",
+    "silver",
+    "amber",
+    "chrome",
+    "rim",
+    "rubber",
+    "sidewall",
+    "cowl",
+    "led",
+    "lens",
+    "optic",
+    "ink",
+    "chain",
+    "bronze",
+    "stainless",
+    "weld",
+    "disc",
+    "fairing",
+    "lettering",
+    "reflector",
+    "grip",
+    "smoke",
+    "mirror",
+    "saddle",
+    "reflex",
+    "stop",
+    "graphite",
+    "model_print",
+    "stripe"
+   ],
+   "node_names": [
+    "chassis__alloy",
+    "chassis__anodised",
+    "chassis__black",
+    "chassis__casting",
+    "chassis__core",
+    "chassis__cover",
+    "chassis__dark_steel",
+    "chassis__frame",
+    "chassis__hose",
+    "chassis__iron",
+    "chassis__oil",
+    "chassis__plastic",
+    "chassis__satin",
+    "chassis__steel",
+    "chassis__trim",
+    "chassis__zinc",
+    "controls__alloy",
+    "controls__black",
+    "controls__casting",
+    "controls__dark_steel",
+    "controls__hose",
+    "controls__lcd",
+    "controls__plastic",
+    "controls__print",
+    "controls__red",
+    "controls__satin",
+    "controls__titan",
+    "cp3__alloy",
+    "cp3__casting",
+    "cp3__cover",
+    "cp3__dark_steel",
+    "cp3__hose",
+    "cp3__machined",
+    "cp3__oil",
+    "cp3__satin",
+    "cp3__silver",
+    "cp3__steel",
+    "cp3__trim",
+    "cp3__zinc",
+    "fork__amber",
+    "fork__anodised",
+    "fork__chrome",
+    "fork__cover",
+    "fork__dark_steel",
+    "fork__hose",
+    "fork__iron",
+    "fork__machined",
+    "fork__satin",
+    "fork__steel",
+    "fork__trim",
+    "fork__zinc",
+    "frontAxle__machined",
+    "frontAxle__steel",
+    "frontWheel__black",
+    "frontWheel__dark_steel",
+    "frontWheel__machined",
+    "frontWheel__rim",
+    "frontWheel__rubber",
+    "frontWheel__sidewall",
+    "head__black",
+    "head__cowl",
+    "head__dark_steel",
+    "head__led",
+    "head__lens",
+    "head__optic",
+    "head__plastic",
+    "head__satin",
+    "head__trim",
+    "rearAxle__machined",
+    "rearAxle__zinc",
+    "rearWheel__black",
+    "rearWheel__dark_steel",
+    "rearWheel__ink",
+    "rearWheel__machined",
+    "rearWheel__rim",
+    "rearWheel__rubber",
+    "rearWheel__sidewall",
+    "rearWheel__steel",
+    "stock_chain__chain",
+    "stock_chain__steel",
+    "stock_exhaust__black",
+    "stock_exhaust__bronze",
+    "stock_exhaust__hose",
+    "stock_exhaust__iron",
+    "stock_exhaust__stainless",
+    "stock_exhaust__steel",
+    "stock_exhaust__weld",
+    "stock_exhaust__zinc",
+    "stock_frontDisc__anodised",
+    "stock_frontDisc__dark_steel",
+    "stock_frontDisc__disc",
+    "stock_frontDisc__machined",
+    "stock_frontFender__dark_steel",
+    "stock_frontFender__fairing",
+    "stock_frontFender__lettering",
+    "stock_frontFender__satin",
+    "stock_frontSignal__hose",
+    "stock_frontSignal__lens",
+    "stock_frontSignal__reflector",
+    "stock_frontSignal__satin",
+    "stock_frontSignal__trim",
+    "stock_grip__grip",
+    "stock_grip__satin",
+    "stock_handlebar__anodised",
+    "stock_handlebar__dark_steel",
+    "stock_levers__left__black",
+    "stock_levers__left__dark_steel",
+    "stock_levers__left__hose",
+    "stock_levers__left__titan",
+    "stock_levers__left__zinc",
+    "stock_levers__right__black",
+    "stock_levers__right__casting",
+    "stock_levers__right__dark_steel",
+    "stock_levers__right__hose",
+    "stock_levers__right__machined",
+    "stock_levers__right__oil",
+    "stock_levers__right__plastic",
+    "stock_levers__right__smoke",
+    "stock_levers__right__titan",
+    "stock_levers__right__zinc",
+    "stock_mirror__hose",
+    "stock_mirror__mirror",
+    "stock_mirror__satin",
+    "stock_passengerPegs__frame",
+    "stock_passengerPegs__silver",
+    "stock_passengerPegs__steel",
+    "stock_passengerPegs__zinc",
+    "stock_passengerSeat__alloy",
+    "stock_passengerSeat__black",
+    "stock_passengerSeat__saddle",
+    "stock_passengerSeat__trim",
+    "stock_plate__black",
+    "stock_plate__dark_steel",
+    "stock_plate__lens",
+    "stock_plate__plastic",
+    "stock_plate__reflex",
+    "stock_plate__trim",
+    "stock_rearDisc__alloy",
+    "stock_rearDisc__casting",
+    "stock_rearDisc__cover",
+    "stock_rearDisc__dark_steel",
+    "stock_rearDisc__disc",
+    "stock_rearDisc__hose",
+    "stock_rearDisc__satin",
+    "stock_rearDisc__steel",
+    "stock_rearDisc__trim",
+    "stock_rearDisc__zinc",
+    "stock_rearFender__black",
+    "stock_rearFender__dark_steel",
+    "stock_rearFender__frame",
+    "stock_rearFender__trim",
+    "stock_rearSignal__hose",
+    "stock_rearSignal__lens",
+    "stock_rearSignal__reflector",
+    "stock_rearSignal__satin",
+    "stock_riderPegs__alloy",
+    "stock_riderPegs__anodised",
+    "stock_riderPegs__dark_steel",
+    "stock_riderPegs__frame",
+    "stock_riderPegs__grip",
+    "stock_riderPegs__hose",
+    "stock_riderPegs__machined",
+    "stock_riderPegs__satin",
+    "stock_riderPegs__steel",
+    "stock_riderPegs__zinc",
+    "stock_seat__rubber",
+    "stock_seat__saddle",
+    "stock_seat__satin",
+    "stock_seat__steel",
+    "stock_seat__trim",
+    "stock_tailLight__black",
+    "stock_tailLight__core",
+    "stock_tailLight__dark_steel",
+    "stock_tailLight__lens",
+    "stock_tailLight__reflector",
+    "stock_tailLight__satin",
+    "stock_tailLight__stop",
+    "swingarm__alloy",
+    "swingarm__anodised",
+    "swingarm__black",
+    "swingarm__casting",
+    "swingarm__frame",
+    "swingarm__steel",
+    "swingarm__trim",
+    "swingarm__zinc",
+    "tail__dark_steel",
+    "tail__graphite",
+    "tail__hose",
+    "tail__satin",
+    "tail__steel",
+    "tail__trim",
+    "tank__alloy",
+    "tank__black",
+    "tank__chrome",
+    "tank__core",
+    "tank__dark_steel",
+    "tank__fairing",
+    "tank__graphite",
+    "tank__model_print",
+    "tank__plastic",
+    "tank__steel",
+    "tank__stripe",
+    "tank__trim"
+   ]
+  },
+  "MT09_2024_WEB_MOBILE.glb": {
+   "bytes": 3852296,
+   "triangles": 117543,
+   "nodes": 202,
+   "materials": [
+    "alloy",
+    "anodised",
+    "black",
+    "casting",
+    "core",
+    "cover",
+    "dark_steel",
+    "frame",
+    "hose",
+    "iron",
+    "oil",
+    "plastic",
+    "satin",
+    "steel",
+    "trim",
+    "zinc",
+    "lcd",
+    "print",
+    "red",
+    "titan",
+    "machined",
+    "silver",
+    "amber",
+    "chrome",
+    "rim",
+    "rubber",
+    "sidewall",
+    "cowl",
+    "led",
+    "lens",
+    "optic",
+    "ink",
+    "chain",
+    "bronze",
+    "stainless",
+    "weld",
+    "disc",
+    "fairing",
+    "lettering",
+    "reflector",
+    "grip",
+    "smoke",
+    "mirror",
+    "saddle",
+    "stop",
+    "graphite",
+    "model_print",
+    "stripe"
+   ],
+   "node_names": [
+    "chassis__alloy",
+    "chassis__anodised",
+    "chassis__black",
+    "chassis__casting",
+    "chassis__core",
+    "chassis__cover",
+    "chassis__dark_steel",
+    "chassis__frame",
+    "chassis__hose",
+    "chassis__iron",
+    "chassis__oil",
+    "chassis__plastic",
+    "chassis__satin",
+    "chassis__steel",
+    "chassis__trim",
+    "chassis__zinc",
+    "controls__alloy",
+    "controls__black",
+    "controls__casting",
+    "controls__dark_steel",
+    "controls__hose",
+    "controls__lcd",
+    "controls__plastic",
+    "controls__print",
+    "controls__red",
+    "controls__satin",
+    "controls__titan",
+    "cp3__alloy",
+    "cp3__casting",
+    "cp3__cover",
+    "cp3__dark_steel",
+    "cp3__hose",
+    "cp3__machined",
+    "cp3__oil",
+    "cp3__satin",
+    "cp3__silver",
+    "cp3__steel",
+    "cp3__trim",
+    "cp3__zinc",
+    "fork__amber",
+    "fork__anodised",
+    "fork__chrome",
+    "fork__cover",
+    "fork__dark_steel",
+    "fork__hose",
+    "fork__iron",
+    "fork__machined",
+    "fork__satin",
+    "fork__steel",
+    "fork__trim",
+    "fork__zinc",
+    "frontAxle__machined",
+    "frontAxle__steel",
+    "frontWheel__black",
+    "frontWheel__dark_steel",
+    "frontWheel__machined",
+    "frontWheel__rim",
+    "frontWheel__rubber",
+    "frontWheel__sidewall",
+    "head__black",
+    "head__cowl",
+    "head__dark_steel",
+    "head__led",
+    "head__lens",
+    "head__optic",
+    "head__plastic",
+    "head__satin",
+    "head__trim",
+    "rearAxle__machined",
+    "rearAxle__zinc",
+    "rearWheel__black",
+    "rearWheel__dark_steel",
+    "rearWheel__ink",
+    "rearWheel__machined",
+    "rearWheel__rim",
+    "rearWheel__rubber",
+    "rearWheel__sidewall",
+    "rearWheel__steel",
+    "stock_chain__chain",
+    "stock_chain__steel",
+    "stock_exhaust__black",
+    "stock_exhaust__bronze",
+    "stock_exhaust__hose",
+    "stock_exhaust__iron",
+    "stock_exhaust__stainless",
+    "stock_exhaust__steel",
+    "stock_exhaust__weld",
+    "stock_exhaust__zinc",
+    "stock_frontDisc__anodised",
+    "stock_frontDisc__dark_steel",
+    "stock_frontDisc__disc",
+    "stock_frontDisc__machined",
+    "stock_frontFender__dark_steel",
+    "stock_frontFender__fairing",
+    "stock_frontFender__lettering",
+    "stock_frontFender__satin",
+    "stock_frontSignal__hose",
+    "stock_frontSignal__lens",
+    "stock_frontSignal__reflector",
+    "stock_frontSignal__satin",
+    "stock_frontSignal__trim",
+    "stock_grip__grip",
+    "stock_grip__satin",
+    "stock_handlebar__anodised",
+    "stock_handlebar__dark_steel",
+    "stock_levers__left__black",
+    "stock_levers__left__dark_steel",
+    "stock_levers__left__hose",
+    "stock_levers__left__titan",
+    "stock_levers__left__zinc",
+    "stock_levers__right__black",
+    "stock_levers__right__casting",
+    "stock_levers__right__dark_steel",
+    "stock_levers__right__hose",
+    "stock_levers__right__machined",
+    "stock_levers__right__oil",
+    "stock_levers__right__plastic",
+    "stock_levers__right__smoke",
+    "stock_levers__right__titan",
+    "stock_levers__right__zinc",
+    "stock_mirror__hose",
+    "stock_mirror__mirror",
+    "stock_mirror__satin",
+    "stock_passengerPegs__frame",
+    "stock_passengerPegs__silver",
+    "stock_passengerPegs__steel",
+    "stock_passengerPegs__zinc",
+    "stock_passengerSeat__alloy",
+    "stock_passengerSeat__black",
+    "stock_passengerSeat__saddle",
+    "stock_passengerSeat__trim",
+    "stock_plate__black",
+    "stock_plate__dark_steel",
+    "stock_plate__lens",
+    "stock_plate__plastic",
+    "stock_plate__trim",
+    "stock_rearDisc__alloy",
+    "stock_rearDisc__casting",
+    "stock_rearDisc__cover",
+    "stock_rearDisc__dark_steel",
+    "stock_rearDisc__disc",
+    "stock_rearDisc__hose",
+    "stock_rearDisc__satin",
+    "stock_rearDisc__steel",
+    "stock_rearDisc__trim",
+    "stock_rearDisc__zinc",
+    "stock_rearFender__black",
+    "stock_rearFender__dark_steel",
+    "stock_rearFender__frame",
+    "stock_rearFender__trim",
+    "stock_rearSignal__hose",
+    "stock_rearSignal__lens",
+    "stock_rearSignal__reflector",
+    "stock_rearSignal__satin",
+    "stock_riderPegs__alloy",
+    "stock_riderPegs__anodised",
+    "stock_riderPegs__dark_steel",
+    "stock_riderPegs__frame",
+    "stock_riderPegs__grip",
+    "stock_riderPegs__hose",
+    "stock_riderPegs__machined",
+    "stock_riderPegs__satin",
+    "stock_riderPegs__steel",
+    "stock_riderPegs__zinc",
+    "stock_seat__rubber",
+    "stock_seat__saddle",
+    "stock_seat__satin",
+    "stock_seat__steel",
+    "stock_seat__trim",
+    "stock_tailLight__black",
+    "stock_tailLight__core",
+    "stock_tailLight__dark_steel",
+    "stock_tailLight__lens",
+    "stock_tailLight__reflector",
+    "stock_tailLight__satin",
+    "stock_tailLight__stop",
+    "swingarm__alloy",
+    "swingarm__anodised",
+    "swingarm__black",
+    "swingarm__casting",
+    "swingarm__frame",
+    "swingarm__steel",
+    "swingarm__trim",
+    "swingarm__zinc",
+    "tail__dark_steel",
+    "tail__graphite",
+    "tail__hose",
+    "tail__satin",
+    "tail__steel",
+    "tail__trim",
+    "tank__alloy",
+    "tank__black",
+    "tank__chrome",
+    "tank__core",
+    "tank__dark_steel",
+    "tank__fairing",
+    "tank__graphite",
+    "tank__model_print",
+    "tank__plastic",
+    "tank__steel",
+    "tank__stripe",
+    "tank__trim"
+   ]
+  },
+  "MT09_2024_WEB_ULTRA.glb": {
+   "bytes": 20996144,
+   "triangles": 731156,
+   "nodes": 212,
+   "materials": [
+    "alloy",
+    "anodised",
+    "black",
+    "casting",
+    "core",
+    "cover",
+    "dark_steel",
+    "frame",
+    "hose",
+    "iron",
+    "oil",
+    "plastic",
+    "satin",
+    "steel",
+    "trim",
+    "zinc",
+    "lcd",
+    "print",
+    "red",
+    "titan",
+    "machined",
+    "silver",
+    "amber",
+    "chrome",
+    "rim",
+    "rubber",
+    "sidewall",
+    "cowl",
+    "led",
+    "lens",
+    "optic",
+    "ink",
+    "chain",
+    "bronze",
+    "stainless",
+    "weld",
+    "disc",
+    "fairing",
+    "lettering",
+    "reflector",
+    "grip",
+    "smoke",
+    "mirror",
+    "saddle",
+    "stitch",
+    "reflex",
+    "led_red",
+    "stop",
+    "graphite",
+    "model_print",
+    "stripe"
+   ],
+   "node_names": [
+    "chassis__alloy",
+    "chassis__anodised",
+    "chassis__black",
+    "chassis__casting",
+    "chassis__core",
+    "chassis__cover",
+    "chassis__dark_steel",
+    "chassis__frame",
+    "chassis__hose",
+    "chassis__iron",
+    "chassis__oil",
+    "chassis__plastic",
+    "chassis__satin",
+    "chassis__steel",
+    "chassis__trim",
+    "chassis__zinc",
+    "controls__alloy",
+    "controls__black",
+    "controls__casting",
+    "controls__dark_steel",
+    "controls__hose",
+    "controls__lcd",
+    "controls__plastic",
+    "controls__print",
+    "controls__red",
+    "controls__satin",
+    "controls__titan",
+    "controls__zinc",
+    "cp3__alloy",
+    "cp3__casting",
+    "cp3__cover",
+    "cp3__dark_steel",
+    "cp3__hose",
+    "cp3__machined",
+    "cp3__oil",
+    "cp3__satin",
+    "cp3__silver",
+    "cp3__steel",
+    "cp3__trim",
+    "cp3__zinc",
+    "fork__amber",
+    "fork__anodised",
+    "fork__chrome",
+    "fork__cover",
+    "fork__dark_steel",
+    "fork__hose",
+    "fork__iron",
+    "fork__machined",
+    "fork__satin",
+    "fork__steel",
+    "fork__trim",
+    "fork__zinc",
+    "frontAxle__machined",
+    "frontAxle__steel",
+    "frontWheel__black",
+    "frontWheel__dark_steel",
+    "frontWheel__machined",
+    "frontWheel__rim",
+    "frontWheel__rubber",
+    "frontWheel__sidewall",
+    "head__black",
+    "head__cowl",
+    "head__dark_steel",
+    "head__led",
+    "head__lens",
+    "head__optic",
+    "head__plastic",
+    "head__satin",
+    "head__trim",
+    "rearAxle__machined",
+    "rearAxle__zinc",
+    "rearWheel__black",
+    "rearWheel__dark_steel",
+    "rearWheel__ink",
+    "rearWheel__machined",
+    "rearWheel__rim",
+    "rearWheel__rubber",
+    "rearWheel__sidewall",
+    "rearWheel__steel",
+    "stock_chain__chain",
+    "stock_chain__steel",
+    "stock_exhaust__black",
+    "stock_exhaust__bronze",
+    "stock_exhaust__hose",
+    "stock_exhaust__iron",
+    "stock_exhaust__stainless",
+    "stock_exhaust__steel",
+    "stock_exhaust__weld",
+    "stock_exhaust__zinc",
+    "stock_frontDisc__anodised",
+    "stock_frontDisc__dark_steel",
+    "stock_frontDisc__disc",
+    "stock_frontDisc__machined",
+    "stock_frontFender__dark_steel",
+    "stock_frontFender__fairing",
+    "stock_frontFender__lettering",
+    "stock_frontFender__satin",
+    "stock_frontSignal__core",
+    "stock_frontSignal__hose",
+    "stock_frontSignal__lens",
+    "stock_frontSignal__reflector",
+    "stock_frontSignal__satin",
+    "stock_frontSignal__trim",
+    "stock_grip__grip",
+    "stock_grip__satin",
+    "stock_handlebar__anodised",
+    "stock_handlebar__dark_steel",
+    "stock_handlebar__machined",
+    "stock_levers__left__black",
+    "stock_levers__left__dark_steel",
+    "stock_levers__left__hose",
+    "stock_levers__left__titan",
+    "stock_levers__left__zinc",
+    "stock_levers__right__black",
+    "stock_levers__right__casting",
+    "stock_levers__right__dark_steel",
+    "stock_levers__right__hose",
+    "stock_levers__right__machined",
+    "stock_levers__right__oil",
+    "stock_levers__right__plastic",
+    "stock_levers__right__smoke",
+    "stock_levers__right__titan",
+    "stock_levers__right__zinc",
+    "stock_mirror__hose",
+    "stock_mirror__mirror",
+    "stock_mirror__satin",
+    "stock_passengerPegs__frame",
+    "stock_passengerPegs__silver",
+    "stock_passengerPegs__steel",
+    "stock_passengerPegs__zinc",
+    "stock_passengerSeat__alloy",
+    "stock_passengerSeat__black",
+    "stock_passengerSeat__saddle",
+    "stock_passengerSeat__stitch",
+    "stock_passengerSeat__trim",
+    "stock_plate__black",
+    "stock_plate__dark_steel",
+    "stock_plate__led",
+    "stock_plate__lens",
+    "stock_plate__plastic",
+    "stock_plate__reflex",
+    "stock_plate__trim",
+    "stock_rearDisc__alloy",
+    "stock_rearDisc__casting",
+    "stock_rearDisc__cover",
+    "stock_rearDisc__dark_steel",
+    "stock_rearDisc__disc",
+    "stock_rearDisc__hose",
+    "stock_rearDisc__iron",
+    "stock_rearDisc__steel",
+    "stock_rearDisc__trim",
+    "stock_rearDisc__zinc",
+    "stock_rearFender__black",
+    "stock_rearFender__dark_steel",
+    "stock_rearFender__frame",
+    "stock_rearFender__trim",
+    "stock_rearSignal__core",
+    "stock_rearSignal__dark_steel",
+    "stock_rearSignal__hose",
+    "stock_rearSignal__lens",
+    "stock_rearSignal__reflector",
+    "stock_rearSignal__satin",
+    "stock_riderPegs__alloy",
+    "stock_riderPegs__anodised",
+    "stock_riderPegs__dark_steel",
+    "stock_riderPegs__frame",
+    "stock_riderPegs__grip",
+    "stock_riderPegs__hose",
+    "stock_riderPegs__machined",
+    "stock_riderPegs__satin",
+    "stock_riderPegs__steel",
+    "stock_riderPegs__zinc",
+    "stock_seat__rubber",
+    "stock_seat__saddle",
+    "stock_seat__satin",
+    "stock_seat__steel",
+    "stock_seat__trim",
+    "stock_tailLight__black",
+    "stock_tailLight__core",
+    "stock_tailLight__dark_steel",
+    "stock_tailLight__led_red",
+    "stock_tailLight__lens",
+    "stock_tailLight__reflector",
+    "stock_tailLight__satin",
+    "stock_tailLight__stop",
+    "swingarm__alloy",
+    "swingarm__anodised",
+    "swingarm__black",
+    "swingarm__casting",
+    "swingarm__frame",
+    "swingarm__hose",
+    "swingarm__steel",
+    "swingarm__trim",
+    "swingarm__zinc",
+    "tail__dark_steel",
+    "tail__graphite",
+    "tail__hose",
+    "tail__satin",
+    "tail__steel",
+    "tail__trim",
+    "tank__alloy",
+    "tank__black",
+    "tank__chrome",
+    "tank__core",
+    "tank__dark_steel",
+    "tank__fairing",
+    "tank__graphite",
+    "tank__model_print",
+    "tank__plastic",
+    "tank__steel",
+    "tank__stripe",
+    "tank__trim"
+   ]
+  }
+ },
+ "triangles_by_module": {
+  "bodywork": 486345,
+  "brakes": 368426,
+  "chassis": 474673,
+  "cockpit": 391034,
+  "cooling": 157678,
+  "engine": 816471,
+  "exhaust": 269960,
+  "lighting": 306471,
+  "suspension": 466609,
+  "tail": 440769,
+  "wheels": 747385
+ },
+ "scan_distance_mm": {
+  "columns": [
+   "median",
+   "p75",
+   "p90",
+   "p95",
+   "share<3mm",
+   "share<5mm",
+   "points"
+  ],
+  "all": [
+   3.55,
+   7.34,
+   11.62,
+   14.28,
+   0.448,
+   0.612
+  ],
+  "bodywork": [
+   3.86,
+   8.33,
+   15.35,
+   19.69,
+   0.419,
+   0.59,
+   8079
+  ],
+  "brakes": [
+   1.93,
+   4.47,
+   8.22,
+   11.81,
+   0.643,
+   0.782,
+   2776
+  ],
+  "chassis": [
+   3.69,
+   6.69,
+   11.02,
+   14.89,
+   0.419,
+   0.622,
+   6077
+  ],
+  "cockpit": [
+   4.68,
+   8.62,
+   12.5,
+   14.51,
+   0.362,
+   0.524,
+   17152
+  ],
+  "cooling": [
+   2.68,
+   6.32,
+   9.64,
+   12.82,
+   0.534,
+   0.677,
+   1565
+  ],
+  "engine": [
+   3.75,
+   7.07,
+   12.12,
+   16.23,
+   0.426,
+   0.611,
+   2164
+  ],
+  "exhaust": [
+   5.37,
+   9.55,
+   14.02,
+   16.66,
+   0.296,
+   0.473,
+   5027
+  ],
+  "lighting": [
+   4.4,
+   9.81,
+   15.32,
+   18.16,
+   0.397,
+   0.533,
+   3053
+  ],
+  "none": [
+   60.0,
+   60.0,
+   60.0,
+   60.0,
+   0.0,
+   0.0,
+   14
+  ],
+  "suspension": [
+   3.38,
+   6.97,
+   10.4,
+   12.25,
+   0.469,
+   0.623,
+   7858
+  ],
+  "tail": [
+   4.08,
+   7.97,
+   11.64,
+   13.97,
+   0.403,
+   0.568,
+   11741
+  ],
+  "wheels": [
+   2.51,
+   5.68,
+   9.55,
+   11.71,
+   0.553,
+   0.711,
+   24494
+  ]
+ },
+ "checks": [
+  {
+   "check": "length mm (without plate)",
+   "status": "ok",
+   "value": 2084.2,
+   "limit": "2090 ±25",
+   "note": "official length; the Yamaha render shows no number plate"
+  },
+  {
+   "check": "width at the handlebar mm",
+   "status": "ok",
+   "value": 831.3,
+   "limit": "820 ±15"
+  },
+  {
+   "check": "mirror height / width mm",
+   "status": "ok",
+   "value": [
+    1297.0,
+    870.9
+   ],
+   "limit": null,
+   "note": "official height 1145 mm is measured without mirrors"
+  },
+  {
+   "check": "height without mirrors mm",
+   "status": "ok",
+   "value": 1147.3,
+   "limit": "1145 ±25"
+  },
+  {
+   "check": "lowest point mm",
+   "status": "ok",
+   "value": 0.0,
+   "limit": "0 ±3"
+  },
+  {
+   "check": "rearWheel: axle x,y, radius, width mm",
+   "status": "ok",
+   "value": [
+    -715.0,
+    315.0,
+    315.0,
+    183.8
+   ],
+   "limit": "-715, 315"
+  },
+  {
+   "check": "frontWheel: axle x,y, radius, width mm",
+   "status": "ok",
+   "value": [
+    715.0,
+    300.0,
+    300.0,
+    119.9
+   ],
+   "limit": "715, 300"
+  },
+  {
+   "check": "wheelbase mm",
+   "status": "ok",
+   "value": 1430.0,
+   "limit": "1430 ±1.5"
+  },
+  {
+   "check": "seat height mm (lowest top of the rider seat, |z| < 40)",
+   "status": "review",
+   "value": 807.7,
+   "limit": "825 ±15",
+   "note": "approximate: lowest point of the seat top between 30 % and 80 % of its length"
+  },
+  {
+   "check": "ground clearance mm",
+   "status": "ok",
+   "value": [
+    141.1,
+    "exhaust.weld.ring_a1.web"
+   ],
+   "limit": "140 ±15",
+   "note": "lowest part outside the wheels, discs and the side stand"
+  },
+  {
+   "check": "stock_frontDisc: disc diameter mm",
+   "status": "ok",
+   "value": 298.0,
+   "limit": "298 ±2"
+  },
+  {
+   "check": "stock_rearDisc: disc diameter mm",
+   "status": "ok",
+   "value": 245.0,
+   "limit": "245 ±2"
+  },
+  {
+   "check": "fork: caster angle deg / stanchion diameter mm",
+   "status": "ok",
+   "value": [
+    24.68,
+    41.0,
+    "suspension.fork.stanchion_L"
+   ],
+   "limit": "24.7 ±1 / 41 ±1.5",
+   "note": "axis by PCA of the stanchion vertices"
+  },
+  {
+   "check": "closed parts with inverted normals",
+   "status": "ok",
+   "value": 0,
+   "limit": null
+  },
+  {
+   "check": "parts with inconsistent face winding",
+   "status": "review",
+   "value": [
+    "bodywork.fender.shell",
+    "chassis.rider_peg_L",
+    "chassis.rider_peg_R",
+    "cockpit.switch_left",
+    "engine.oil_cooler_cover",
+    "exhaust.cover.louvre",
+    "exhaust.cover.louvre.L",
+    "suspension.fork.lower_clamp"
+   ],
+   "limit": null
+  },
+  {
+   "check": "visible parts that face inward",
+   "status": "ok",
+   "value": 0,
+   "limit": 0,
+   "note": "share of the visible points; thin sheets seen from both sides (radiator fins) are allowed"
+  },
+  {
+   "check": "parts with open edges",
+   "status": "review",
+   "value": {
+    "count": 263,
+    "largest": {
+     "cooling.radiator.fins": 26944,
+     "exhaust.catalyst": 256,
+     "exhaust.cover.louvre": 184,
+     "exhaust.cover.louvre.L": 184,
+     "bodywork.fender.yamaha": 176,
+     "chassis.rider_peg_L": 130,
+     "chassis.rider_peg_R": 130,
+     "bodywork.tank.wing_print": 99,
+     "bodywork.tank.wing_print.L": 99,
+     "wheels.rear.decalL": 95,
+     "wheels.rear.decalR": 95,
+     "engine.pickup_logo": 93,
+     "suspension.fork.lower_clamp": 77,
+     "exhaust.header_1": 64,
+     "exhaust.header_2": 64,
+     "exhaust.header_3": 64,
+     "bodywork.fender.bolt0": 48,
+     "bodywork.fender.bolt0.L": 48,
+     "bodywork.fender.bolt1": 48,
+     "bodywork.fender.bolt1.L": 48,
+     "bodywork.tank.cap_screw0": 48,
+     "bodywork.tank.cap_screw1": 48,
+     "bodywork.tank.cap_screw2": 48,
+     "bodywork.tank.cap_screw3": 48,
+     "bodywork.tank.cap_screw4": 48
+    }
+   },
+   "limit": null,
+   "note": "decals excluded; open rims hidden inside neighbouring parts are acceptable"
+  },
+  {
+   "check": "duplicate parts",
+   "status": "ok",
+   "value": 0,
+   "limit": null
+  },
+  {
+   "check": "degenerate triangles (area < 0.001 mm2 or edge < 0.0001 mm)",
+   "status": "review",
+   "value": {
+    "count": 1016,
+    "parts": {
+     "wheels.rear.decalL": 388,
+     "wheels.rear.decalR": 209,
+     "bodywork.tank.stripe.L": 45,
+     "lighting.drl_lens.left": 37,
+     "chassis.rider_peg_R": 25,
+     "lighting.drl_lens.right": 21,
+     "bodywork.tank.stripe": 13,
+     "lighting.projector_brows": 13,
+     "tail.signal_l.body": 11,
+     "chassis.frame_L": 10,
+     "chassis.frame_R": 10,
+     "lighting.projector_module": 10,
+     "bodywork.tank.grille_mesh": 9,
+     "exhaust.catalyst": 9,
+     "chassis.subframe": 8,
+     "cockpit.tft_housing": 8,
+     "bodywork.fender.shell": 7,
+     "cockpit.switch_left": 7,
+     "cockpit.switch_right": 7,
+     "brakes.rear_caliper.bracket": 6,
+     "cockpit.switch_left_glyph.0": 6,
+     "engine.alternator_cover": 6,
+     "engine.pickup_cover": 6,
+     "suspension.guard.chain_upper_rear": 6,
+     "engine.sprocket_cover": 5
+    }
+   },
+   "limit": null
+  },
+  {
+   "check": "objects with non-unit scale",
+   "status": "ok",
+   "value": 0,
+   "limit": null,
+   "note": "0 mirrored objects with |det| = 1 (allowed)"
+  },
+  {
+   "check": "missing textures",
+   "status": "ok",
+   "value": 0,
+   "limit": null
+  },
+  {
+   "check": "floating components (gap > 1.6 mm)",
+   "status": "ok",
+   "value": {
+    "count": 0,
+    "groups": []
+   },
+   "limit": null
+  },
+  {
+   "check": "visible floating components",
+   "status": "ok",
+   "value": {
+    "count": 0,
+    "groups": []
+   },
+   "limit": null,
+   "note": "seen from at least one of 36 turntable or 12 high configurator cameras"
+  },
+  {
+   "check": "z-fighting: coincident parallel faces of different parts",
+   "status": "ok",
+   "value": 0,
+   "limit": null,
+   "note": "< 0.04 mm apart, the quantisation step of the web file"
+  },
+  {
+   "check": "interpenetration between modules > 4 mm",
+   "status": "ok",
+   "value": {
+    "count": 0,
+    "list": []
+   },
+   "limit": null,
+   "note": "all hits; intended joints listed in data/intended_overlaps.json"
+  },
+  {
+   "check": "unintended interpenetrations > 4 mm",
+   "status": "ok",
+   "value": {
+    "count": 0,
+    "visible": 0,
+    "list": []
+   },
+   "limit": null
+  },
+  {
+   "check": "unintended visible interpenetrations > 4 mm",
+   "status": "ok",
+   "value": {
+    "count": 0,
+    "list": []
+   },
+   "limit": null
+  },
+  {
+   "check": "tank symmetry mm (95 %, visible surface)",
+   "status": "ok",
+   "value": 0.02,
+   "limit": 1.5,
+   "note": "6179 visible sample points"
+  },
+  {
+   "check": "materials known to SPEC",
+   "status": "ok",
+   "value": "all",
+   "limit": null
+  },
+  {
+   "check": "web groups present",
+   "status": "ok",
+   "value": "all",
+   "limit": null
+  },
+  {
+   "check": "unexpected groups",
+   "status": "ok",
+   "value": "none",
+   "limit": null
+  },
+  {
+   "check": "master triangles",
+   "status": "ok",
+   "value": 4925821,
+   "limit": 8000000.0
+  },
+  {
+   "check": "master file MB",
+   "status": "ok",
+   "value": 150.4,
+   "limit": null
+  },
+  {
+   "check": "mount points next to the bike",
+   "status": "ok",
+   "value": "all",
+   "limit": "12 mm unless stated"
+  },
+  {
+   "check": "mount points next to their named part",
+   "status": "ok",
+   "value": "all",
+   "limit": "15 mm unless stated"
+  },
+  {
+   "check": "stereo cloud to model: median mm",
+   "status": "review",
+   "value": [
+    3.55,
+    7.34,
+    11.62,
+    14.28,
+    0.448,
+    0.612
+   ],
+   "limit": "3"
+  },
+  {
+   "check": "MT09_2024_WEB.glb: size",
+   "status": "ok",
+   "value": 8311968,
+   "limit": "15 MB main file"
+  },
+  {
+   "check": "MT09_2024_WEB.glb: triangles / draw calls",
+   "status": "ok",
+   "value": [
+    273159,
+    203
+   ],
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB.glb: unique node names",
+   "status": "ok",
+   "value": 203,
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB.glb: website groups",
+   "status": "ok",
+   "value": "all present",
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB.glb: required groups",
+   "status": "ok",
+   "value": "all present",
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB.glb: extensions known to the local GLTFLoader",
+   "status": "ok",
+   "value": [
+    "EXT_texture_webp",
+    "KHR_materials_clearcoat",
+    "KHR_materials_specular",
+    "KHR_mesh_quantization",
+    "KHR_texture_transform"
+   ],
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB.glb: bounds m (x fwd, y up, z right)",
+   "status": "ok",
+   "value": [
+    [
+     -1.069,
+     -0.0,
+     -0.435
+    ],
+    [
+     1.015,
+     1.297,
+     0.436
+    ]
+   ],
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB.glb: degenerate normals",
+   "status": "ok",
+   "value": 0,
+   "limit": 50
+  },
+  {
+   "check": "MT09_2024_WEB_MOBILE.glb: size",
+   "status": "ok",
+   "value": 3852296,
+   "limit": "15 MB main file"
+  },
+  {
+   "check": "MT09_2024_WEB_MOBILE.glb: triangles / draw calls",
+   "status": "ok",
+   "value": [
+    117543,
+    202
+   ],
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_MOBILE.glb: unique node names",
+   "status": "ok",
+   "value": 202,
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_MOBILE.glb: website groups",
+   "status": "ok",
+   "value": "all present",
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_MOBILE.glb: required groups",
+   "status": "ok",
+   "value": "all present",
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_MOBILE.glb: extensions known to the local GLTFLoader",
+   "status": "ok",
+   "value": [
+    "EXT_texture_webp",
+    "KHR_materials_clearcoat",
+    "KHR_materials_specular",
+    "KHR_mesh_quantization",
+    "KHR_texture_transform"
+   ],
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_MOBILE.glb: bounds m (x fwd, y up, z right)",
+   "status": "ok",
+   "value": [
+    [
+     -1.069,
+     -0.001,
+     -0.436
+    ],
+    [
+     1.015,
+     1.297,
+     0.437
+    ]
+   ],
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_MOBILE.glb: degenerate normals",
+   "status": "ok",
+   "value": 0,
+   "limit": 50
+  },
+  {
+   "check": "MT09_2024_WEB_ULTRA.glb: size",
+   "status": "review",
+   "value": 20996144,
+   "limit": "15 MB main file"
+  },
+  {
+   "check": "MT09_2024_WEB_ULTRA.glb: triangles / draw calls",
+   "status": "ok",
+   "value": [
+    731156,
+    212
+   ],
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_ULTRA.glb: unique node names",
+   "status": "ok",
+   "value": 212,
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_ULTRA.glb: website groups",
+   "status": "ok",
+   "value": "all present",
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_ULTRA.glb: required groups",
+   "status": "ok",
+   "value": "all present",
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_ULTRA.glb: extensions known to the local GLTFLoader",
+   "status": "ok",
+   "value": [
+    "EXT_texture_webp",
+    "KHR_materials_clearcoat",
+    "KHR_materials_specular",
+    "KHR_mesh_quantization",
+    "KHR_texture_transform"
+   ],
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_ULTRA.glb: bounds m (x fwd, y up, z right)",
+   "status": "ok",
+   "value": [
+    [
+     -1.069,
+     0.0,
+     -0.435
+    ],
+    [
+     1.015,
+     1.297,
+     0.436
+    ]
+   ],
+   "limit": null
+  },
+  {
+   "check": "MT09_2024_WEB_ULTRA.glb: degenerate normals",
+   "status": "ok",
+   "value": 0,
+   "limit": 50
+  }
+ ],
+ "summary": {
+  "ok": 54,
+  "review": 6
+ },
+ "silhouettes": [
+  {
+   "frame": 1,
+   "iou": 0.9661,
+   "mean_mm": 7.44,
+   "p95_mm": 42.0,
+   "max_mm": 168.5
+  },
+  {
+   "frame": 2,
+   "iou": 0.9638,
+   "mean_mm": 7.84,
+   "p95_mm": 44.7,
+   "max_mm": 108.5
+  },
+  {
+   "frame": 3,
+   "iou": 0.9625,
+   "mean_mm": 7.79,
+   "p95_mm": 43.9,
+   "max_mm": 154.7
+  },
+  {
+   "frame": 4,
+   "iou": 0.9609,
+   "mean_mm": 7.32,
+   "p95_mm": 44.3,
+   "max_mm": 137.3
+  },
+  {
+   "frame": 5,
+   "iou": 0.9581,
+   "mean_mm": 6.77,
+   "p95_mm": 43.6,
+   "max_mm": 123.2
+  },
+  {
+   "frame": 6,
+   "iou": 0.9632,
+   "mean_mm": 6.87,
+   "p95_mm": 43.0,
+   "max_mm": 142.0
+  },
+  {
+   "frame": 7,
+   "iou": 0.964,
+   "mean_mm": 7.62,
+   "p95_mm": 47.6,
+   "max_mm": 146.8
+  },
+  {
+   "frame": 8,
+   "iou": 0.9652,
+   "mean_mm": 7.66,
+   "p95_mm": 43.9,
+   "max_mm": 148.3
+  },
+  {
+   "frame": 9,
+   "iou": 0.9672,
+   "mean_mm": 7.62,
+   "p95_mm": 41.4,
+   "max_mm": 259.2
+  },
+  {
+   "frame": 10,
+   "iou": 0.9665,
+   "mean_mm": 6.6,
+   "p95_mm": 33.5,
+   "max_mm": 168.9
+  },
+  {
+   "frame": 11,
+   "iou": 0.9651,
+   "mean_mm": 5.59,
+   "p95_mm": 26.4,
+   "max_mm": 189.5
+  },
+  {
+   "frame": 12,
+   "iou": 0.9661,
+   "mean_mm": 5.93,
+   "p95_mm": 29.1,
+   "max_mm": 153.5
+  },
+  {
+   "frame": 13,
+   "iou": 0.9478,
+   "mean_mm": 5.34,
+   "p95_mm": 23.8,
+   "max_mm": 74.0
+  },
+  {
+   "frame": 14,
+   "iou": 0.9342,
+   "mean_mm": 5.53,
+   "p95_mm": 23.6,
+   "max_mm": 82.7
+  },
+  {
+   "frame": 15,
+   "iou": 0.9474,
+   "mean_mm": 6.16,
+   "p95_mm": 27.2,
+   "max_mm": 109.6
+  },
+  {
+   "frame": 16,
+   "iou": 0.9601,
+   "mean_mm": 8.19,
+   "p95_mm": 42.6,
+   "max_mm": 155.3
+  },
+  {
+   "frame": 17,
+   "iou": 0.9607,
+   "mean_mm": 8.15,
+   "p95_mm": 37.6,
+   "max_mm": 190.0
+  },
+  {
+   "frame": 18,
+   "iou": 0.9615,
+   "mean_mm": 8.03,
+   "p95_mm": 42.3,
+   "max_mm": 163.0
+  },
+  {
+   "frame": 19,
+   "iou": 0.9622,
+   "mean_mm": 8.09,
+   "p95_mm": 42.7,
+   "max_mm": 204.9
+  },
+  {
+   "frame": 20,
+   "iou": 0.9655,
+   "mean_mm": 6.99,
+   "p95_mm": 41.1,
+   "max_mm": 219.4
+  },
+  {
+   "frame": 21,
+   "iou": 0.9615,
+   "mean_mm": 7.6,
+   "p95_mm": 43.9,
+   "max_mm": 153.5
+  },
+  {
+   "frame": 22,
+   "iou": 0.9626,
+   "mean_mm": 7.43,
+   "p95_mm": 45.9,
+   "max_mm": 147.6
+  },
+  {
+   "frame": 23,
+   "iou": 0.9609,
+   "mean_mm": 6.41,
+   "p95_mm": 37.1,
+   "max_mm": 144.1
+  },
+  {
+   "frame": 24,
+   "iou": 0.965,
+   "mean_mm": 4.98,
+   "p95_mm": 21.3,
+   "max_mm": 135.8
+  },
+  {
+   "frame": 25,
+   "iou": 0.9689,
+   "mean_mm": 6.2,
+   "p95_mm": 29.7,
+   "max_mm": 190.0
+  },
+  {
+   "frame": 26,
+   "iou": 0.9675,
+   "mean_mm": 7.68,
+   "p95_mm": 42.0,
+   "max_mm": 143.3
+  },
+  {
+   "frame": 27,
+   "iou": 0.9683,
+   "mean_mm": 8.17,
+   "p95_mm": 41.3,
+   "max_mm": 237.9
+  },
+  {
+   "frame": 28,
+   "iou": 0.968,
+   "mean_mm": 6.34,
+   "p95_mm": 33.4,
+   "max_mm": 181.2
+  },
+  {
+   "frame": 29,
+   "iou": 0.9666,
+   "mean_mm": 9.65,
+   "p95_mm": 45.9,
+   "max_mm": 192.6
+  },
+  {
+   "frame": 30,
+   "iou": 0.9662,
+   "mean_mm": 5.62,
+   "p95_mm": 27.3,
+   "max_mm": 143.8
+  },
+  {
+   "frame": 31,
+   "iou": 0.9534,
+   "mean_mm": 4.5,
+   "p95_mm": 17.2,
+   "max_mm": 59.0
+  },
+  {
+   "frame": 32,
+   "iou": 0.9437,
+   "mean_mm": 4.3,
+   "p95_mm": 14.8,
+   "max_mm": 54.3
+  },
+  {
+   "frame": 33,
+   "iou": 0.9523,
+   "mean_mm": 4.7,
+   "p95_mm": 18.0,
+   "max_mm": 70.8
+  },
+  {
+   "frame": 34,
+   "iou": 0.9659,
+   "mean_mm": 5.92,
+   "p95_mm": 27.8,
+   "max_mm": 157.5
+  },
+  {
+   "frame": 35,
+   "iou": 0.9658,
+   "mean_mm": 7.29,
+   "p95_mm": 40.1,
+   "max_mm": 176.2
+  },
+  {
+   "frame": 36,
+   "iou": 0.9646,
+   "mean_mm": 5.8,
+   "p95_mm": 30.8,
+   "max_mm": 96.0
+  }
+ ],
+ "silhouette_mean": {
+  "iou": 0.9614,
+  "mean_mm": 6.7811,
+  "p95_mm": 35.5778
+ },
+ "silhouette_error_by_module_mm2": {
+  "columns": [
+   "model_only",
+   "ref_only"
+  ],
+  "note": "area per frame at the bike, mm2; model_only = surplus geometry, ref_only = missing geometry",
+  "modules": {
+   "bodywork": {
+    "total": [
+     31666,
+     38126
+    ],
+    "frames": {
+     "1": [
+      392,
+      889
+     ],
+     "2": [
+      261,
+      1211
+     ],
+     "3": [
+      575,
+      1255
+     ],
+     "4": [
+      958,
+      1394
+     ],
+     "5": [
+      1429,
+      1621
+     ],
+     "6": [
+      2640,
+      1202
+     ],
+     "7": [
+      3459,
+      1246
+     ],
+     "8": [
+      2727,
+      593
+     ],
+     "9": [
+      357,
+      645
+     ],
+     "10": [
+      410,
+      383
+     ],
+     "11": [
+      593,
+      575
+     ],
+     "12": [
+      340,
+      775
+     ],
+     "13": [
+      462,
+      1298
+     ],
+     "14": [
+      662,
+      2143
+     ],
+     "15": [
+      436,
+      871
+     ],
+     "16": [
+      645,
+      523
+     ],
+     "17": [
+      3233,
+      610
+     ],
+     "18": [
+      2954,
+      653
+     ],
+     "19": [
+      2353,
+      871
+     ],
+     "20": [
+      183,
+      897
+     ],
+     "21": [
+      253,
+      1324
+     ],
+     "22": [
+      418,
+      1490
+     ],
+     "23": [
+      514,
+      1751
+     ],
+     "24": [
+      645,
+      1603
+     ],
+     "25": [
+      357,
+      1351
+     ],
+     "26": [
+      166,
+      1246
+     ],
+     "27": [
+      200,
+      871
+     ],
+     "28": [
+      244,
+      610
+     ],
+     "29": [
+      418,
+      653
+     ],
+     "30": [
+      584,
+      462
+     ],
+     "31": [
+      410,
+      1464
+     ],
+     "32": [
+      732,
+      2335
+     ],
+     "33": [
+      366,
+      1507
+     ],
+     "34": [
+      514,
+      514
+     ],
+     "35": [
+      462,
+      741
+     ],
+     "36": [
+      314,
+      549
+     ]
+    }
+   },
+   "brakes": {
+    "total": [
+     39322,
+     95536
+    ],
+    "frames": {
+     "1": [
+      2309,
+      3764
+     ],
+     "2": [
+      1185,
+      5306
+     ],
+     "3": [
+      1385,
+      5812
+     ],
+     "4": [
+      1821,
+      4749
+     ],
+     "5": [
+      1995,
+      5507
+     ],
+     "6": [
+      845,
+      4270
+     ],
+     "7": [
+      105,
+      3555
+     ],
+     "8": [
+      383,
+      2353
+     ],
+     "9": [
+      139,
+      2492
+     ],
+     "10": [
+      392,
+      2039
+     ],
+     "11": [
+      0,
+      741
+     ],
+     "12": [
+      0,
+      35
+     ],
+     "13": [
+      0,
+      35
+     ],
+     "15": [
+      9,
+      305
+     ],
+     "16": [
+      0,
+      322
+     ],
+     "17": [
+      52,
+      1107
+     ],
+     "18": [
+      462,
+      3163
+     ],
+     "19": [
+      775,
+      4810
+     ],
+     "20": [
+      671,
+      4871
+     ],
+     "21": [
+      906,
+      4287
+     ],
+     "22": [
+      1281,
+      4270
+     ],
+     "23": [
+      1647,
+      5507
+     ],
+     "24": [
+      1525,
+      4470
+     ],
+     "25": [
+      488,
+      3895
+     ],
+     "26": [
+      1011,
+      4182
+     ],
+     "27": [
+      2152,
+      3590
+     ],
+     "28": [
+      2867,
+      2161
+     ],
+     "29": [
+      2684,
+      1682
+     ],
+     "30": [
+      2117,
+      357
+     ],
+     "31": [
+      1202,
+      0
+     ],
+     "32": [
+      366,
+      0
+     ],
+     "33": [
+      1237,
+      105
+     ],
+     "34": [
+      2013,
+      35
+     ],
+     "35": [
+      2335,
+      1943
+     ],
+     "36": [
+      2963,
+      3816
+     ]
+    }
+   },
+   "chassis": {
+    "total": [
+     29156,
+     48770
+    ],
+    "frames": {
+     "1": [
+      227,
+      697
+     ],
+     "2": [
+      601,
+      1464
+     ],
+     "3": [
+      697,
+      1473
+     ],
+     "4": [
+      1080,
+      1368
+     ],
+     "5": [
+      924,
+      2980
+     ],
+     "6": [
+      1473,
+      2143
+     ],
+     "7": [
+      732,
+      1629
+     ],
+     "8": [
+      1019,
+      671
+     ],
+     "9": [
+      261,
+      793
+     ],
+     "10": [
+      392,
+      174
+     ],
+     "11": [
+      566,
+      87
+     ],
+     "12": [
+      540,
+      253
+     ],
+     "13": [
+      1577,
+      2788
+     ],
+     "14": [
+      1934,
+      5254
+     ],
+     "15": [
+      1342,
+      2902
+     ],
+     "16": [
+      392,
+      322
+     ],
+     "17": [
+      375,
+      157
+     ],
+     "18": [
+      488,
+      157
+     ],
+     "19": [
+      148,
+      906
+     ],
+     "20": [
+      427,
+      1656
+     ],
+     "21": [
+      1263,
+      1464
+     ],
+     "22": [
+      941,
+      2231
+     ],
+     "23": [
+      889,
+      3084
+     ],
+     "24": [
+      1185,
+      1551
+     ],
+     "25": [
+      671,
+      880
+     ],
+     "26": [
+      471,
+      1141
+     ],
+     "27": [
+      174,
+      436
+     ],
+     "28": [
+      261,
+      227
+     ],
+     "29": [
+      288,
+      166
+     ],
+     "30": [
+      593,
+      950
+     ],
+     "31": [
+      1560,
+      2039
+     ],
+     "32": [
+      2841,
+      2475
+     ],
+     "33": [
+      1046,
+      2893
+     ],
+     "34": [
+      706,
+      976
+     ],
+     "35": [
+      375,
+      139
+     ],
+     "36": [
+      697,
+      244
+     ]
+    }
+   },
+   "cockpit": {
+    "total": [
+     60174,
+     197619
+    ],
+    "frames": {
+     "1": [
+      1795,
+      5263
+     ],
+     "2": [
+      1499,
+      4261
+     ],
+     "3": [
+      1490,
+      4766
+     ],
+     "4": [
+      1446,
+      4688
+     ],
+     "5": [
+      1133,
+      4871
+     ],
+     "6": [
+      2048,
+      4060
+     ],
+     "7": [
+      2239,
+      3616
+     ],
+     "8": [
+      1534,
+      3642
+     ],
+     "9": [
+      1272,
+      4217
+     ],
+     "10": [
+      1429,
+      4967
+     ],
+     "11": [
+      1263,
+      5455
+     ],
+     "12": [
+      1568,
+      6291
+     ],
+     "13": [
+      1708,
+      7110
+     ],
+     "14": [
+      1839,
+      7563
+     ],
+     "15": [
+      1682,
+      7284
+     ],
+     "16": [
+      1595,
+      6596
+     ],
+     "17": [
+      1725,
+      6064
+     ],
+     "18": [
+      2056,
+      5481
+     ],
+     "19": [
+      1690,
+      5681
+     ],
+     "20": [
+      1525,
+      4749
+     ],
+     "21": [
+      1455,
+      4557
+     ],
+     "22": [
+      1368,
+      4296
+     ],
+     "23": [
+      1272,
+      4505
+     ],
+     "24": [
+      1943,
+      5028
+     ],
+     "25": [
+      2370,
+      3991
+     ],
+     "26": [
+      2231,
+      3982
+     ],
+     "27": [
+      1821,
+      3982
+     ],
+     "28": [
+      1725,
+      5123
+     ],
+     "29": [
+      1446,
+      5890
+     ],
+     "30": [
+      1298,
+      6300
+     ],
+     "31": [
+      1403,
+      7467
+     ],
+     "32": [
+      1638,
+      8068
+     ],
+     "33": [
+      1778,
+      8034
+     ],
+     "34": [
+      1586,
+      7363
+     ],
+     "35": [
+      2152,
+      6396
+     ],
+     "36": [
+      2152,
+      6012
+     ]
+    }
+   },
+   "cooling": {
+    "total": [
+     14464,
+     32745
+    ],
+    "frames": {
+     "1": [
+      436,
+      357
+     ],
+     "2": [
+      993,
+      1298
+     ],
+     "3": [
+      714,
+      1638
+     ],
+     "4": [
+      87,
+      2274
+     ],
+     "5": [
+      288,
+      2283
+     ],
+     "6": [
+      61,
+      1229
+     ],
+     "7": [
+      261,
+      1333
+     ],
+     "8": [
+      505,
+      471
+     ],
+     "9": [
+      514,
+      453
+     ],
+     "10": [
+      131,
+      349
+     ],
+     "11": [
+      122,
+      392
+     ],
+     "12": [
+      96,
+      471
+     ],
+     "13": [
+      166,
+      1446
+     ],
+     "14": [
+      227,
+      1464
+     ],
+     "15": [
+      427,
+      610
+     ],
+     "16": [
+      340,
+      244
+     ],
+     "17": [
+      218,
+      131
+     ],
+     "18": [
+      575,
+      558
+     ],
+     "19": [
+      505,
+      653
+     ],
+     "20": [
+      741,
+      532
+     ],
+     "21": [
+      1063,
+      1568
+     ],
+     "22": [
+      479,
+      1525
+     ],
+     "23": [
+      131,
+      1899
+     ],
+     "24": [
+      279,
+      627
+     ],
+     "25": [
+      383,
+      627
+     ],
+     "26": [
+      723,
+      645
+     ],
+     "27": [
+      741,
+      235
+     ],
+     "28": [
+      218,
+      427
+     ],
+     "29": [
+      235,
+      488
+     ],
+     "30": [
+      383,
+      418
+     ],
+     "31": [
+      235,
+      1072
+     ],
+     "32": [
+      192,
+      2431
+     ],
+     "33": [
+      270,
+      1098
+     ],
+     "34": [
+      253,
+      366
+     ],
+     "35": [
+      392,
+      549
+     ],
+     "36": [
+      1080,
+      584
+     ]
+    }
+   },
+   "engine": {
+    "total": [
+     18838,
+     20591
+    ],
+    "frames": {
+     "1": [
+      331,
+      331
+     ],
+     "2": [
+      854,
+      357
+     ],
+     "3": [
+      1743,
+      296
+     ],
+     "4": [
+      1873,
+      1185
+     ],
+     "5": [
+      2082,
+      2701
+     ],
+     "6": [
+      1211,
+      793
+     ],
+     "7": [
+      9,
+      392
+     ],
+     "8": [
+      17,
+      706
+     ],
+     "9": [
+      44,
+      436
+     ],
+     "10": [
+      9,
+      836
+     ],
+     "11": [
+      52,
+      305
+     ],
+     "12": [
+      0,
+      44
+     ],
+     "13": [
+      0,
+      375
+     ],
+     "14": [
+      139,
+      636
+     ],
+     "15": [
+      105,
+      244
+     ],
+     "16": [
+      288,
+      44
+     ],
+     "17": [
+      357,
+      0
+     ],
+     "18": [
+      349,
+      35
+     ],
+     "19": [
+      523,
+      505
+     ],
+     "20": [
+      505,
+      244
+     ],
+     "21": [
+      1316,
+      558
+     ],
+     "22": [
+      906,
+      924
+     ],
+     "23": [
+      723,
+      2814
+     ],
+     "24": [
+      924,
+      1455
+     ],
+     "25": [
+      540,
+      680
+     ],
+     "26": [
+      671,
+      619
+     ],
+     "27": [
+      453,
+      427
+     ],
+     "28": [
+      96,
+      357
+     ],
+     "29": [
+      26,
+      566
+     ],
+     "30": [
+      9,
+      0
+     ],
+     "31": [
+      9,
+      0
+     ],
+     "32": [
+      958,
+      1342
+     ],
+     "33": [
+      540,
+      35
+     ],
+     "34": [
+      0,
+      235
+     ],
+     "35": [
+      810,
+      9
+     ],
+     "36": [
+      366,
+      105
+     ]
+    }
+   },
+   "exhaust": {
+    "total": [
+     33555,
+     30636
+    ],
+    "frames": {
+     "1": [
+      1281,
+      854
+     ],
+     "2": [
+      1246,
+      793
+     ],
+     "3": [
+      1124,
+      932
+     ],
+     "4": [
+      1551,
+      2135
+     ],
+     "5": [
+      941,
+      2126
+     ],
+     "6": [
+      1420,
+      1751
+     ],
+     "7": [
+      1760,
+      1917
+     ],
+     "8": [
+      1019,
+      1717
+     ],
+     "9": [
+      558,
+      967
+     ],
+     "10": [
+      514,
+      1237
+     ],
+     "11": [
+      1908,
+      1473
+     ],
+     "12": [
+      871,
+      819
+     ],
+     "13": [
+      253,
+      0
+     ],
+     "14": [
+      209,
+      288
+     ],
+     "15": [
+      148,
+      0
+     ],
+     "16": [
+      662,
+      87
+     ],
+     "17": [
+      941,
+      139
+     ],
+     "18": [
+      610,
+      305
+     ],
+     "19": [
+      985,
+      645
+     ],
+     "20": [
+      1072,
+      653
+     ],
+     "21": [
+      1394,
+      758
+     ],
+     "22": [
+      1577,
+      1002
+     ],
+     "23": [
+      1455,
+      1891
+     ],
+     "24": [
+      1647,
+      1290
+     ],
+     "25": [
+      1202,
+      1638
+     ],
+     "26": [
+      1176,
+      1612
+     ],
+     "27": [
+      1124,
+      845
+     ],
+     "28": [
+      680,
+      558
+     ],
+     "29": [
+      1011,
+      540
+     ],
+     "30": [
+      505,
+      514
+     ],
+     "31": [
+      227,
+      0
+     ],
+     "32": [
+      340,
+      366
+     ],
+     "33": [
+      105,
+      0
+     ],
+     "34": [
+      331,
+      17
+     ],
+     "35": [
+      723,
+      105
+     ],
+     "36": [
+      985,
+      662
+     ]
+    }
+   },
+   "lighting": {
+    "total": [
+     11597,
+     24406
+    ],
+    "frames": {
+     "1": [
+      427,
+      636
+     ],
+     "2": [
+      35,
+      775
+     ],
+     "3": [
+      44,
+      880
+     ],
+     "4": [
+      61,
+      1054
+     ],
+     "5": [
+      87,
+      1185
+     ],
+     "6": [
+      44,
+      924
+     ],
+     "7": [
+      35,
+      967
+     ],
+     "8": [
+      113,
+      793
+     ],
+     "9": [
+      392,
+      854
+     ],
+     "10": [
+      244,
+      871
+     ],
+     "11": [
+      436,
+      462
+     ],
+     "12": [
+      366,
+      505
+     ],
+     "13": [
+      375,
+      523
+     ],
+     "14": [
+      418,
+      1028
+     ],
+     "15": [
+      444,
+      532
+     ],
+     "16": [
+      662,
+      627
+     ],
+     "17": [
+      540,
+      436
+     ],
+     "18": [
+      410,
+      610
+     ],
+     "19": [
+      575,
+      392
+     ],
+     "20": [
+      296,
+      392
+     ],
+     "21": [
+      139,
+      523
+     ],
+     "22": [
+      70,
+      514
+     ],
+     "23": [
+      131,
+      784
+     ],
+     "24": [
+      122,
+      732
+     ],
+     "25": [
+      113,
+      636
+     ],
+     "26": [
+      113,
+      575
+     ],
+     "27": [
+      479,
+      488
+     ],
+     "28": [
+      462,
+      741
+     ],
+     "29": [
+      549,
+      497
+     ],
+     "30": [
+      514,
+      488
+     ],
+     "31": [
+      418,
+      610
+     ],
+     "32": [
+      680,
+      819
+     ],
+     "33": [
+      392,
+      645
+     ],
+     "34": [
+      523,
+      453
+     ],
+     "35": [
+      505,
+      601
+     ],
+     "36": [
+      383,
+      854
+     ]
+    }
+   },
+   "suspension": {
+    "total": [
+     18865,
+     69629
+    ],
+    "frames": {
+     "1": [
+      235,
+      1072
+     ],
+     "2": [
+      349,
+      2196
+     ],
+     "3": [
+      1194,
+      2631
+     ],
+     "4": [
+      1072,
+      3102
+     ],
+     "5": [
+      1926,
+      4348
+     ],
+     "6": [
+      1412,
+      2797
+     ],
+     "7": [
+      906,
+      3721
+     ],
+     "8": [
+      1115,
+      3651
+     ],
+     "9": [
+      636,
+      3015
+     ],
+     "10": [
+      566,
+      1324
+     ],
+     "11": [
+      35,
+      1438
+     ],
+     "12": [
+      17,
+      192
+     ],
+     "13": [
+      174,
+      1080
+     ],
+     "14": [
+      349,
+      375
+     ],
+     "15": [
+      70,
+      87
+     ],
+     "16": [
+      70,
+      105
+     ],
+     "17": [
+      87,
+      532
+     ],
+     "18": [
+      200,
+      863
+     ],
+     "19": [
+      261,
+      2222
+     ],
+     "20": [
+      279,
+      3084
+     ],
+     "21": [
+      1019,
+      3450
+     ],
+     "22": [
+      1272,
+      3538
+     ],
+     "23": [
+      1377,
+      3782
+     ],
+     "24": [
+      1246,
+      4121
+     ],
+     "25": [
+      1455,
+      4557
+     ],
+     "26": [
+      462,
+      3198
+     ],
+     "27": [
+      87,
+      2091
+     ],
+     "28": [
+      305,
+      1603
+     ],
+     "29": [
+      52,
+      627
+     ],
+     "30": [
+      61,
+      235
+     ],
+     "31": [
+      148,
+      2405
+     ],
+     "32": [
+      26,
+      26
+     ],
+     "33": [
+      70,
+      793
+     ],
+     "34": [
+      44,
+      122
+     ],
+     "35": [
+      131,
+      270
+     ],
+     "36": [
+      157,
+      976
+     ]
+    }
+   },
+   "tail": {
+    "total": [
+     61455,
+     77671
+    ],
+    "frames": {
+     "1": [
+      1987,
+      2658
+     ],
+     "2": [
+      2239,
+      2082
+     ],
+     "3": [
+      2588,
+      1812
+     ],
+     "4": [
+      2257,
+      1891
+     ],
+     "5": [
+      2204,
+      2963
+     ],
+     "6": [
+      2283,
+      3172
+     ],
+     "7": [
+      2492,
+      1908
+     ],
+     "8": [
+      2736,
+      1839
+     ],
+     "9": [
+      2736,
+      2536
+     ],
+     "10": [
+      2370,
+      3172
+     ],
+     "11": [
+      1795,
+      2361
+     ],
+     "12": [
+      1481,
+      1429
+     ],
+     "13": [
+      775,
+      863
+     ],
+     "14": [
+      0,
+      9
+     ],
+     "15": [
+      322,
+      1960
+     ],
+     "16": [
+      1080,
+      2553
+     ],
+     "17": [
+      1821,
+      2997
+     ],
+     "18": [
+      2283,
+      3721
+     ],
+     "19": [
+      2597,
+      2910
+     ],
+     "20": [
+      2666,
+      2109
+     ],
+     "21": [
+      2475,
+      2300
+     ],
+     "22": [
+      2396,
+      3581
+     ],
+     "23": [
+      2344,
+      3529
+     ],
+     "24": [
+      2231,
+      2074
+     ],
+     "25": [
+      2370,
+      1934
+     ],
+     "26": [
+      2091,
+      2335
+     ],
+     "27": [
+      1856,
+      2788
+     ],
+     "28": [
+      1342,
+      3015
+     ],
+     "29": [
+      1037,
+      1995
+     ],
+     "30": [
+      732,
+      1298
+     ],
+     "31": [
+      392,
+      1019
+     ],
+     "33": [
+      340,
+      941
+     ],
+     "34": [
+      741,
+      1229
+     ],
+     "35": [
+      1037,
+      1847
+     ],
+     "36": [
+      1359,
+      2841
+     ]
+    }
+   },
+   "wheels": {
+    "total": [
+     345918,
+     134574
+    ],
+    "frames": {
+     "1": [
+      12451,
+      3137
+     ],
+     "2": [
+      13244,
+      5498
+     ],
+     "3": [
+      11745,
+      6430
+     ],
+     "4": [
+      10439,
+      6944
+     ],
+     "5": [
+      6300,
+      6753
+     ],
+     "6": [
+      8199,
+      6518
+     ],
+     "7": [
+      11266,
+      5367
+     ],
+     "8": [
+      13811,
+      4148
+     ],
+     "9": [
+      13532,
+      3137
+     ],
+     "10": [
+      11989,
+      3119
+     ],
+     "11": [
+      10378,
+      2884
+     ],
+     "12": [
+      8583,
+      1795
+     ],
+     "13": [
+      9341,
+      732
+     ],
+     "14": [
+      8408,
+      148
+     ],
+     "15": [
+      10595,
+      880
+     ],
+     "16": [
+      11702,
+      2344
+     ],
+     "17": [
+      11998,
+      4209
+     ],
+     "18": [
+      12861,
+      3947
+     ],
+     "19": [
+      12199,
+      4339
+     ],
+     "20": [
+      12922,
+      4914
+     ],
+     "21": [
+      14830,
+      5620
+     ],
+     "22": [
+      10804,
+      6500
+     ],
+     "23": [
+      5733,
+      7119
+     ],
+     "24": [
+      6701,
+      6605
+     ],
+     "25": [
+      6605,
+      5707
+     ],
+     "26": [
+      9680,
+      4452
+     ],
+     "27": [
+      10961,
+      2849
+     ],
+     "28": [
+      9454,
+      2658
+     ],
+     "29": [
+      7267,
+      3555
+     ],
+     "30": [
+      6091,
+      2143
+     ],
+     "31": [
+      5001,
+      444
+     ],
+     "32": [
+      2893,
+      52
+     ],
+     "33": [
+      5289,
+      749
+     ],
+     "34": [
+      5890,
+      2448
+     ],
+     "35": [
+      7546,
+      3581
+     ],
+     "36": [
+      9210,
+      2849
+     ]
+    }
+   }
+  }
+ }
+}

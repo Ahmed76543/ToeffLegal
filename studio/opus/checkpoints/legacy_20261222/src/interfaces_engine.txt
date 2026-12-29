@@ -1,0 +1,36 @@
+CP3-Motor (engine.py) – Schnittstellen für Auspuff und Kühlung. Fahrzeugrahmen mm: x vorne, y oben, z rechts.
+Stand 21.12. (3. Fassung). 2. Fassung: Wasserpumpen-Einlass gemessen. 3. Fassung: Flanschplatte/Kopfpad, Ölwanne,
+Freiräume für Schwinge, Ritzel und Auspuffhalter (unten).
+
+Grundgeometrie (gemessen, Bilder 5/23 + kalibrierte Fotos):
+  Kurbelwellenachse            (49, 392), Richtung z               (Lichtmaschinen-Deckelmitte, Bild 23: 951,738)
+  Zylinderachse                Richtung A = (0.613, 0.790, 0)  = 38° nach vorn geneigt (Zylinderkopfschrauben Bild 5/23)
+  Abgasseite (Kopf vorne)      Richtung B = (0.790, -0.613, 0)
+  Zylinder z-Mitten            -87 / 0 / +87  (Teilung 87 mm GESCHÄTZT aus Frontfoto, ±4 mm)
+
+Auslassflansche – unverändert, weiterhin GESCHÄTZT ±10 mm: der Kopf ist in allen 36 kalibrierten Bildern von
+Rahmen, Kühler und Kühlerverkleidung verdeckt. Plausibilität: Krümmer links bei y=475 Mitte ca. x=275, z=-80 (Wolke).
+  Zyl. rechts (z+)   Mitte (245.5, 518.0,  87)   Richtung (0.639, -0.769, 0)
+  Zyl. Mitte         Mitte (245.5, 518.0,   0)   Richtung (0.639, -0.769, 0)
+  Zyl. links (z-)    Mitte (245.5, 518.0, -87)   Richtung (0.639, -0.769, 0)
+  Kanal innen Ø 38, Stutzen-Boss am Kopf aussen Ø 50 endet in der Flanschebene (Ebene durch Mitte, Normale = Richtung).
+  Stehbolzen-Bosse am Kopf bei Mitte ± 36·(0.441, 0.367, -0.819) – identisch mit exhaust.py (Bolzen/Muttern baut exhaust.py).
+  Flanschplatte (exhaust.py) und Kopfpad (engine.py) mit gleichem Umriss in (a, b) = (STUD_AX, Richtung × STUD_AX):
+  (-46,-10) (-46,10) (-24,29) (24,29) (46,10) (46,-10) (24,-29) (-24,-29), Radien 10/14. Plattenrückseite = Mitte − 1·Richtung,
+  Pad endet 0.2 mm davor, Kopf- und Blockstirn im Umriss +5 % zurückgesetzt. Kragen beginnt an der Plattenrückseite.
+
+Kühlwasserstutzen (Schlauch gehört Kühlung):
+  Wasserpumpe Einlass links   Stutzenende (212, 451, -213)  Richtung (1, 0, 0)  aussen Ø 27, Wulst Ø 29 bei x=206
+                              GEMESSEN: Schelle Bild 23 (845,693) -> y 453; Schlauchaussenseite Bild 23 (830,705) -> z -230;
+                              z der Achse ±8 mm. (alt, 1. Fassung: (195,410,-172) – bitte in cooling.py PUMP_IN ersetzen)
+  Thermostat Auslass rechts   Stutzenende (215, 455, 125)   Richtung (0.302, 0.302, 0.905)  aussen Ø 26
+                              unverändert GESCHÄTZT ±15 mm (Frontfoto), engine.py baut das Gehäuse passend dazu.
+
+Freiräume und Unterseite (3. Fassung):
+  Schwingenlager (-188.5, 396.5) Achse z: Kurbelgehäuse ausgespart R 34 (Schwingenrohr R 31.5, suspension.py).
+  Rahmenplatte rechts: Gehäuse hinter x -172 rechts bis z 131 (Innenfläche frame_R ~134).
+  Auspuffhalter: Gehäuse/Ölwanne frei in x -158..-90, y < 270, z > 102 (exhaust.hanger_tab z 107-110).
+  Ölwanne: flacher Boden y 241 (Auspuffkasten/Kat oben y 238); tiefer Sumpf LINKS x -16..103, Boden y 150,
+           linke Flanke z -86 (y 150) -> -150 (y 210) gemessen (Wolke), rechte Wand z -6 (y 150) .. +20 (y 247) GESCHÄTZT.
+           exhaust.catalyst bleibt rechts davon (+3 mm). Ablassschraube (85, 147, -43) nach unten, ±8 mm.
+  Ritzelkammer links: Gehäuse z > -101 im Radius 50 um (-109.1, 392) und nach hinten (Kette); K.mount front_sprocket (slot chain).

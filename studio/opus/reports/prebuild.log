@@ -1,0 +1,13 @@
+lint ok
+stale: chassis, wheels, brakes, engine, exhaust, cooling, bodywork, tail, cockpit, lighting
+engine: 122 objects, 816533 triangles, 427.1 s
+wheels: 61 objects, 750356 triangles, 151.7 s
+lighting: 46 objects, 306748 triangles, 128.4 s
+brakes: 106 objects, 368436 triangles, 96.1 s
+exhaust: 71 objects, 269960 triangles, 42.4 s
+bodywork: 45 objects, 486387 triangles, 348.8 s
+chassis: 106 objects, 493888 triangles, 234.6 s
+cockpit: 117 objects, 391193 triangles, 117.9 s
+tail: 123 objects, 441660 triangles, 91.1 s
+cooling: 77 objects, 157686 triangles, 7.0 s
+prebuild 849 s
