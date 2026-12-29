@@ -76,76 +76,130 @@ export function bikeArt(x){
   const v=picture(x), year=v?.year??v?.src.slice(0,4)
   return `<div class="bikeArt" data-tone="${v?.tone||''}">${v?`<img src="${esc(photoSrc(v))}" referrerpolicy="no-referrer" alt="${esc(find(x.id).b+' '+modelName(find(x.id)))}">`:'<span>Foto ausstehend</span>'}${v&&Number(year)!==Number(x.year)?`<small>${year?"Bild · "+year:"Referenz"}</small>`:''}</div>`
 }
-export function picker({draw,button,icon,normalize,pick,adding,start}){
-  let brand=start?.b||'',model=start?modelName(start):''
-  let spinOnly=false,minTuning=0
-  const eligible=(m,y)=>(!spinOnly||hasSpin(m.id,y))&&(counts[m.id]?.[y]||0)>=minTuning
-  const visible=m=>m.years.some(y=>eligible(m,y))
-  const count=(xs)=>new Set(xs.map(m=>m.b+modelName(m))).size
-  const pickTitle=adding?'Motorrad hinzufügen':'Motorrad wählen'
-  const buttonStep=(num,label,active,disabled=false)=>`<button data-step-to="${num}" ${disabled?'disabled':''} class="${active?'here':''}"><small>0${num}</small>${esc(label)}</button>`
-  const lookup=(b,name)=>bikes.filter(m=>m.b===b&&modelName(m)===name)
-  function screen(){
-    draw(pickTitle,`<div class="journey">
-      ${buttonStep(1,brand||'Marke',!brand)}${buttonStep(2,model||'Modell',brand&&!model,!brand)}${buttonStep(3,'Baujahr',!!model,!model)}
-      </div><div id="pickArea"></div>`,'','picker',brand?()=>{if(model)model='';else brand='';screen()}:null)
-    const area=document.querySelector('#pickArea')
-    document.querySelector('.journey').onclick=e=>{
-      const i=e.target.closest('[data-step-to]')?.dataset.stepTo
-      if(!i)return
-      if(i==='1')brand=''
-      if(i!=='3')model=''
-      screen()
+// Keep the type designation and the year separate. A year in the query must
+// match an actual entry, even when a range contains gaps.
+const fold=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'')
+export function bikeMatches({query='',brand='',year=0,spinOnly=false,minTuning=0}={}){
+  const embedded=query.match(/\b(?:19|20)\d\d\b/)?.[0]
+  const target=Number(embedded||year)
+  const words=query.replace(embedded||'','').trim().split(/\s+/).map(fold).filter(Boolean)
+  const result=new Map()
+  for(const m of bikes){
+    if(brand&&brand!==m.b)continue
+    const name=modelName(m),title=m.b+' '+name
+    const text=fold(title)
+    if(!words.every(word=>text.includes(word)))continue
+    const options=m.years.filter(y=>(!target||y===target)&&(!spinOnly||hasSpin(m.id,y))&&(counts[m.id]?.[y]||0)>=minTuning)
+    if(!options.length)continue
+    if(!result.has(title)){
+      const q=words.join('')
+      const score=fold(name)===q||text===q?0:text.startsWith(q)||fold(name).startsWith(q)?1:2
+      result.set(title,{brand:m.b,name,title,score,choices:[]})
     }
-    if(model){
-      const byYear=new Map()
-      for(const m of lookup(brand,model)){
-        for(const year of m.years)if(eligible(m,year)&&(!byYear.has(year)||!m.profileOnly))byYear.set(year,m)
-      }
-      area.innerHTML=`<h3>${esc(brand+' '+model)}</h3><p>Wähle das Baujahr deines Motorrads.${spinOnly||minTuning?' Die Auswahl ist gefiltert.':''}</p>
-        <div class="yearGrid">${[...byYear].sort((a,b)=>b[0]-a[0]).map(([y,m])=>`<button data-year="${y}" data-series="${m.id}"><b>${y}</b>${hasSpin(m.id,y)?`<span>360°${Number(studioYear(m.id,y))===y?'':' · Ref.'}</span>`:''}<small>${counts[m.id]?.[y]?counts[m.id][y]+(counts[m.id][y]===1?' Tuningteil':' Tuningteile'):catalogues[m.id+'-'+y]?'Originalteile':m.profileOnly?'Garage':'Mit Teilen'}</small></button>`).join('')}</div>
-        ${[...byYear].some(([y,m])=>hasSpin(m.id,y)&&Number(studioYear(m.id,y))!==y)?'<p>Ref. zeigt eine andere oder undatierte Ausführung derselben Baureihe.</p>':''}
-        ${[...byYear].some(([y,m])=>m.profileOnly&&!counts[m.id]?.[y]&&!catalogues[m.id+'-'+y])?'<p>«Garage» bedeutet, dass du eigene Umbauten erfassen kannst. Für diese Baujahre fehlen noch zugeordnete Katalogteile.</p>':''}`
-      area.onclick=e=>{const year=e.target.closest('[data-year]');if(year)pick(year.dataset.series,+year.dataset.year,adding)}
+    for(const y of options)result.get(title).choices.push({y,m})
+  }
+  for(const item of result.values())item.choices.sort((a,b)=>b.y-a.y)
+  return [...result.values()].sort((a,b)=>a.score-b.score||a.title.localeCompare(b.title,'de',{numeric:true}))
+}
+
+export function picker({draw,icon,pick,adding,start,current}){
+  let brand=start?.b||'',query='',year=0,spinOnly=false,minTuning=0
+  let expanded=start?start.b+' '+modelName(start):''
+  const title=adding?'Motorrad hinzufügen':'Motorrad wählen'
+  const brands=[...new Set(bikes.map(m=>m.b))].sort()
+  const options=values=>values.map(v=>`<option value="${esc(String(v))}">${esc(String(v))}</option>`).join('')
+  const tools=[['withTurn','360°'],['withList','Tuning mit Foto'],['with500','500+ Tuningteile']]
+  draw(title,`<div class="bikeFinder">
+    <label class="field">${icon('search')}<input id="modelSearch" type="search" aria-label="Motorrad suchen" placeholder="z. B. MT-09 SP 2024" autocomplete="off"></label>
+    <div class="bikeSelect">
+      <label>Marke<select id="makeFilter"><option value="">Alle Marken</option>${options(brands)}</select></label>
+      <label>Baujahr<select id="yearFilter" aria-label="Baujahr"></select></label>
+    </div>
+    <div class="bikeFilters">${tools.map(([id,label])=>`<button id="${id}" aria-pressed="false">${label}</button>`).join('')}</div>
+    <div class="bikeResult"><span id="modelCount" role="status"></span><button id="clearBike" hidden>Zurücksetzen</button></div>
+    </div><div id="pickArea"></div>`,'','picker')
+  const get=id=>document.getElementById(id)
+  const area=get('pickArea'),search=get('modelSearch'),make=get('makeFilter'),ys=get('yearFilter')
+  const selected=(m,y)=>m.id===current?.id&&y===current?.year
+  const caption=(m,y)=>{
+    const n=counts[m.id]?.[y]
+    return n?n+(n===1?' Tuningteil':' Tuningteile'):catalogues[m.id+'-'+y]?'Originalteile':m.profileOnly?'Nur Garage':'Mit Teilen'
+  }
+  function refresh(){
+    make.value=brand
+    const typed=query.match(/\b(?:19|20)\d\d\b/)?.[0]
+    const years=[...new Set(bikes.filter(m=>!brand||brand===m.b).flatMap(m=>m.years))].sort((a,b)=>b-a)
+    if(typed&&!years.includes(+typed))years.unshift(+typed)
+    if(year&&!years.includes(year))year=0
+    ys.innerHTML='<option value="">Alle Jahre</option>'+options(years)
+    ys.value=typed||String(year||'')
+    for(const [id,on] of Object.entries({withTurn:spinOnly,withList:minTuning===1,with500:minTuning===500}))get(id).setAttribute('aria-pressed',String(on))
+    const items=bikeMatches({query,brand,year,spinOnly,minTuning})
+    const home=!query&&!year&&!brand&&!minTuning&&!spinOnly
+    get('clearBike').hidden=home
+    get('modelCount').textContent=items.length+(items.length===1?' Modell':' Modelle')+(home?' · Marke wählen oder direkt suchen':'')
+    if(!items.length){
+      area.innerHTML='<p>Keine passende Kombination gefunden. Prüfe das Baujahr oder entferne einen Filter.</p>'
       return
     }
-    area.innerHTML=`<label class="field">${icon('search')}<input id="modelSearch" type="search" placeholder="${brand?'Modell suchen':'Marke oder Modell suchen'}" aria-label="Motorrad suchen"></label><div class="bikeFilters"><button id="withTurn" aria-pressed="${spinOnly}">360°-Ansicht</button><button id="withList" aria-pressed="${minTuning===1}">Tuning mit Foto</button><button id="with500" aria-pressed="${minTuning===500}">500+ Tuningteile</button></div><div id="brandChoices"></div><div id="models"></div>`
-    const search=document.querySelector('#modelSearch')
-    function refresh(){
-      const q=normalize(search.value)
-      const listing=bikes.filter(m=>visible(m)&&(!brand||m.b===brand)&&normalize(m.b+m.n).includes(q))
-      const brands=[...new Set(listing.map(m=>m.b))].sort()
-      document.querySelector('#brandChoices').innerHTML=!brand&&!q?brands.map(b=>{
-        const list=listing.filter(m=>m.b===b)
-        return `<button data-brand="${esc(b)}"><b>${esc(b)}</b><small>${count(list)} ${count(list)===1?'Modell':'Modelle'}</small>${icon('arrow')}</button>`
-      }).join(''):''
-      const groups=[...new Set(listing.map(m=>m.b+'|'+modelName(m)))].sort((a,b)=>a.localeCompare(b,'de',{numeric:true}))
-      document.querySelector('#models').innerHTML=brand||q||!listing.length?groups.map(group=>{
-        const [b,name]=group.split('|'),list=lookup(b,name).filter(visible),years=list.flatMap(m=>m.years.filter(y=>eligible(m,y)))
-        const thumbnail=list.find(m=>picture({id:m.id}))?.id||list[0].id
-        const src=viewsByBike[thumbnail]?.find(v=>!['shadow','detail'].includes(v.tone))||picture({id:thumbnail})
-        return `<button class="entry" data-model="${esc(name)}" data-make="${esc(b)}">${src?`<img class="miniBike" fetchpriority="low" referrerpolicy="no-referrer" loading="lazy" src="${esc(photoSrc(src))}" alt="">`:icon('cycle')}<span><small>${esc(b)} · ${Math.min(...years)}${years.length>1?'–'+Math.max(...years):''}${list.some(m=>m.years.some(y=>eligible(m,y)&&hasSpin(m.id,y)))?' · 360°':''}</small><b>${esc(name)}</b></span>${icon('arrow')}</button>`
-      }).join('')||'<p>Kein passendes Modell gefunden. Ändere die Suche oder die Filter.</p>':''
+    if(home){
+      area.innerHTML='<div id="brandChoices">'+brands.map(b=>{
+        const n=items.filter(v=>v.brand===b).length
+        return `<button data-brand="${esc(b)}"><b>${esc(b)}</b><small>${n} ${n===1?'Modell':'Modelle'}</small>${icon('arrow')}</button>`
+      }).join('')+'</div>'
+      return
     }
-    search.oninput=refresh
-    area.onclick=e=>{
-      const data=e.target.closest('button')?.dataset
-      if(['withTurn','withList','with500'].includes(e.target.id)){
-        if(e.target.id==='withTurn')spinOnly=!spinOnly
-        else{
-          const requested=e.target.id==='with500'?500:1
-          minTuning=minTuning===requested?0:requested
-        }
-        for(const [id,on] of Object.entries({withTurn:spinOnly,withList:minTuning===1,with500:minTuning===500})){
-          area.querySelector('#'+id).setAttribute('aria-pressed',String(on))
-        }
-        refresh()
-      }else if(data?.brand){brand=data.brand;screen()}
-      else if(data?.model){brand=data.make;model=data.model;screen()}
+    const row=({title,choices,brand,name},index)=>{
+      const direct=!!(typed||year),open=!direct&&expanded===title
+      const {m,y}=choices.find(({m,y})=>selected(m,y))||choices[0]
+      const thumb=picture({id:m.id,year:y})||choices.map(({m,y})=>picture({id:m.id,year:y})).find(Boolean)
+      const action=direct?`data-year="${y}" data-series="${m.id}"`:`data-expand="${esc(title)}" aria-expanded="${open}"`
+      const summary=direct?caption(m,y):choices.length===1?y:choices.at(-1).y+'–'+choices[0].y
+      const spin=choices.some(({m,y})=>hasSpin(m.id,y))
+      const note=direct&&Number(studioYear(m.id,y))!==y?' · Ref.':''
+      return `<section class="bikeChoice${open?' open':''}">
+        <button class="choiceLine" ${action}>
+          <span class="bikeThumb">${thumb?`<img referrerpolicy="no-referrer" loading="${index<3?'eager':'lazy'}" src="${esc(photoSrc(thumb))}" alt="">`:icon('cycle')}</span>
+          <span><small>${esc(brand)}${direct?' · '+y:''}</small><b>${esc(name)}</b><small>${summary}${spin?' · 360°'+note:''}${direct&&selected(m,y)?' · Aktuell':''}</small></span>
+          ${icon(direct?'arrow':'down')}
+        </button>${open?`<div class="yearGrid">${choices.map(({y,m})=>`<button data-year="${y}" data-series="${m.id}" ${selected(m,y)?'aria-current="true"':''}>
+          <b>${y}</b><small>${caption(m,y)}</small>${hasSpin(m.id,y)?`<span>360°${Number(studioYear(m.id,y))===y?'':' · Ref.'}</span>`:''}</button>`).join('')}</div>
+          ${choices.some(({y,m})=>hasSpin(m.id,y)&&Number(studioYear(m.id,y))!==y)?'<small class="yearNote">Ref. zeigt eine andere oder undatierte Ausführung derselben Baureihe.</small>':''}`:''}
+      </section>`
     }
-    refresh()
+    area.innerHTML=items.map(row).join('')+((year||typed)&&items.some(({choices:[{m,y}]})=>hasSpin(m.id,y)&&Number(studioYear(m.id,y))!==y)?'<small class="yearNote">Ref. zeigt eine andere oder undatierte Ausführung derselben Baureihe.</small>':'')
+    if(expanded)area.querySelector('.open')?.scrollIntoView({block:'start'})
   }
-  screen()
+  function resetList(){expanded='';get('body').scrollTop=0;refresh()}
+  search.oninput=()=>{query=search.value.trim();if(/\b(?:19|20)\d\d\b/.test(query))year=0;resetList()}
+  search.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)area.querySelector('.choiceLine')?.click()}
+  make.onchange=()=>{brand=make.value;resetList()}
+  ys.onchange=()=>{
+    year=Number(ys.value)
+    query=search.value=query.replace(/\b(?:19|20)\d\d\b/,'').trim()
+    resetList()
+  }
+  document.querySelector('.bikeFinder').onclick=e=>{
+    const id=e.target.closest('button')?.id
+    if(id==='clearBike'){brand=query=search.value='';year=minTuning=0;spinOnly=false}
+    else if(id==='withTurn')spinOnly=!spinOnly
+    else if(id==='withList'||id==='with500'){
+      const value=id==='withList'?1:500
+      minTuning=minTuning===value?0:value
+    }else return
+    resetList()
+  }
+  area.onclick=e=>{
+    const data=e.target.closest('button')?.dataset
+    if(data?.year)pick(data.series,+data.year,adding)
+    else if(data?.brand){brand=data.brand;resetList()}
+    else if(data?.expand){
+      expanded=expanded===data.expand?'':data.expand
+      refresh()
+      ;[...area.querySelectorAll('[data-expand]')].find(el=>el.dataset.expand===data.expand)?.focus({preventScroll:true})
+    }
+  }
+  refresh()
 }
 
 // Only add references if the supplier explicitly lists the series and years.
@@ -189,7 +243,7 @@ async function baseParts(id){
 window.passform.load=async (id,year)=>{
   const batch=coverage[id]
   if(!batch)return baseParts(id)
-  const [base,{items}]=await Promise.all([baseParts(id),import('./tuning/'+batch+'.js')])
-  const parts=items[id]||[]
-  return base.concat(year?parts.filter(p=>p.years.includes(year)):parts)
+  const [base,...sources]=await Promise.all([baseParts(id),...[batch].flat().map(name=>import('./tuning/'+name+'.js'))])
+  const parts=sources.flatMap(source=>source.items[id]||[])
+  return base.concat(year?parts.filter(p=>p.years.includes(year)).map(p=>p.links?{...p,activeYear:year}:p):parts)
 }

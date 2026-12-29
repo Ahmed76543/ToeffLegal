@@ -377,7 +377,7 @@ const SHOPS=[{n:'Polo CH',f:1},{n:'MOTEA CH',f:.95},{n:'FC-Moto',f:1.04}];
 const AZ={EE:'Eignungserklärung Hersteller',EG:'EG-Typgenehmigung',E:'E-Prüfzeichen',TG:'Teilegutachten',OEM:'Originalteil',none:'Keine Strassenzulassung',ABE:'ABE (Deutschland)',frei:'Keine Prüfung nötig',unk:'Zulassung im Shop prüfen'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const chf=n=>'CHF '+n.toLocaleString('de-CH');
+const chf=n=>n==null?'Preis offen':'CHF '+n.toLocaleString('de-CH');
 const st={model:'mt09',cat:'auspuff',legal:true,e:'all',q:'',sort:'p'};
 try{const s=JSON.parse(localStorage.getItem('toeffcheck')||'{}');if(s.model&&MODELS.some(m=>m.id===s.model))st.model=s.model}catch(e){}
 const save=()=>{try{localStorage.setItem('toeffcheck',JSON.stringify({model:st.model,studio:true}))}catch(e){}};
@@ -385,7 +385,7 @@ const M=()=>MODELS.find(x=>x.id===st.model);
 function status(p){if(p.s)return{ok:{k:'ok',t:'Eintragungsfrei'},warn:{k:'warn',t:'Eintragungspflichtig'},no:{k:'no',t:'Keine Strassenzulassung'},chk:{k:'chk',t:'Vorabklärung beim StVA'}}[p.s];if(!p.ok.includes(st.model))return{k:'no',t:p.a==='none'?'Nur Rennstrecke':'Nicht für dieses Modell zugelassen'};return p.ein?{k:'warn',t:'Eintragungspflichtig'}:{k:'ok',t:'Eintragungsfrei'}}
 // Shop-Verzeichnis: Land, Versand in die CH (Stand 06.12.2026, laut Shop-Seite)
 const SHOPINFO={
- 'Evotech':{l:'GB'},'WRS':{l:'IT'},
+ 'Evotech':{l:'GB'},'WRS':{l:'IT'},'MTP-Racing':{l:'DE'},
  'Galaxus':{l:'CH',vs:'Gratis ab CHF 50'},
  'Sportszone':{l:'CH',vs:'Gratis ab CHF 50, sonst CHF 13.90',lz:'meist 1 Werktag (ab Lager Sursee)',d:1},
  'POLO CH':{l:'CH',vs:'CHF 9.90, gratis ab CHF 199'},
@@ -398,7 +398,7 @@ const chTotal=(v,l,z)=>l==='CH'||z?v:Math.round(v*1.081+20);
 const CMP=[['Galaxus','https://www.galaxus.ch/de/search?q='],['POLO','https://www.polo-motorrad.com/de-ch/search?search='],['FC-Moto','https://www.fc-moto.com/de-ch/search?search='],['Motea CH','https://www.motea-shop.ch/de_ch/catalogsearch/result/?q='],['Ricardo','https://www.ricardo.ch/de/s/'],['Amazon','https://www.amazon.de/s?k=']];
 const qstr=(p,m)=>(p.br+' '+p.n.replace(/\b(mit ABE|mit EG-BE)\b/gi,'')+' '+m.s).replace(/\s+/g,' ').trim();
 function offer(o){const si=SHOPINFO[o.shop]||{},l=shopLand(o.shop),v=Math.round(o.v*RATE[o.cur]);return{n:o.shop,l,z:si.z,v,t:chTotal(v,l,si.z),o:o.cur+' '+o.v.toLocaleString('de-CH'),cur:o.cur,url:o.url,lz:o.lz||si.lz||'',d:o.d||si.d||0,vs:o.vs||si.vs||'',note:o.note||''}}
-const prices=p=>p.url?[{shop:p.shop,cur:p.cur,v:p.v,url:p.url,lz:p.lz,d:p.d},...(p.o||[])].map(offer).sort((a,b)=>a.t-b.t):SHOPS.map(s=>({n:s.n,v:Math.round(p.p*s.f),t:Math.round(p.p*s.f)})).sort((a,b)=>a.t-b.t);
+const prices=p=>p.unpriced?[{n:p.shop,url:p.links?.[p.activeYear]||p.url,t:null}]:p.url?[{shop:p.shop,cur:p.cur,v:p.v,url:p.url,lz:p.lz,d:p.d},...(p.o||[])].map(offer).sort((a,b)=>a.t-b.t):SHOPS.map(s=>({n:s.n,v:Math.round(p.p*s.f),t:Math.round(p.p*s.f)})).sort((a,b)=>a.t-b.t);
 const fastest=pr=>{const k=pr.filter(x=>x.d);return k.length?k.reduce((a,b)=>b.d<a.d?b:a):null};
 const HT={spiegel:'einbau-spiegel-lenkerende',sturz:'einbau-sturzpads',kennzeichen:'einbau-kennzeichenhalter',hebel:'einbau-hebel',windschild:'einbau-windschild',luftfilter:'einbau-luftfilter',kette:'einbau-kettensatz'};const ht=p=>HT[p.c]||(p.c==='auspuff'&&/slip|endtopf|endschalld|schalld/i.test(p.n+' '+(p.t||''))?'einbau-auspuff-endtopf':'');const howto=p=>p.howto||(/\bDF\b/.test(p.n)&&s0(p)?'ratgeber/einbau-heckblinker-atto-df.html':ht(p)&&s0(p)?'ratgeber/'+ht(p)+'.html':'');const s0=p=>status(p).k!=='no';
 const fits=()=>PARTS.filter(p=>p.fit.includes(st.model));

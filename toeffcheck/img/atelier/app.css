@@ -1000,3 +1000,5 @@ h1,h1.wide,.live h1,#storeTitle,#rangeTitle,.caption strong{
  #mode button{font-size:11px;padding-inline:6px;gap:4px}
  #mode button svg{display:none}
 }
+.variants{display:grid;gap:6px;font-size:13px;color:var(--dim);margin:12px 0}
+.variants select{background:var(--white);color:var(--dark);border:1px solid var(--line);border-radius:8px;padding:12px;width:100%;font:inherit;font-size:15px}

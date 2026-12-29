@@ -25,12 +25,13 @@ export function fitLabel(m,p){
 }
 export function catalogue(rows){
   const result=Object.create(null)
-  for(const [br,sku,c,n,sourceTitle,v,pd,path,image,fit] of rows){
+  for(const [br,sku,c,n,sourceTitle,v,pd,path,image,fit,shop="WRS",cur="EUR",shots,variantGroup,links] of rows){
     for(const [id,years] of Object.entries(fit)){
       const p={br,sku,c,n,sourceTitle,v,pd,years,fit:[id],t:sku+' · '+fitText(years),
-        shop:'WRS',cur:'EUR',s:'chk',a:'unk',
-        url:'https://www.wrs.it/en/'+path,img:'https://static1.wrs.it/'+image,
-        info:'Baujahre gemäss WRS. Ausführung, benötigte Adapter und Schweizer Zulassung vor dem Kauf prüfen.'}
+        shop,cur,variantGroup,links:links?.[id],unpriced:v==null,
+        shots:id==='mt09'?shots:shots?.filter(src=>!src.includes('-yamaha-mt-09-24')),s:'chk',a:'unk',
+        url:shop==='WRS'?'https://www.wrs.it/en/'+path:links?links[id][years[0]]+'#'+sku:path,img:shop==='WRS'?'https://static1.wrs.it/'+image:image,
+        info:'Baujahre gemäss '+shop+'. Ausführung, benötigte Adapter und Schweizer Zulassung vor dem Kauf prüfen.'}
       ;(result[id]??=[]).push(p)
     }
   }

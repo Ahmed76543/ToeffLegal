@@ -1,5 +1,5 @@
 import {additional,byPage,seriesPhotos} from './article-images.js'
-import {bikes,modelName,reference,photoSrc,finishes,picture,rotation,bikeArt,picker} from './collection.js'
+import {bikes,modelName,reference,photoSrc,finishes,picture,rotation,bikeArt,picker,bikeMatches} from './collection.js'
 import {createFleet} from './fleet.js'
 import {vehicles} from './vehicle-data.js'
 import {viewsByBike} from './studio-views.js'
@@ -125,7 +125,7 @@ const fleet=createFleet({M,finishes,draw,button,icon,close,say,models:bikes,choi
 import {originals} from './original.js'
 const original=originals({draw,icon,current,fleet,say})
 function garage(add=false,start){
-  picker({draw,button,icon,normalize,adding:add===true,start,pick:async(id,y,save)=>{
+  picker({draw,icon,current:M()?current():null,adding:add===true,start,pick:async(id,y,save)=>{
     close();expand(false);history.replaceState(null,'','#garage')
     await select(id,true,{year:y})
     if(save&&M().id===id&&year===y)fleet.saveNew(true)
@@ -611,7 +611,8 @@ function tag(i){
 }
 const row=i=>({p:part(i),i,price:prices(part(i))[0].t})
 const held=i=>indices.includes(i)
-const removedBy=i=>mapping(i)?.visible?indices.find(j=>mapping(j)?.slot===mapping(i).slot):null
+const removedBy=i=>mapping(i)?.visible?indices.find(j=>mapping(j)?.slot===mapping(i).slot):
+  part(i)?.variantGroup?indices.find(j=>part(j).variantGroup===part(i).variantGroup):null
 const paint=p=>{
   const src=photoUrl(p)
   return `<div class="asset${src?'':' unavailable'}"><span>Foto nicht verfügbar</span>
@@ -664,7 +665,7 @@ function benchInfo(){
   $('#zoomName').textContent=trial==null?'':part(trial).br+' · '+part(trial).n
   const summary=$('#summaryBag')
   summary.hidden=!indices.length
-  summary.innerHTML=icon('bag')+`<span>Warenkorb · ${indices.length}</span><b>≈ ${chf(indices.reduce((a,i)=>a+row(i).price,0))}</b>`+icon('arrow')
+  summary.innerHTML=icon('bag')+`<span>Warenkorb · ${indices.length}</span><b>${subtotal()}</b>`+icon('arrow')
   const info=$('#tryInfo')
   if(trial==null){
     info.innerHTML=mt()?`<p>${icon('cube')} Wähle «Am Bike», um ein Teil vor dem Kauf anzusehen.</p>`:''
@@ -798,7 +799,7 @@ function tile(i){
     <div class="pieceText">
       <div class="byline">${esc(p.br)}${inBag?' · Im Warenkorb':''}</div>
       <h4><button data-product="${i}">${esc(p.n)}</button></h4>
-      <div class="specLine">${esc(p.t||names[p.c])}</div>
+      <div class="specLine">${esc(p.t||names[p.c])}${p.variantGroup&&P.parts.some(other=>other!==p&&other.variantGroup===p.variantGroup)?' · Varianten':''}</div>
       ${tag(i)}
     </div>
     <div class="purchase">
@@ -861,7 +862,7 @@ function render(){
     if(!includesGroup(p)||category&&p.c!==category)return false
     const flag=mapping(i)?.uncertain?'chk':status(p).k
     if(filters.status&&filters.status!=='all'&&(filters.status==='allowed'?['no','chk'].includes(flag):flag!==filters.status))return false
-    if(filters.brand&&p.br!==filters.brand||filters.max&&price>Number(filters.max))return false
+    if(filters.brand&&p.br!==filters.brand||filters.max&&(price==null||price>Number(filters.max)))return false
     if(filters.visible&&!mapping(i)?.visible)return false
     return terms.every(t=>normalize([p.br,p.n,p.t,p.sourceTitle,names[p.c]].join(' ')).includes(t))
   })
@@ -869,7 +870,17 @@ function render(){
   if(sort==='default'){
     // Interleave categories instead of showing the first supplier's whole range.
     const seen=new Map()
-    if(group==='tuning')rows.sort((a,b)=>Number(!!b.p.sku)-Number(!!a.p.sku))
+    const featured=mt()&&group==='tuning'?['22077H','RAX-RA229-RA196','22079C','21370N','MTP101886','RA050-RX7','21190N','LEVD151K','22354N','MTP36179','YA045F','RA4001']:[]
+    if(group==='tuning'){
+      // Show one example of each finish group before repeating colours.
+      const groups=new Set()
+      for(const entry of rows){
+        const id=entry.p.variantGroup
+        entry.repeat=!!id&&groups.has(id)
+        if(id)groups.add(id)
+      }
+      rows.sort((a,b)=>Number(a.repeat)-Number(b.repeat)||Number(!!b.p.sku)-Number(!!a.p.sku))
+    }
     for(const item of rows){
       const c=item.p.c
       item.rank=(seen.get(c)||0)+(mapping(item.i)?.uncertain?10000:0)
@@ -878,12 +889,15 @@ function render(){
     // Curated opening selection. Follow the item names across catalogue rebuilds.
     const picks=mt()&&group!=='tuning'?['Racing Line Titan (Komplettanlage)','Bullet 1000 DF','Lenkerendenspiegel Sport','Bremsscheibe hinten (AH3805)','Tankrucksack Tanklock XS319','Tail Tidy','DSX-10 Komplett-Auspuffanlage','Zentralständer Power-Evo','Sinter-Bremsbeläge vorne FA252HH (AC8637)','Atto RB hm (Rück- und Bremslicht)','Kupplungsscheiben-Kit Aramid komplett','Bremshebel und Kupplungshebel kurz / lang mit ABE']:[]
     const rank=r=>{
-      if(group==='tuning')return r.rank*2+Number(!r.p.sku)
+      if(group==='tuning'){
+        const spot=featured.indexOf(r.p.sku)
+        return spot<0?featured.length+r.rank*2+Number(!r.p.sku)+Number(r.repeat)*rows.length*2:spot
+      }
       const pick=picks.indexOf(r.p.n)
       return pick<0?r.rank+picks.length:pick
     }
     rows.sort((a,b)=>rank(a)-rank(b))
-  }else rows.sort((a,b)=>sort==='up'?a.price-b.price:sort==='down'?b.price-a.price:sort==='az'?a.p.n.localeCompare(b.p.n,'de'):sort==='fast'?deliver(a.p)-deliver(b.p):Number(!!mapping(a.i)?.uncertain)-Number(!!mapping(b.i)?.uncertain))
+  }else rows.sort((a,b)=>((sort==='up'||sort==='down')&&(a.price==null||b.price==null))?Number(a.price==null)-Number(b.price==null):sort==='up'?a.price-b.price:sort==='down'?b.price-a.price:sort==='az'?a.p.n.localeCompare(b.p.n,'de'):sort==='fast'?deliver(a.p)-deliver(b.p):Number(!!mapping(a.i)?.uncertain)-Number(!!mapping(b.i)?.uncertain))
   results=rows.map(r=>r.i)
   benchInfo()
   const caption=category?names[category]:group==='tuning'?'Tuning mit Foto':selectedGroup?.n||'Alle Teile'
@@ -909,7 +923,7 @@ function filter(){
     ${mt()?`<label class="checkbox"><input id="visible" type="checkbox" ${filters.visible?'checked':''}> Mit sichtbarer 3D-Vorschau</label>`:''}
   </div>`,button('filterOff','Zurücksetzen')+button('apply','Ergebnisse zeigen '+icon('east'),'blk'))
 }
-const itemShots=p=>byPage[p.url]?.[0]===p.img?byPage[p.url][1]:additional[p.img]
+const itemShots=p=>p.shots?.length?p.shots:byPage[p.url]?.[0]===p.img?byPage[p.url][1]:additional[p.img]
 const moreShots=p=>itemShots(p)||seriesPhotos[p.img]||[]
 function detailGallery(p){
   const urls=[p.img,...moreShots(p)].filter(src=>photoUrl({img:src}))
@@ -959,6 +973,7 @@ function bindGallery(){
 function details(i,back=null){
   const p=part(i)
   if(!p)return
+  const variants=p.variantGroup?P.parts.map((item,index)=>({item,index})).filter(({item})=>item.variantGroup===p.variantGroup):[]
   const pr=prices(p),fast=P.fastest(pr),m=mapping(i),how=p.years?'':P.howto(p)
   const offers=pr.map((a,j)=>`<div class="offer"><div><b>${esc(a.n)}</b><small>${esc([a.l,a.lz,a.vs].filter(Boolean).join(' · '))}</small>${a.note?`<small>${esc(a.note)}</small>`:''}
     ${pr.length>1&&j===0?'<em>Günstigstes Angebot</em>':fast===a&&pr.length>1?'<em>Schnellste Lieferung</em>':''}</div>
@@ -968,6 +983,7 @@ function details(i,back=null){
     <div class="visual">${paint(p)}${fav(i)}</div>${detailGallery(p)}
     <div class="meta"><span>${esc(p.br)}</span>${tag(i)}</div>
     <h3>${esc(p.n)}</h3><p>${esc(p.t||'')}</p>
+    ${variants.length>1?`<label class="variants">Ausführung<select id="variant">${variants.map(({item,index})=>`<option value="${index}" ${index===i?'selected':''}>${esc(item.n.split(' · ').at(-1)+' · '+item.sku)}</option>`).join('')}</select></label>`:''}
     <div class="inline"><strong>${pr.length>1?'ab ':''}${money(p)}</strong>${compareToggle(i)}</div>
     ${m?`<div class="fit-info">${icon(m.visible?'cube':'info')}<span><b>${m.uncertain?'Passform offen':m.visible?'Vereinfachte 3D-Vorschau':'Von aussen nicht sichtbar'}</b> ${esc(m.note)}</span></div>`:''}
     <section id="compatible"><h4>Kompatible Motorräder</h4><p>Modellzuordnungen werden geladen …</p></section>
@@ -976,14 +992,15 @@ function details(i,back=null){
     </section>
     ${p.sourceTitle?`<details><summary>Artikel beim Anbieter ${icon('down')}</summary><p>${esc(p.sourceTitle)}</p></details>`:''}
     ${p.info?`<p>${esc(p.info)}</p>`:''}
-    <h4>${pr.length>1?'Preisvergleich':'Angebot'}</h4>${offers}
-    <small>Preisstand ${esc(p.pd||'06.12.2026')}. Ohne Versand. Geschätzte Auslandspreise enthalten laut Katalog 8,1 % MWST und rund CHF 20 für Verzollung. Lieferumfang vor dem Kauf prüfen.</small>
+    <h4>${p.unpriced?'Beim Hersteller':pr.length>1?'Preisvergleich':'Angebot'}</h4>${offers}
+    ${p.unpriced?'<small>Der Hersteller nennt keinen Preis. Variante über die Artikelnummer prüfen.</small>':`<small>Preisstand ${esc(p.pd||'06.12.2026')}. Ohne Versand. Geschätzte Auslandspreise enthalten laut Katalog 8,1 % MWST und rund CHF 20 für Verzollung. Lieferumfang vor dem Kauf prüfen.</small>`}
     <details><summary>Passform und Montage ${icon('down')}</summary>
     ${facts([['Modell',fitLabel(M(),p)],['Nachweis',P.AZ[p.a]],['Katalogstatus',status(p).t]])}
     <ol>${P.checks(i).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${how?`<a href="${esc(how)}">Einbauanleitung ↗</a>`:''}
     ${rule(p.c)}</details>
     <details><summary>Weitere Shops ${icon('down')}</summary>${P.CMP.map(([n,u])=>`<a target="_blank" rel="noopener nofollow" href="${esc(u+encodeURIComponent(P.qstr(p,M())))}">${esc(n)} ↗</a>`).join(' ')}</details>
   </div>`,previewButton(i)+add(i),'details',back)
+  if($('#variant'))$('#variant').onchange=e=>details(Number(e.target.value),back)
   bindGallery();compatibility(p)
 }
 function badges(){
@@ -1023,8 +1040,14 @@ function updateCart(i,origin){
     say((replace!=null?'Variante ersetzt':'Im Warenkorb')+' · '+mapping(i).label)
   }else if(!has){basket()}else{close();say('Aus dem Warenkorb entfernt')}
 }
+function subtotal(){
+  const known=indices.map(i=>row(i).price).filter(Number.isFinite)
+  if(!known.length)return 'Preis offen'
+  const price=chf(known.reduce((sum,v)=>sum+v,0))
+  return known.length===indices.length?'≈ '+price:price+' + offen'
+}
 function basket(){
-  const total=indices.reduce((sum,i)=>sum+row(i).price,0)
+  const unknown=indices.filter(i=>part(i).unpriced).length
   const problems=[]
   if(indices.filter(i=>mapping(i)?.originalGrip).length>1)problems.push('Die Evotech-Spiegel setzen Originalgriffe voraus.')
   if(indices.some(i=>mapping(i)?.variant==='blaze')&&indices.some(i=>mapping(i)?.slot==='exhaust'))problems.push('Abstand zwischen BLAZE-Taschen und Auspuff prüfen.')
@@ -1036,7 +1059,7 @@ function basket(){
     ${mini('remove-'+i,'bin','Entfernen')}</div>`).join('')+
     buildImpact(M().id,indices.map(part))+button('specs','Fahrzeugdaten · '+(vehicles[M().id].ps?vehicles[M().id].ps.toLocaleString('de-DE')+' PS ':'')+icon('arrow'),'text-btn')+
     problems.map(v=>`<p class="warning">${v}</p>`).join('')+
-    `<div class="inline total"><b>Geschätzte Summe</b><strong>${chf(total)}</strong></div><small>Günstigste Angebote ohne Versand. Zum Kauf öffnest du den Artikel und wählst einen Shop.</small>`:'<p>Für dieses Modell ist noch kein Teil im Warenkorb.</p>'),button('parts','Zum Katalog')+(mt()&&indices.length?button('whole','Umbau ansehen '+icon('cube'),'blk'):''),'basket')
+    `<div class="inline total"><b>${unknown?'Zwischensumme':'Geschätzte Summe'}</b><strong>${subtotal()}</strong></div><small>${unknown?unknown+(unknown===1?' Teil ohne Preisangabe. ':' Teile ohne Preisangabe. '):''}Günstigste Angebote ohne Versand. Zum Kauf öffnest du den Artikel und wählst einen Shop.</small>`:'<p>Für dieses Modell ist noch kein Teil im Warenkorb.</p>'),button('parts','Zum Katalog')+(mt()&&indices.length?button('whole','Umbau ansehen '+icon('cube'),'blk'):''),'basket')
 }
 
 async function openKey(k,back){
@@ -1060,7 +1083,7 @@ function compare(){
   draw('Teile vergleichen',`<div class="matrix"><table><tbody>
     ${column('Artikel',i=>`<button data-product="${i}">${paint(part(i))}<b>${esc(P.pname(part(i)))}</b></button>`)}
     ${column('Preis',i=>'<b>'+money(part(i))+'</b>')}
-    ${column('Angebote',i=>prices(part(i)).length)}
+    ${column('Angebote',i=>part(i).unpriced?'Hersteller':prices(part(i)).length)}
     ${column('Motorleistung',i=>powerLabel(M().id,part(i)))}
     ${column('Status',i=>tag(i))}
     ${column('Nachweis',i=>esc(P.AZ[part(i).a]||'–'))}
@@ -1202,7 +1225,10 @@ async function search(ai=false,initial=''){
         found=r.indices.map(i=>({m:M(),p:candidates[i]}))
         if(found.length)html='<h4>'+esc(r.label)+'</h4>'
       }else{
-        html=[...new Map(bikes.filter(m=>normalize(m.b+m.n).includes(needle)).map(m=>[m.b+modelName(m),m])).values()].slice(0,5).map(m=>`<button data-search-model="${m.id}" class="entry"><b>${esc(m.b+' '+modelName(m))}</b>${icon('cycle')}</button>`).join('')
+        html=bikeMatches({query:raw}).slice(0,5).map(({title,choices})=>{
+          const {m,y}=choices[0],dated=/\b(?:19|20)\d\d\b/.test(raw)
+          return `<button data-search-model="${m.id}" ${dated?'data-pick-year="'+y+'"':''} class="entry"><b>${esc(title)}${dated?' · '+y:''}</b>${icon('cycle')}</button>`
+        }).join('')
         hits.innerHTML=html+'<p>Artikel werden gesucht …</p>'
         const terms=raw.split(/\s+/).map(normalize)
         const [{rows,byItem},extra]=await Promise.all([catalog(),original.lookup(raw)])
@@ -1308,6 +1334,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
   const d=b.dataset
+  if(d.searchModel&&d.pickYear){close();expand(false);history.replaceState(null,'','#garage');select(d.searchModel,true,{year:+d.pickYear});return}
   if(d.searchModel){garage(false,bikes.find(m=>m.id===d.searchModel));return}
   if(d.paint!=null){changePaint(Number(d.paint));return}
   if(d.match){openKey(d.match,previous);return}

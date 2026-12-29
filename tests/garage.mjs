@@ -135,9 +135,23 @@ for(const b of bikes){
     assert(p.years.length&&p.years.every(y=>years.includes(y)))
     assert.equal(p.s,'chk')
     assert.equal(p.a,'unk')
-    assert(isTuning(p)&&p.sku&&p.v>0)
-    assert.equal(new URL(p.img).origin,'https://static1.wrs.it')
-    assert.equal(new URL(p.url).origin,'https://www.wrs.it')
+    assert(isTuning(p)&&p.sku)
+    const hosts={
+      WRS:['https://static1.wrs.it','https://www.wrs.it'],
+      Puig:['https://media.puighitechparts.com','https://puighitechparts.es'],
+      'MTP-Racing':['https://mtp-racing.de','https://mtp-racing.de']
+    }[p.shop]
+    assert(hosts,p.shop)
+    assert.equal(new URL(p.url).origin,hosts[1])
+    const photos=[p.img,...p.shots||[]]
+    assert.equal(photos.length,new Set(photos).size)
+    for(const url of photos)assert.equal(new URL(url).origin,hosts[0])
+    if(p.shop==='Puig'){
+      assert(p.unpriced&&p.v===null&&!p.pd&&p.variantGroup)
+      assert(p.img.toLowerCase().includes(p.sku.toLowerCase()))
+      assert.deepEqual(Object.keys(p.links).map(Number),p.years)
+      for(const url of Object.values(p.links))assert.match(url,/^https:\/\/puighitechparts\.es\/de\/tuning-motos\/.+\?bike=\d+$/)
+    }else assert(!p.unpriced&&p.v>0&&p.pd)
     assert(!['auspuff','licht','blinker','staender','gepaeck'].includes(p.c))
     assert(!/\b(?:ECU|SLS|DECAT|DE-CAT|EXCLUDER|ELIMINATOR)\b/i.test(p.sourceTitle))
     skus.add(p.br+'|'+p.sku)
@@ -147,7 +161,10 @@ for(const b of bikes){
   for(const y of years){
     const rows=await window.passform.load(id,y)
     const current=rows.filter(p=>p.years)
-    assert.deepEqual(current,add.filter(p=>p.years.includes(y)))
+    for(const p of current)if(p.links)assert.equal(p.activeYear,y)
+    assert.deepEqual(current.map(({activeYear,...item})=>item),add.filter(p=>p.years.includes(y)))
+    const refs=current.map(p=>p.url+'|'+p.n)
+    assert.equal(new Set(refs).size,refs.length)
     const keys=current.map(p=>p.br+'|'+p.sku)
     assert.equal(new Set(keys).size,keys.length,id+' '+y)
     fitments+=keys.length
@@ -163,3 +180,15 @@ assert.equal(rotation('garage12308y2024',2025,'Kamet White').count,36)
 assert(!rotation('cb1000hornet',2025,'Schwarz'))
 assert(rotation('garage12713y2025',2025,'Schwarz'))
 console.log({suppliersSKUs:skus.size,images:tuningPhotos.size,models:tuningModels.size,fitments,large,mt09:counts.mt09})
+
+const {bikeMatches}=await import('../toeffcheck/img/atelier/collection.js')
+const results=query=>bikeMatches({query})
+assert.equal(results('MT09 2024')[0].choices[0].m.id,'mt09')
+assert.equal(results('2024 SP Yamaha MT-09')[0].choices[0].m.id,'garage9175y2024')
+assert.equal(results('MT 09 Y-AMT 2025')[0].choices[0].m.id,'garage12610y2024')
+assert(!results('MT09 SP 2014').length)
+assert(!bikeMatches({brand:'Honda',query:'MT09'}).length)
+assert(bikeMatches({minTuning:500,year:2024}).some(({name})=>name==='MT-09'))
+assert(results('Ninja 1100SX SE 2026').some(r=>r.choices.some(c=>rotation(c.m.id,c.y,finishes(c.m.id,c.y)[0].name)?.heights===3)))
+assert.equal(new Set(bikes.map(m=>m.b+' '+modelName(m))).size>=343,true)
+assert(counts.mt09[2024]>=500)

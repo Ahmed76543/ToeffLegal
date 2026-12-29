@@ -164,27 +164,10 @@
 #body .deviceNote{font-size:12px;margin:18px auto 0}
 #drawer.fleet #dock,#drawer.picker #dock{justify-content:flex-end}
 #drawer.fleet #dock button{flex:0 1 auto}
-.journey{display:flex;gap:8px;margin:0 0 24px}
-.journey button{flex:1;line-height:1.22;padding:0 0 12px;border-bottom:3px solid var(--line);font-size:14px;font-weight:720;overflow-wrap:anywhere}
-.journey button.here{color:var(--blue);border-color:var(--blue)}
-.journey small{display:block;font-size:11px;margin-bottom:6px}
-.journey button:disabled{opacity:.56;cursor:default}
-#brandChoices,.yearGrid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin-top:20px}
-#brandChoices button,.yearGrid button{display:grid;align-items:center;grid-template-columns:1fr auto;gap:4px;padding:18px 14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;letter-spacing:-.02em}
-#brandChoices button:hover,.yearGrid button:hover{color:var(--blue);border-color:var(--blue)}
-#brandChoices small{grid-row:2}
-#brandChoices svg{grid-column:2;grid-row:1/3;width:17px}
-.yearGrid{grid-template-columns:repeat(3,1fr)}
-.yearGrid button{grid-template-columns:1fr}
-.yearGrid b{font:700 26px 'Barlow Condensed',sans-serif}
-#body .journey small{color:inherit}
-#drawer.picker .entry .miniBike{width:88px;height:64px;padding:2px;border-radius:9px}
 @media(max-width:540px){
  #drawer.fleet #body{padding-inline:16px}
  .fleetHero{padding-left:24px}
  #drawer.fleet #dock button{font-size:12px}
- #brandChoices button,.yearGrid button{padding:13px 10px}
- .yearGrid small{letter-spacing:0;font-size:10px}
 }
 
 /* Instruments */
@@ -335,3 +318,52 @@
 .oemResults details section a+a{border-top:1px solid var(--line)}
 .oemResults details section a:hover strong{text-decoration:underline}
 .oemResults details section small{font-weight:500}
+
+#drawer.picker{width:min(620px,100vw)}
+#drawer.picker .yearNote{margin-top:10px}
+#drawer.picker #body{padding-top:0;scroll-padding-top:240px}
+.bikeFinder{position:sticky;top:0;background:var(--white);padding:20px 0 0;z-index:2}
+.bikeFinder .field,.bikeSelect label{border:1px solid var(--line);border-radius:10px}
+.bikeFinder .field{padding:0 15px;gap:12px;background:var(--soft)}
+.bikeFinder .field:focus-within,.bikeSelect label:focus-within{border-color:var(--blue)}
+.bikeFinder .field input{height:48px;min-width:0;font-size:16px}
+.bikeSelect{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:12px}
+.bikeSelect label{padding:8px 12px 4px;min-width:0;color:var(--dim);font-size:11px;font-weight:650}
+.bikeSelect select{width:100%;display:block;background:var(--white);border:0;color:var(--dark);font:inherit;font-size:15px;height:29px;padding:0}
+.bikeResult{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:49px;font-size:13px;font-weight:600;color:var(--dim);border-bottom:1px solid var(--line)}
+.bikeResult button{color:var(--blue);padding:10px 0}
+#brandChoices,.yearGrid{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+#brandChoices button,.yearGrid button{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center;padding:16px 12px;background:var(--soft);border-radius:10px;letter-spacing:-.02em;text-align:left;border:1px solid transparent}
+#brandChoices b{font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+#brandChoices svg{grid-column:2;grid-row:1/3;width:15px}
+#brandChoices small{grid-row:2}
+#brandChoices button:hover,.yearGrid button:hover,.yearGrid [aria-current]{border-color:var(--blue);color:var(--blue)}
+.bikeChoice{border-bottom:1px solid var(--line)}
+.choiceLine{width:100%;display:grid;grid-template-columns:104px 1fr 22px;text-align:left;gap:18px;align-items:center;padding:15px 0}
+.choiceLine small{font-size:12px;line-height:1.5}
+.choiceLine b{font-size:19px;letter-spacing:-.035em;display:block;margin:2px 0;overflow-wrap:anywhere}
+.choiceLine:hover b,.open .choiceLine b{color:var(--blue)}
+.choiceLine[aria-expanded=true]>svg{transform:rotate(180deg)}
+.bikeThumb{display:grid;place-items:center;width:100%;height:73px;background:#fff;border-radius:8px;overflow:hidden;color:#36393e}
+.bikeThumb img{width:100%;height:73px;object-fit:contain}
+.bikeThumb svg{height:33px;width:33px}
+.yearGrid{margin:0 0 16px;grid-template-columns:repeat(auto-fit,minmax(116px,1fr))}
+.yearGrid button{grid-template-columns:1fr}
+.yearGrid b{font:700 25px 'Barlow Condensed',sans-serif}
+.yearNote{padding:0 0 18px}
+@media(max-width:540px){
+ #brandChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #brandChoices button,.yearGrid button{padding:13px 9px}
+ .choiceLine{grid-template-columns:82px 1fr 18px;gap:12px}
+ .choiceLine b{font-size:17px}
+ .bikeFinder{padding-top:12px}
+ .bikeFinder .bikeFilters{gap:5px}
+ .bikeFinder .bikeFilters button{font-size:12px;padding:10px 9px}
+ .yearGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .yearGrid small{font-size:10px;letter-spacing:0}
+ .bikeResult{font-size:12px}
+}
+@media(max-height:570px),(max-width:355px){
+ .bikeFinder{position:static}
+ #drawer.picker #body{scroll-padding-top:6px}
+}
